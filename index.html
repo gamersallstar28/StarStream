@@ -44,7 +44,17 @@ body{background:#090909;color:#fff;padding-bottom:100px;max-width:1280px;margin:
 <div id="v-home">
   <div class="hero-wrap"><div class="hero" id="hero"><button class="h-next" onclick="nextHero()">›</button><div class="h-info"><h1 class="h-title" id="ht">Loading...</h1><div class="meta"><span><b id="hr">0.0</b> / 10 <span class="star">★</span></span><span id="hy">2026</span><span id="hg">Horror</span></div><p class="desc" id="hd"></p><div class="btns"><button class="btn play" id="hp">▶ Play Now</button><button class="btn list" id="hl">❐ Add to List</button></div></div></div></div>
   <section class="sec"><div class="sec-head"><div class="sec-left"><span class="sec-title">TOP 10</span><button class="tab on" onclick="loadT10('all',this)">All</button><button class="tab" onclick="loadT10('movie',this)">Movies</button><button class="tab" onclick="loadT10('tv',this)">TV</button></div><div class="arrows"><span onclick="scr('r10',-350)">‹</span><span onclick="scr('r10',350)">›</span></div></div><div class="row" id="r10"></div></section>
-  <section class="sec"><div class="sec-head"><span class="sec-title">Streaming Providers</span></div><div class="row"><div class="prov" onclick="nav('movies')"><div class="p-box" style="color:#e50914;font-size:20px">NETFLIX</div><div class="c-title">Netflix</div><div class="c-meta">TV Network</div></div><div class="prov" onclick="nav('movies')"><div class="p-box" style="color:#888;font-size:11px;letter-spacing:1.5px">AMAZON<br>MGM STUDIOS</div><div class="c-title">Amazon MGM Studios</div><div class="c-meta">Movie Studio</div></div></div></section>
+  <section class="sec">
+  <div class="sec-head">
+    <span class="sec-title">Streaming Providers</span>
+    <div class="arrows">
+      <span onclick="scr('r-prov',-350)">‹</span>
+      <span onclick="scr('r-prov',350)">›</span>
+    </div>
+  </div>
+  <div class="row" id="r-prov"></div>
+</section>
+</div><div class="row"><div class="prov" onclick="nav('movies')"><div class="p-box" style="color:#e50914;font-size:20px">NETFLIX</div><div class="c-title">Netflix</div><div class="c-meta">TV Network</div></div><div class="prov" onclick="nav('movies')"><div class="p-box" style="color:#888;font-size:11px;letter-spacing:1.5px">AMAZON<br>MGM STUDIOS</div><div class="c-title">Amazon MGM Studios</div><div class="c-meta">Movie Studio</div></div></div></section>
   <div id="cats"></div>
 </div>
 <div id="v-search" class="page hide"><input id="q" class="search-in" placeholder="Search movies & TV series..." oninput="doSearch(this.value)"><div class="grid" id="g-search"></div></div>
@@ -68,6 +78,44 @@ async function doSearch(q){if(!q.trim())return;const d=await get(`/search/multi?
 function openMod(raw){curItem=JSON.parse(decodeURIComponent(raw));document.getElementById('m-name').innerText=curItem.t;document.getElementById('m-desc').innerText=curItem.desc||'';setSrv(1,document.querySelector('.srv'));document.getElementById('mod').style.display='flex'}
 function setSrv(n,btn){document.querySelectorAll('.srv').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');const p=curItem.k==='Series'?`tv/${curItem.id}`:`movie/${curItem.id}`;document.getElementById('vid').src={1:`https://vidsrc.xyz{p}`,2:`https://vidsrc.to{p}`,3:`https://multiembed.mov{curItem.id}&tmdb=1`}[n]}
 const cls=()=>{document.getElementById('vid').src='';document.getElementById('mod').style.display='none'};
+const IMG = 'https://tmdb.org';
+const providers = [
+  { name: 'Shudder', sub: 'Movie Studio', type: 'company', id: 2090, style: 'color:#ef4444;font-size:18px;letter-spacing:1.5px', label: 'SHUDDER' },
+  { name: 'Disney+', sub: 'TV Network', type: 'network', id: 2739, style: 'color:#3b82f6;font-size:20px', label: 'Disney+' },
+  { name: 'Apple TV+', sub: 'TV Network', type: 'network', id: 2552, style: 'color:#fff;font-size:21px', label: 'tv+' },
+  { name: 'Blumhouse', sub: 'Movie Studio', type: 'company', id: 3172, style: 'color:#fff;font-size:13px;letter-spacing:2px', label: 'BLUMHOUSE' },
+  { name: 'Vivamax', sub: 'Movie Studio', type: 'company', id: 149142, style: 'color:#f59e0b;font-size:19px', label: 'vivamax' },
+  { name: 'HBO', sub: 'TV Network', type: 'network', id: 49, style: 'color:#fff;font-size:24px', label: 'HBO' },
+  { name: 'Marvel Studios', sub: 'Movie Studio', type: 'company', id: 420, style: 'color:#fff;font-size:12px;border:1.5px solid #fff;padding:3px 6px', label: 'MARVEL STUDIOS' },
+  { name: 'A24', sub: 'Movie Studio', type: 'company', id: 41077, style: 'color:#fff;font-size:24px', label: 'A24' }
+];
+
+document.getElementById('r-prov').innerHTML = providers.map((p, i) => `
+  <div class="prov" onclick="openProv(${i})">
+    <div class="p-box" style="${p.style}">${p.label}</div>
+    <div class="c-title">${p.name}</div>
+    <div class="c-meta">${p.sub}</div>
+  </div>
+`).join('');
+
+async function openProv(i) {
+  const p = providers[i];
+  document.querySelectorAll('.n-item').forEach(b => b.classList.remove('on'));
+  document.getElementById('v-home').classList.add('hide');
+  document.getElementById('v-search').classList.add('hide');
+  document.getElementById('v-grid').classList.remove('hide');
+  document.getElementById('g-title').innerHTML = `<span onclick="nav('home')" style="cursor:pointer;color:#aaa;margin-right:8px">‹ Back</span> ${p.name}`;
+  document.getElementById('g-list').innerHTML = '<p style="color:#888">Loading...</p>';
+  
+  const url = p.type === 'network' 
+    ? `/discover/tv?with_networks=${p.id}&sort_by=popularity.desc` 
+    : `/discover/movie?with_companies=${p.id}&sort_by=popularity.desc`;
+  const kind = p.type === 'network' ? 'Series' : 'Movie';
+  const d = await get(url);
+  document.getElementById('g-list').innerHTML = (d.results || []).map(m => card(m, kind, 0)).join('');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 init();
 </script>
 <!-- STARSTREAM SAMPLE MOVIE SECTION -->
