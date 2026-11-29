@@ -126,5 +126,100 @@ init();
     player.style.display = 'none';
   }
 </script>
+  <!-- STARSTREAM COMMUNITY NOTICE MODAL -->
+<style>
+  #ssNotice * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .ss-cb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 17px;
+    height: 17px;
+    background: #14141a;
+    border: 1.5px solid #3a3a46;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;
+    margin: 0;
+  }
+  .ss-cb:checked {
+    background: #0ea5e9;
+    border-color: #0ea5e9;
+  }
+  .ss-cb:checked::before {
+    content: "✓";
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+</style>
+
+<div id="ssNotice" style="position:fixed;inset:0;background:rgba(8,8,12,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:99999;">
+  <div style="position:relative;width:100%;max-width:345px;background:#18181f;border:1px solid #282832;border-radius:16px;padding:28px 22px 22px;color:#fff;text-align:center;box-shadow:0 24px 48px rgba(0,0,0,.75);">
+    
+    <!-- Close Button -->
+    <button id="ssCloseNotice" aria-label="Close" style="position:absolute;top:14px;right:16px;background:none;border:none;color:#a1a1aa;font-size:22px;cursor:pointer;line-height:1;">&times;</button>
+
+    <!-- Circle Info Icon -->
+    <div style="width:46px;height:46px;margin:0 auto 14px;background:#26262f;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#f4f4f5;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+    </div>
+
+    <!-- Title & Message -->
+    <div style="font-size:19px;font-weight:600;margin-bottom:10px;">Stay Connected</div>
+    <p style="font-size:13px;line-height:1.55;color:#a1a1aa;padding-bottom:20px;margin:0 0 18px;border-bottom:1px solid #282832;">
+      Join our official StarStream channels to stay updated with announcements and new releases.
+    </p>
+
+    <!-- Social Section (Centered 2 Columns: Telegram & Facebook Only) -->
+    <div style="text-align:left;font-size:13px;color:#d4d4d8;margin-bottom:10px;">Follow us for updates</div>
+    
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+      <!-- Telegram Button -->
+      <a href="https://t.me/gamersxallstar" target="_blank" rel="noopener" aria-label="Telegram" style="display:flex;align-items:center;justify-content:center;height:48px;background:#111116;border:1.5px solid #0ea5e9;border-radius:10px;text-decoration:none;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2L11 13"></path>
+          <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+        </svg>
+      </a>
+
+      <!-- Facebook Button -->
+      <a href="https://www.facebook.com/share/1DvVnSnd2R/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook" style="display:flex;align-items:center;justify-content:center;height:48px;background:#111116;border:1.5px solid #282832;border-radius:10px;text-decoration:none;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Don't Show Again Checkbox -->
+    <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#a1a1aa;cursor:pointer;user-select:none;text-align:left;">
+      <input type="checkbox" id="ssDontShow" class="ss-cb">
+      <span>Don't show this again</span>
+    </label>
+  </div>
+</div>
+
+<script>
+(function(){
+  const n = document.getElementById('ssNotice');
+  const c = document.getElementById('ssCloseNotice');
+  const cb = document.getElementById('ssDontShow');
+  const key = 'starstream_notice_final';
+  if (localStorage.getItem(key) === '1') n.style.display = 'none';
+  function closeNotice() {
+    if (cb.checked) localStorage.setItem(key, '1');
+    n.style.display = 'none';
+  }
+  c.onclick = closeNotice;
+  n.onclick = (e) => { if (e.target === n) closeNotice(); };
+})();
+</script>
 </body>
 </html>
