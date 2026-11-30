@@ -144,32 +144,53 @@ header{
 /* Provider cards */
 .provider{width:325px;flex:0 0 325px;cursor:pointer;min-width:0}
 .provider-box{
-  height:184px;border:1px solid rgba(255,255,255,.16);border-radius:15px;
+  height:184px;border:1px solid rgba(255,255,255,.10);border-radius:15px;
   position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
-  padding:22px;margin-bottom:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);
+  padding:22px;margin-bottom:12px;box-shadow:0 10px 26px rgba(0,0,0,.24);
   isolation:isolate;
 }
 .provider-box::before{
   content:"";position:absolute;inset:0;z-index:-2;
-  background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 42%,rgba(0,0,0,.34));
+  background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012) 48%,rgba(0,0,0,.08));
 }
 .provider-box::after{
   content:"";position:absolute;inset:0;z-index:-1;
-  background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.20),transparent 34%),radial-gradient(circle at 85% 85%,rgba(255,255,255,.08),transparent 38%);
+  background:radial-gradient(circle at 18% 18%,rgba(255,255,255,.045),transparent 34%),radial-gradient(circle at 82% 82%,rgba(255,255,255,.025),transparent 40%);
 }
 .provider-box img{position:relative;z-index:1;max-width:90%;max-height:78%;width:auto;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55));}
 .provider-box img.logo-invert{filter:brightness(0) invert(1) drop-shadow(0 6px 16px rgba(0,0,0,.55))}
 .provider-box img.provider-banner{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;filter:none;border-radius:0;display:block}
-/* Neutral light-black provider backgrounds. Disney+ and Marvel Studios keep their supplied banners untouched. */
-.provider:nth-child(1) .provider-box,
-.provider:nth-child(2) .provider-box,
-.provider:nth-child(3) .provider-box,
+/* Restore the original darker provider-card treatment. Disney+ and Marvel Studios keep their supplied banners untouched. */
+.provider-box{background:#111114;}
+/* Professional white-logo treatment matching the supplied Apple TV+ / Blumhouse reference. */
 .provider:nth-child(5) .provider-box,
 .provider:nth-child(6) .provider-box,
 .provider:nth-child(7) .provider-box,
-.provider:nth-child(8) .provider-box,
-.provider:nth-child(9) .provider-box{
-  background:#18181c;
+.provider:nth-child(8) .provider-box{
+  background:#19191c;
+}
+.provider:nth-child(5) .provider-box img,
+.provider:nth-child(6) .provider-box img,
+.provider:nth-child(7) .provider-box img,
+.provider:nth-child(8) .provider-box img{
+  max-width:88%;
+  max-height:82%;
+  filter:brightness(0) invert(1) drop-shadow(0 5px 14px rgba(0,0,0,.48));
+  transform:scale(1.28);
+  transform-origin:center;
+}
+/* HBO and A24: enlarge the white marks so they have the same visual weight as the reference. */
+.provider:nth-child(7) .provider-box img{
+  width:72%;
+  max-width:none;
+  max-height:78%;
+  transform:scale(1.08);
+}
+.provider:nth-child(8) .provider-box img{
+  width:68%;
+  max-width:none;
+  max-height:80%;
+  transform:scale(1.10);
 }
 .provider:nth-child(10) .provider-box img{max-width:90%;max-height:78%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55));border-radius:0;}
 .provider-name{font-size:22px;font-weight:800}
