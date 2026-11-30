@@ -170,9 +170,9 @@ const providers = [
 
 document.getElementById('r-prov').innerHTML = providers.map((p, i) => `
   <div class="prov" onclick="openProv(${i})">
-    <div class="p-box" style="${p.style}">${p.label}</div>
+    <div class="p-box" style="height:95px;border-radius:10px;border:1px solid #222;display:flex;align-items:center;justify-content:center;margin-bottom:6px;${p.boxStyle}">${p.label}</div>
     <div class="c-title">${p.name}</div>
-    <div class="c-meta">${p.sub}</div>
+    <div class="c-meta" style="font-size:11px;color:#777">${p.sub}</div>
   </div>
 `).join('');
 
