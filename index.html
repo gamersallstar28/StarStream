@@ -248,7 +248,7 @@ header{height:62px;padding:0 22px;display:flex;align-items:center;justify-conten
   </div>
 </div>
 
-<footer class="tmdb-credit">This product uses the TMDB API but is not endorsed or certified by TMDB. Movie and TV metadata and images are provided by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" style="color:#aaa">The Movie Database (TMDB)</a>.</footer>
+
 
 <script>
 'use strict';
@@ -318,22 +318,20 @@ function showStatus(message, isError=false) {
 
 function makeCard(v, rank=null) {
   const id = escapeHTML(getVideoId(v));
-  const image = escapeHTML(
-    safeURL(v.thumbnail_url) ||
-    safeURL(v.tmdb_poster_url) ||
-    'https://placehold.co/400x600/19191f/ffffff?text=StarStream'
-  );
+  const primaryImage = safeURL(v.thumbnail_url) || safeURL(v.tmdb_poster_url);
+  const fallbackImage = safeURL(v.tmdb_poster_url) || 'https://placehold.co/400x600/19191f/ffffff?text=No+Poster';
+  const image = escapeHTML(primaryImage || fallbackImage);
+  const fallback = escapeHTML(fallbackImage);
   const title = escapeHTML(v.title || 'Untitled');
   const year = escapeHTML(v.release_year || '—');
   const premium = v.is_premium === true || v.is_premium === 'true';
   const badge = `<span class="badge ${premium ? '' : 'free'}">${premium ? 'PREMIUM' : 'FREE'}</span>`;
   const card = `<article class="card" data-video-id="${id}" tabindex="0" role="button" aria-label="Open ${title}">
-    <div class="poster-wrap"><img class="poster" loading="lazy" src="${image}" alt="${title} poster" onerror="this.onerror=null;this.src='https://placehold.co/400x600/19191f/ffffff?text=No+Poster'">${badge}</div>
+    <div class="poster-wrap"><img class="poster" loading="lazy" src="${image}" data-fallback="${fallback}" alt="${title} poster" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}else{this.onerror=null;this.src='https://placehold.co/400x600/19191f/ffffff?text=No+Poster';}">${badge}</div>
     <div class="card-title">${title}</div><div class="card-meta"><span class="star">★</span> ${escapeHTML(v.rating || '—')} &nbsp; ${year}</div>
   </article>`;
   return rank ? `<div class="top-card"><div class="rank">${rank}</div>${card}</div>` : card;
 }
-
 function renderGrid(targetId, videos, emptyText='No videos found.') {
   const el = document.getElementById(targetId);
   el.innerHTML = videos.length ? videos.map(v => makeCard(v)).join('') : `<p class="empty">${escapeHTML(emptyText)}</p>`;
@@ -555,9 +553,7 @@ function closeTmdbDetails(){document.getElementById('tmdb-modal').classList.remo
 // Supabase remains the source of playable video URLs; TMDB only supplies metadata/artwork.
 async function enrichVideosWithTmdb(videos) {
   if (!tmdbConfigured() || !Array.isArray(videos) || !videos.length) return;
-  const needsLookup = videos.filter(v =>
-    v.title && (!safeURL(v.thumbnail_url) || !safeURL(v.banner_url))
-  ).slice(0, 30);
+  const needsLookup = videos.filter(v => v.title && !safeURL(v.tmdb_poster_url)).slice(0, 100);
 
   let cursor = 0;
   const workers = Array.from({length: 4}, async () => {
@@ -565,18 +561,20 @@ async function enrichVideosWithTmdb(videos) {
       const v = needsLookup[cursor++];
       try {
         const data = await tmdbFetch('/search/multi?query=' + encodeURIComponent(v.title));
-        const title = String(v.title).trim().toLowerCase();
+        const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+        const wanted = normalize(v.title);
         const results = (data.results || []).filter(x =>
           (x.media_type === 'movie' || x.media_type === 'tv') && (x.poster_path || x.backdrop_path)
         );
-        const match = results.find(x =>
-          String(x.title || x.name || x.original_title || x.original_name || '').trim().toLowerCase() === title
-        ) || results[0];
+        const exact = results.find(x =>
+          normalize(x.title || x.name || x.original_title || x.original_name) === wanted
+        );
+        const match = exact || results[0];
         if (!match) continue;
 
-        if (!safeURL(v.tmdb_poster_url) && match.poster_path)
+        if (match.poster_path)
           v.tmdb_poster_url = TMDB_IMAGE + 'w500' + match.poster_path;
-        if (!safeURL(v.tmdb_backdrop_url) && (match.backdrop_path || match.poster_path))
+        if (match.backdrop_path || match.poster_path)
           v.tmdb_backdrop_url = TMDB_IMAGE + 'w1280' + (match.backdrop_path || match.poster_path);
         if ((!v.rating || v.rating === '—') && Number(match.vote_average))
           v.rating = Number(match.vote_average).toFixed(1);
@@ -586,13 +584,12 @@ async function enrichVideosWithTmdb(videos) {
         }
         if (!v.description && match.overview) v.description = match.overview;
       } catch (error) {
-        console.warn('Artwork lookup failed for:', v.title, error);
+        console.warn('TMDB artwork lookup failed for "' + v.title + '":', error);
       }
     }
   });
   await Promise.all(workers);
 }
-
 async function init() {
   loadTmdbCatalog();
   if (!supabaseReady) {
