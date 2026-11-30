@@ -123,19 +123,23 @@ header{
 .card{width:190px;flex:0 0 190px;cursor:pointer;min-width:0}
 .poster-wrap{
   position:relative;margin-bottom:10px;overflow:hidden;border-radius:7px;
-  background:#19191f;aspect-ratio:2/3
+  background:#19191f;aspect-ratio:2/3;container-type:inline-size
 }
 .poster{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
 .card:hover .poster,.tmdb-card:hover .poster{transform:scale(1.025)}
 .badge{
-  display:block;
-  position:absolute;left:14px;right:14px;bottom:0;top:auto;
-  border-radius:6px 6px 0 0;
-  padding:4px 8px;background:#d71920;color:#fff;font-size:14px;
-  line-height:1.15;font-weight:500;letter-spacing:0;
-  text-align:center;z-index:3;
-  box-shadow:0 -2px 8px rgba(0,0,0,.18)
+  display:flex;align-items:center;justify-content:center;
+  position:absolute;left:calc(5% + 3px);right:calc(5% + 3px);bottom:3px;top:auto;
+  border-radius:4px;
+  padding:3px;background:linear-gradient(180deg,#ff2525 0%,#f00000 58%,#a91016 100%);color:#fff;font-size:clamp(10px,11.2cqw,22px);
+  line-height:1.15;font-weight:400;letter-spacing:-.25px;
+  text-align:center;z-index:3;white-space:nowrap;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-shadow:0 1px 1px rgba(70,0,0,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 -2px 8px rgba(0,0,0,.2)
 }
+.badge-text{display:inline-block}
 .badge.free{background:#0369a1}
 .card-title{
   font-size:19px;font-weight:500;white-space:nowrap;
@@ -386,6 +390,8 @@ header{
 }
 /* Netflix provider: true black banner background, while all other provider artwork remains unchanged. */
 .provider:nth-child(1) .provider-box{background:#000!important;}
+
+/* All video-card badges share the same dimensions and styling. */
 </style>
 </head>
 <body>
@@ -432,8 +438,8 @@ header{
 <div class="row" id="tmdb-trending-row"><p class="empty">Loading trending titles…</p></div>
 </section>
 <section class="section tmdb-section">
-<div class="section-head"><h2 class="section-title">Movies</h2></div>
-<div class="row" id="tmdb-movies-row"><p class="empty">Loading popular movies…</p></div>
+<div class="section-head"><h2 class="section-title">New Movies</h2></div>
+<div class="row" id="tmdb-movies-row"><p class="empty">Loading new movies…</p></div>
 </section>
 <section class="section tmdb-section">
 <div class="section-head"><h2 class="section-title">Series</h2></div>
@@ -590,7 +596,7 @@ function makeCard(v, rank=null) {
   const mediaType = String(v.type || (v.is_series ? 'TV' : 'Movie')).toLowerCase();
   const addedAt = v.created_at ? new Date(v.created_at).getTime() : NaN;
   const recentlyAdded = mediaType === 'movie' && Number.isFinite(addedAt) && (Date.now() - addedAt) <= (30 * 24 * 60 * 60 * 1000);
-  const recentBadge = recentlyAdded ? '<span class="badge">Recently Added</span>' : '';
+  const recentBadge = recentlyAdded ? '<span class="badge"><span class="badge-text">Recently Added</span></span>' : '';
   const card = `<article class="card" data-video-id="${id}" tabindex="0" role="button" aria-label="Open ${title}">
     <div class="poster-wrap"><img class="poster" loading="lazy" src="${image}" data-video-id="${id}" alt="${title} poster" onerror="handlePosterError(this)">${recentBadge}</div>
     <div class="card-title">${title}</div><div class="card-meta"><span class="star">★</span> ${escapeHTML(v.rating || '—')} &nbsp; ${year} &nbsp; <span>${escapeHTML(v.type || (v.is_series ? 'TV' : 'Movie'))}</span></div>
@@ -760,19 +766,20 @@ async function tmdbFetch(path){
 }
 function tmdbTitle(item,type){return type==='tv'?(item.name||item.original_name):(item.title||item.original_title);}
 function tmdbYear(item,type){const date=type==='tv'?item.first_air_date:item.release_date;return date?date.slice(0,4):'—';}
-function tmdbCard(item,type){
+function tmdbCard(item,type,recentlyAdded=false){
   if(type==='all') type=item.media_type==='tv'?'tv':'movie';
   const title=escapeHTML(tmdbTitle(item,type)||'Untitled');
   const poster=item.poster_path?TMDB_IMAGE+'w342'+item.poster_path:'https://placehold.co/400x600/19191f/ffffff?text=No+Poster';
   const rating=Number(item.vote_average||0).toFixed(1);
-  return `<article class="tmdb-card" data-tmdb-id="${Number(item.id)}" data-tmdb-type="${type}" tabindex="0" role="button" aria-label="View details for ${title}"><div class="poster-wrap"><img class="poster" loading="lazy" src="${escapeHTML(poster)}" alt="${title} poster" onerror="this.onerror=null;this.src='https://placehold.co/400x600/19191f/ffffff?text=No+Poster'"></div><div class="card-title">${title}</div><div class="card-meta"><span class="star">★</span> ${rating} &nbsp; ${escapeHTML(tmdbYear(item,type))}</div></article>`;
+  const badge=recentlyAdded?'<span class="badge"><span class="badge-text">Recently Added</span></span>':'';
+  return `<article class="tmdb-card" data-tmdb-id="${Number(item.id)}" data-tmdb-type="${type}" tabindex="0" role="button" aria-label="View details for ${title}"><div class="poster-wrap"><img class="poster" loading="lazy" src="${escapeHTML(poster)}" alt="${title} poster" onerror="this.onerror=null;this.src='https://placehold.co/400x600/19191f/ffffff?text=No+Poster'">${badge}</div><div class="card-title">${title}</div><div class="card-meta"><span class="star">★</span> ${rating} &nbsp; ${escapeHTML(tmdbYear(item,type))}</div></article>`;
 }
-async function loadTmdbRow(endpoint,rowId,type){
+async function loadTmdbRow(endpoint,rowId,type,showRecentlyAdded=false){
   const row=document.getElementById(rowId);
   try{
     const data=await tmdbFetch(endpoint);
     const items=(data.results||[]).filter(x=>x.poster_path);
-    row.innerHTML=items.length?items.slice(0,20).map(x=>tmdbCard(x,type)).join(''):'<p class="empty">No TMDB titles found.</p>';
+    row.innerHTML=items.length?items.slice(0,20).map(x=>tmdbCard(x,type,showRecentlyAdded)).join(''):'<p class="empty">No TMDB titles found.</p>';
   }catch(error){
     console.warn('TMDB loading error:',error);
     row.innerHTML=`<p class="empty">${escapeHTML(error.message)} Check that the deployed index.html contains your TMDB v3 API key, then reload the page.</p>`;
@@ -785,7 +792,7 @@ async function loadTmdbCatalog(){
   }
   await Promise.all([
     loadTmdbRow('/trending/all/week','tmdb-trending-row','all'),
-    loadTmdbRow('/movie/popular','tmdb-movies-row','movie'),
+    loadTmdbRow('/movie/now_playing','tmdb-movies-row','movie',true),
     loadTmdbRow('/tv/popular','tmdb-tv-row','tv')
   ]);
 }
