@@ -115,7 +115,6 @@ const providers = [
   { name: 'Marvel Studios', sub: 'Movie Studio', type: 'company', id: 420, style: 'color:#fff;font-size:12px;border:1.5px solid #fff;padding:3px 6px', label: 'MARVEL STUDIOS' },
   { name: 'A24', sub: 'Movie Studio', type: 'company', id: 41077, style: 'color:#fff;font-size:24px', label: 'A24' }
 ];
-
 document.getElementById('r-prov').innerHTML = providers.map((p, i) => `
   <div class="prov" onclick="openProv(${i})">
     <div class="p-box" style="${p.style}">${p.label}</div>
