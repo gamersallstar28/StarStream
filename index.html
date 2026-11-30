@@ -318,7 +318,11 @@ function showStatus(message, isError=false) {
 
 function makeCard(v, rank=null) {
   const id = escapeHTML(getVideoId(v));
-  const image = escapeHTML(safeURL(v.thumbnail_url) || 'https://placehold.co/400x600/19191f/ffffff?text=StarStream');
+  const image = escapeHTML(
+    safeURL(v.thumbnail_url) ||
+    safeURL(v.tmdb_poster_url) ||
+    'https://placehold.co/400x600/19191f/ffffff?text=StarStream'
+  );
   const title = escapeHTML(v.title || 'Untitled');
   const year = escapeHTML(v.release_year || '—');
   const premium = v.is_premium === true || v.is_premium === 'true';
@@ -359,7 +363,8 @@ function renderHome() {
 function renderHero() {
   const v = heroVideos[heroIndex];
   if (!v) return;
-  const banner = safeURL(v.banner_url) || safeURL(v.thumbnail_url);
+  const banner = safeURL(v.banner_url) || safeURL(v.tmdb_backdrop_url) ||
+    safeURL(v.thumbnail_url) || safeURL(v.tmdb_poster_url);
   document.getElementById('hero').style.backgroundImage = banner ? `url("${banner.replace(/"/g,'%22')}")` : 'none';
   document.getElementById('hero-title').textContent = v.title || 'StarStream';
   document.getElementById('hero-rating').textContent = v.rating || '—';
@@ -506,7 +511,7 @@ async function loadTmdbRow(endpoint,rowId,type){
     row.innerHTML=items.length?items.slice(0,20).map(x=>tmdbCard(x,type)).join(''):'<p class="empty">No TMDB titles found.</p>';
   }catch(error){
     console.warn('TMDB loading error:',error);
-    row.innerHTML=`<p class="empty">${escapeHTML(error.message)} Set your TMDB API key in the code to load this row.</p>`;
+    row.innerHTML=`<p class="empty">${escapeHTML(error.message)} Check that the deployed index.html contains your TMDB v3 API key, then reload the page.</p>`;
   }
 }
 async function loadTmdbCatalog(){
@@ -545,6 +550,49 @@ async function openTmdbDetails(id,type){
 }
 function closeTmdbDetails(){document.getElementById('tmdb-modal').classList.remove('open');}
 
+
+// Fill missing StarStream artwork/metadata from TMDB using each database title.
+// Supabase remains the source of playable video URLs; TMDB only supplies metadata/artwork.
+async function enrichVideosWithTmdb(videos) {
+  if (!tmdbConfigured() || !Array.isArray(videos) || !videos.length) return;
+  const needsLookup = videos.filter(v =>
+    v.title && (!safeURL(v.thumbnail_url) || !safeURL(v.banner_url))
+  ).slice(0, 30);
+
+  let cursor = 0;
+  const workers = Array.from({length: 4}, async () => {
+    while (cursor < needsLookup.length) {
+      const v = needsLookup[cursor++];
+      try {
+        const data = await tmdbFetch('/search/multi?query=' + encodeURIComponent(v.title));
+        const title = String(v.title).trim().toLowerCase();
+        const results = (data.results || []).filter(x =>
+          (x.media_type === 'movie' || x.media_type === 'tv') && (x.poster_path || x.backdrop_path)
+        );
+        const match = results.find(x =>
+          String(x.title || x.name || x.original_title || x.original_name || '').trim().toLowerCase() === title
+        ) || results[0];
+        if (!match) continue;
+
+        if (!safeURL(v.tmdb_poster_url) && match.poster_path)
+          v.tmdb_poster_url = TMDB_IMAGE + 'w500' + match.poster_path;
+        if (!safeURL(v.tmdb_backdrop_url) && (match.backdrop_path || match.poster_path))
+          v.tmdb_backdrop_url = TMDB_IMAGE + 'w1280' + (match.backdrop_path || match.poster_path);
+        if ((!v.rating || v.rating === '—') && Number(match.vote_average))
+          v.rating = Number(match.vote_average).toFixed(1);
+        if (!v.release_year) {
+          const date = match.release_date || match.first_air_date;
+          if (date) v.release_year = date.slice(0, 4);
+        }
+        if (!v.description && match.overview) v.description = match.overview;
+      } catch (error) {
+        console.warn('Artwork lookup failed for:', v.title, error);
+      }
+    }
+  });
+  await Promise.all(workers);
+}
+
 async function init() {
   loadTmdbCatalog();
   if (!supabaseReady) {
@@ -560,6 +608,7 @@ async function init() {
     allVideos = Array.isArray(videoResult.data) ? videoResult.data : [];
     allCategories = Array.isArray(categoryResult.data) ? categoryResult.data : [];
     if (categoryResult.error) console.warn('Categories could not be loaded:',categoryResult.error.message);
+    await enrichVideosWithTmdb(allVideos);
     renderHome();
     showStatus(allVideos.length ? `${allVideos.length} titles available` : 'No videos found in the database.');
     if (!allVideos.length) {
