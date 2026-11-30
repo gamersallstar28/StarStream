@@ -68,7 +68,7 @@ body{background:#090909;color:#fff;padding-bottom:100px;max-width:1280px;margin:
 <div id="v-home">
   <div class="hero-wrap"><div class="hero" id="hero"><button class="h-next" onclick="nextHero()">›</button><div class="h-info"><h1 class="h-title" id="ht">Loading...</h1><div class="meta"><span><b id="hr">0.0</b> / 10 <span class="star">★</span></span><span id="hy">2026</span><span id="hg">Horror</span></div><p class="desc" id="hd"></p><div class="btns"><button class="btn play" id="hp">▶ Play Now</button><button class="btn list" id="hl">❐ Add to List</button></div></div></div></div>
   <section class="sec"><div class="sec-head"><div class="sec-left"><span class="sec-title">TOP 10</span><button class="tab on" onclick="loadT10('all',this)">All</button><button class="tab" onclick="loadT10('movie',this)">Movies</button><button class="tab" onclick="loadT10('tv',this)">TV</button></div><div class="arrows"><span onclick="scr('r10',-350)">‹</span><span onclick="scr('r10',350)">›</span></div></div><div class="row" id="r10"></div></section>
-    <section class="sec" style="border-top:1px solid #1c1c1e;margin-top:14px;padding-top:20px">
+      <section class="sec" style="border-top:1px solid #1c1c1e;margin-top:14px;padding-top:20px">
     <div class="sec-head">
       <span class="sec-title">Streaming Providers</span>
       <div class="arrows">
@@ -76,8 +76,20 @@ body{background:#090909;color:#fff;padding-bottom:100px;max-width:1280px;margin:
         <span onclick="scr('r-prov',350)">›</span>
       </div>
     </div>
-    <div class="row" id="r-prov"></div>
+    <div class="row" id="r-prov">
+      <div class="prov" onclick="openProv(0)"><div class="p-box" style="color:#e50914;font-size:20px;letter-spacing:1.5px">NETFLIX</div><div class="c-title">Netflix</div><div class="c-meta">TV Network</div></div>
+      <div class="prov" onclick="openProv(1)"><div class="p-box" style="color:#888;font-size:11px;letter-spacing:1.5px">AMAZON MGM STUDIOS</div><div class="c-title">Amazon MGM Studios</div><div class="c-meta">Movie Studio</div></div>
+      <div class="prov" onclick="openProv(2)"><div class="p-box" style="color:#ef4444;font-size:18px;letter-spacing:1.5px">SHUDDER</div><div class="c-title">Shudder</div><div class="c-meta">Movie Studio</div></div>
+      <div class="prov" onclick="openProv(3)"><div class="p-box" style="color:#3b82f6;font-size:20px">Disney+</div><div class="c-title">Disney+</div><div class="c-meta">TV Network</div></div>
+      <div class="prov" onclick="openProv(4)"><div class="p-box" style="color:#fff;font-size:21px">tv+</div><div class="c-title">Apple TV+</div><div class="c-meta">TV Network</div></div>
+      <div class="prov" onclick="openProv(5)"><div class="p-box" style="color:#fff;font-size:13px;letter-spacing:2px">BLUMHOUSE</div><div class="c-title">Blumhouse</div><div class="c-meta">Movie Studio</div></div>
+      <div class="prov" onclick="openProv(6)"><div class="p-box" style="color:#f59e0b;font-size:19px">vivamax</div><div class="c-title">Vivamax</div><div class="c-meta">Movie Studio</div></div>
+      <div class="prov" onclick="openProv(7)"><div class="p-box" style="color:#fff;font-size:24px">HBO</div><div class="c-title">HBO</div><div class="c-meta">TV Network</div></div>
+      <div class="prov" onclick="openProv(8)"><div class="p-box" style="color:#fff;font-size:12px;border:1.5px solid #fff;padding:3px 6px">MARVEL STUDIOS</div><div class="c-title">Marvel Studios</div><div class="c-meta">Movie Studio</div></div>
+      <div class="prov" onclick="openProv(9)"><div class="p-box" style="color:#fff;font-size:24px">A24</div><div class="c-title">A24</div><div class="c-meta">Movie Studio</div></div>
+    </div>
   </section>
+
   <div id="cats"></div>
 </div>
 
