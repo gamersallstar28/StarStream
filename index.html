@@ -32,6 +32,32 @@ button,input{font:inherit}
 button{cursor:pointer}
 .hide{display:none!important}
 
+/* StarStream high-refresh performance tuning (up to 120Hz where supported) */
+html, body { -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body { overscroll-behavior-y: contain; }
+.row { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+button, a, .card, .provider, .poster, .tmdb-card, .arrow, .tmdb-hero-dot {
+  -webkit-tap-highlight-color: transparent;
+}
+.poster, .tmdb-card .poster, .arrow, .btn, .provider-box, .tmdb-hero-next, .tmdb-hero-dot {
+  backface-visibility: hidden;
+}
+.poster, .tmdb-card .poster {
+  transition: transform 220ms cubic-bezier(.2,.75,.25,1);
+}
+.btn, .arrow, .tmdb-hero-next, .tmdb-hero-dot {
+  transition: transform 180ms cubic-bezier(.2,.75,.25,1), opacity 180ms ease, background-color 180ms ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .btn:hover, .arrow:hover, .tmdb-hero-next:hover { transform: translateZ(0) scale(1.035); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html, .row { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
 /* Reference-style mobile header / browser-safe top area */
 header{
   height:0;padding:0;border:0;background:transparent;position:relative;z-index:1;
@@ -41,57 +67,37 @@ header{
 .header-actions{display:none}
 .header-btn{display:none}
 
-/* Hero */
+/* TMDB featured hero */
 .hero-wrap{padding:0}
-.hero{
-  height:clamp(610px,82vh,820px);
-  min-height:610px;
-  border-radius:0;
-  position:relative;overflow:hidden;
-  background:#18181b center/cover no-repeat;
-  border:0;display:flex;align-items:flex-end;
-  padding:0 30px 72px;
-}
-.hero:before{
-  content:"";position:absolute;inset:0;
-  background:
-    linear-gradient(180deg,rgba(0,0,0,.02) 0%,rgba(8,8,10,.08) 35%,rgba(8,8,10,.72) 72%,#08080a 100%),
-    linear-gradient(90deg,rgba(8,8,10,.18) 0%,transparent 65%);
-}
-.hero-info{position:relative;z-index:2;width:100%;max-width:660px}
-.eyebrow{display:none}
-.hero-title{
-  font-size:clamp(42px,10vw,76px);font-weight:950;line-height:.9;
-  text-transform:uppercase;margin-bottom:20px;letter-spacing:-2px;
-  text-shadow:0 3px 18px #0009;
-}
-.meta{
-  display:flex;gap:0;align-items:center;flex-wrap:wrap;
-  color:#d6d6da;font-size:16px;font-weight:500;margin-bottom:17px;
-}
-.meta span{display:flex;align-items:center}
-.meta span+span{border-left:1px solid #ffffff38;margin-left:16px;padding-left:16px}
-.star{color:#f5c518}
-.hero-desc{
-  font-size:17px;line-height:1.5;color:#c8c8ce;max-width:650px;
-  margin-bottom:24px;display:-webkit-box;-webkit-line-clamp:2;
-  -webkit-box-orient:vertical;overflow:hidden;
-}
-.actions{display:flex;gap:14px;flex-wrap:wrap}
-.btn{
-  border:0;border-radius:12px;padding:15px 25px;font-size:16px;
-  font-weight:800;min-width:145px;height:58px;
-}
-.btn-primary{background:#fff;color:#09090b}
-.btn-secondary{
-  background:rgba(25,25,29,.72);color:#fff;border:1px solid rgba(255,255,255,.24)
-}
-.hero-next{
-  position:absolute;right:22px;top:51%;z-index:4;transform:translateY(-50%);
-  width:46px;height:60px;border:0;background:transparent;color:#fff;
-  font-size:54px;font-weight:200;line-height:1;
-}
-.dots{display:none}
+.tmdb-hero{height:clamp(610px,82vh,820px);min-height:610px;border-radius:0;position:relative;overflow:hidden;background:#18181b;border:0;display:flex;align-items:flex-end;padding:0 30px 72px}
+/* Touch-friendly horizontal exploration for the featured hero */
+.tmdb-hero{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.tmdb-hero{touch-action:pan-y pinch-zoom;will-change:transform}
+.tmdb-hero-bg,.tmdb-hero-info{will-change:opacity,transform;backface-visibility:hidden}
+.tmdb-hero.is-dragging{cursor:grabbing}
+.tmdb-hero.is-dragging .tmdb-hero-bg{transition:opacity 120ms linear,transform 120ms linear}
+.tmdb-hero-bg{pointer-events:none}
+@media(hover:hover) and (pointer:fine){.tmdb-hero{cursor:grab}.tmdb-hero.is-dragging{cursor:grabbing}}
+
+.tmdb-hero-bg{position:absolute;inset:0;z-index:0;background:#18181b center/cover no-repeat;opacity:1;transform:scale(1.015);transition:opacity 1.8s cubic-bezier(.22,.61,.36,1),transform 7s linear;will-change:opacity,transform}
+.tmdb-hero-bg.is-changing{opacity:0;transform:scale(1.035)}
+.tmdb-hero-info{transition:opacity 1.35s cubic-bezier(.22,.61,.36,1),transform 1.5s cubic-bezier(.22,.61,.36,1)}
+.tmdb-hero-info.is-changing{opacity:0;transform:translateY(10px)}
+.tmdb-hero-actions .btn{height:42px;min-width:0;padding:9px 14px;font-size:13px;line-height:1.1;border-radius:8px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.tmdb-hero-actions #tmdb-hero-play{background:#fff!important;color:#09090b!important;border:1px solid #fff!important}
+.tmdb-hero-actions #tmdb-hero-save{background:rgba(18,18,22,.62)!important;color:#fff!important;border:1px solid rgba(255,255,255,.48)!important}
+.tmdb-hero-actions #tmdb-hero-save svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){.tmdb-hero-bg,.tmdb-hero-info{transition:none!important;transform:none!important}}
+.tmdb-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.02) 0%,rgba(8,8,10,.08) 35%,rgba(8,8,10,.72) 72%,#08080a 100%),linear-gradient(90deg,rgba(8,8,10,.18) 0%,transparent 65%)}
+.tmdb-hero-info{position:relative;z-index:2;width:100%;max-width:660px}
+.tmdb-hero-title{font-size:clamp(36px,8vw,60px);font-weight:950;line-height:.9;text-transform:uppercase;margin-bottom:20px;letter-spacing:-2px;text-shadow:0 3px 18px #0009}
+.tmdb-hero-meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:#d6d6da;font-size:16px;margin-bottom:17px}
+.tmdb-hero-desc{font-size:17px;line-height:1.5;color:#c8c8ce;max-width:650px;margin-bottom:24px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tmdb-hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.tmdb-hero-next{position:absolute;right:22px;top:51%;z-index:4;transform:translateY(-50%);width:46px;height:60px;border:0;background:transparent;color:#fff;font-size:54px;font-weight:200;line-height:1}.tmdb-hero-dots{position:absolute;z-index:4;right:34px;bottom:28px;display:flex;gap:8px}.tmdb-hero-dot{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:#ffffff70;cursor:pointer}.tmdb-hero-dot.active{width:22px;border-radius:8px;background:#fff}
+@media(max-width:700px){.tmdb-hero{height:clamp(590px,82vh,720px);min-height:590px;padding:0 29px 72px}.tmdb-hero-title{font-size:clamp(36px,9vw,54px);letter-spacing:-2.4px}.tmdb-hero-meta{font-size:15px}.tmdb-hero-desc{font-size:16px;max-width:100%}}
+@media(max-width:480px){.tmdb-hero{min-height:585px;height:78vh;padding-left:29px;padding-right:29px;padding-bottom:66px}.tmdb-hero-title{font-size:40px;line-height:.95}.tmdb-hero-desc{font-size:15px;line-height:1.48}.tmdb-hero-meta{font-size:14px}}
+
 
 /* Sections */
 .section{padding:27px 29px 9px}
@@ -113,6 +119,8 @@ header{
   font-size:34px;line-height:24px
 }
 .arrow:last-child{color:#fff}
+.top10-arrows{margin-left:auto;gap:8px}
+.top10-arrows .arrow{width:24px;font-size:30px}
 
 /* Top 10 reference layout */
 .top-card{display:flex;align-items:flex-end;flex:0 0 auto}
@@ -213,6 +221,9 @@ header{
 .tmdb-card .card-title{font-size:19px}
 .tmdb-card .card-meta{font-size:17px}
 .tmdb-label{display:none}
+.discovery-shelf{border-top:1px solid #24242a;padding-top:24px;margin-top:22px}
+.discovery-shelf .section-head{margin-bottom:14px}
+.discovery-shelf .section-title{font-size:22px}
 
 /* Search/all pages */
 .page{padding:28px 29px;min-height:65vh}
@@ -396,32 +407,83 @@ header{
 .provider:nth-child(1) .provider-box{background:#000!important;}
 
 /* All video-card badges share the same dimensions and styling. */
+
+/* Screenshot-matched Top 10 shelf */
+.top10-section{padding-top:28px;padding-bottom:30px;overflow:hidden}
+.top10-head{justify-content:flex-start;gap:16px;margin-bottom:19px}
+.top10-head .section-title{font-size:36px;line-height:1;font-weight:850;letter-spacing:-1px;white-space:nowrap}
+.top10-tabs{display:flex;align-items:center;background:#17171b;border-radius:12px;padding:4px;gap:2px}
+.top10-tab{border:0;background:transparent;color:#a5a5ac;font:inherit;font-size:19px;line-height:1.1;font-weight:500;padding:10px 19px;border-radius:9px;min-width:68px;cursor:pointer}
+.top10-tab.active{background:#2b2b30;color:#fff}
+.top10-next{margin-left:auto;border:0;background:transparent;color:#55555d;font-size:48px;font-weight:200;line-height:1;width:30px;cursor:pointer}
+.top10-row{gap:0;padding:1px 0 20px;overflow-x:auto;scroll-snap-type:x proximity}
+.top10-row .top-card{position:relative;display:flex;align-items:flex-end;flex:0 0 315px;width:315px;scroll-snap-align:start}
+.top10-row .rank{font-size:150px;line-height:.72;font-weight:300;color:var(--bg);-webkit-text-stroke:2px #77777e;letter-spacing:-8px;width:72px;flex:0 0 72px;margin:0 -10px 75px -12px;z-index:1}
+.top10-row .tmdb-card{position:relative;z-index:2;width:231px;flex:0 0 231px;min-width:0}
+.top10-row .poster-wrap{aspect-ratio:2/3;border-radius:10px;margin-bottom:10px}
+.top10-row .card-title{font-size:21px;font-weight:500}
+.top10-row .card-meta{font-size:18px;margin-top:5px}
+.top10-row .card-meta .star{color:#ffbd18;font-size:22px}
+@media(max-width:700px){
+ .top10-section{padding:28px 32px 28px}
+ .top10-head{gap:12px}
+ .top10-head .section-title{font-size:35px}
+ .top10-tab{font-size:18px;padding:10px 16px;min-width:64px}
+ .top10-row .top-card{flex-basis:315px;width:315px}
+ .top10-row .tmdb-card{width:231px;flex-basis:231px}
+ .top10-row .rank{font-size:150px;margin-bottom:75px}
+}
+@media(max-width:480px){
+ .top10-section{padding-left:20px;padding-right:20px}
+ .top10-head{gap:10px}
+ .top10-head .section-title{font-size:21px}
+ .top10-tabs{padding:3px}
+ .top10-tab{font-size:12px;padding:6px 8px;min-width:42px}
+ .top10-row{gap:0}
+ /* Two complete Top 10 cards fit across a phone screen. */
+ .top10-row .top-card{display:flex;flex:0 0 calc((100vw - 56px)/2 - 20px);width:calc((100vw - 56px)/2 - 20px);min-width:0}
+ .top10-row .tmdb-card{width:calc((100vw - 56px)/2 - 76px);flex:0 0 calc((100vw - 56px)/2 - 76px);min-width:0}
+ .top10-row .rank{position:relative;left:auto;bottom:auto;font-size:clamp(76px, 22vw, 92px);line-height:.76;font-weight:850;width:40px;flex:0 0 40px;margin:0 8px 58px 0;letter-spacing:-5px;-webkit-text-stroke:2.5px #77777e}
+ .top10-row .top-card:first-child .rank{margin-left:0}
+ .top10-row .poster-wrap{margin-bottom:8px;border-radius:8px}
+ .top10-row .card-title{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .top10-row .card-meta{font-size:13px;margin-top:3px;white-space:nowrap}
+ .top10-row .card-meta .star{font-size:15px}
+}
+
 </style>
 </head>
 <body>
 <header aria-hidden="true"></header>
 <main>
 <div id="view-home">
-<div class="hero-wrap">
-<section class="hero" id="hero">
-<div class="hero-info">
-<div class="eyebrow">FEATURED ON STARSTREAM</div>
-<h1 class="hero-title" id="hero-title">Welcome to StarStream</h1>
-<div class="meta"><span><b id="hero-rating">—</b> / 10 <span class="star">★</span></span><span id="hero-year">Discover</span><span id="hero-type">Movies &amp; Series</span></div>
-<p class="hero-desc" id="hero-desc">Your entertainment starts here.</p>
-<div class="actions">
-<button class="btn btn-primary" id="hero-play">▶ Play Now</button>
-<button class="btn btn-secondary" id="hero-save">＋ My List</button>
-</div>
-</div>
-<button aria-label="Next featured video" class="hero-next" id="hero-next">›</button>
-<div class="dots" id="hero-dots"></div>
+<div class="tmdb-hero-wrap">
+<section class="tmdb-hero" id="tmdb-hero" aria-label="Featured movie from TMDB">
+ <div class="tmdb-hero-bg" id="tmdb-hero-bg" aria-hidden="true"></div>
+ <div class="tmdb-hero-info">
+  <h1 class="tmdb-hero-title" id="tmdb-hero-title">Discover Movies &amp; Series</h1>
+  <div class="tmdb-hero-meta"><span id="tmdb-hero-rating">★ —/10</span><span id="tmdb-hero-year">Featured on StarStream</span><span id="tmdb-hero-type">Movies &amp; Series</span></div>
+  <p class="tmdb-hero-desc" id="tmdb-hero-desc">Loading featured titles from TMDB…</p>
+  <div class="tmdb-hero-actions"><button class="btn btn-primary" id="tmdb-hero-play" type="button">▶ Play Now</button><button class="btn btn-secondary" id="tmdb-hero-save" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2h9v9.2a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M3.5 7.5V5.8A1.8 1.8 0 0 1 5.3 4h4.2l2 2h7.2"/></svg><span>Add to List</span></button></div>
+ </div>
+ <button aria-label="Next featured title" class="tmdb-hero-next" id="tmdb-hero-next" type="button">›</button>
+ <div class="tmdb-hero-dots" id="tmdb-hero-dots" aria-label="Featured slides"></div>
 </section>
 </div>
-<section class="section top10-section">
-<div class="section-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 class="section-title">TOP 10</h2><div class="filters" style="padding:0;margin:0"><button class="filter active">All</button><button class="filter">Movies</button><button class="filter">TV</button></div></div><div class="arrows"><button class="arrow" onclick="scrollRow('top-row',-330)">‹</button><button class="arrow" onclick="scrollRow('top-row',330)">›</button></div></div>
-<div class="row" id="top-row"><p class="empty">Loading Top 10…</p></div>
+
+<section class="section tmdb-section top10-section" id="top10-section">
+<div class="section-head top10-head">
+  <h2 class="section-title">TOP 10</h2>
+  <div class="top10-tabs" role="tablist" aria-label="Top 10 category">
+    <button class="top10-tab active" type="button" role="tab" aria-selected="true" data-top10-type="all">All</button>
+    <button class="top10-tab" type="button" role="tab" aria-selected="false" data-top10-type="movie">Movies</button>
+    <button class="top10-tab" type="button" role="tab" aria-selected="false" data-top10-type="tv">TV</button>
+  </div>
+  <div class="arrows top10-arrows"><button class="arrow" type="button" aria-label="Scroll Top 10 left" onclick="scrollRow('tmdb-top10-row',-320)">‹</button><button class="arrow" type="button" aria-label="Scroll Top 10 right" onclick="scrollRow('tmdb-top10-row',320)">›</button></div>
+</div>
+<div class="row top10-row" id="tmdb-top10-row"><p class="empty">Loading Top 10…</p></div>
 </section>
+
 <section class="section providers-section" style="border-top:1px solid #24242a;margin-top:16px;padding-top:29px">
 <div class="section-head"><h2 class="section-title">Streaming Providers</h2><div class="arrows"><button class="arrow" onclick="scrollRow('provider-row',-330)">‹</button><button class="arrow" onclick="scrollRow('provider-row',330)">›</button></div></div>
 <div class="row provider-grid" id="provider-row">
@@ -437,22 +499,23 @@ header{
 <article class="provider"><div class="provider-box"><img alt="Marvel Studios logo" class="provider-banner" loading="lazy" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QGsRXhpZgAATU0AKgAAAAgABwESAAMAAAABAAEAAAEaAAUAAAABAAAAYgEbAAUAAAABAAAAagEoAAMAAAABAAIAAAExAAIAAAAkAAAAcgEyAAIAAAAUAAAAlodpAAQAAAABAAAAqgAAAAAAAABIAAAAAQAAAEgAAAABQWRvYmUgUGhvdG9zaG9wIENDIDIwMTUgKE1hY2ludG9zaCkAMjAyNjoxMjowMSAwMDoyMDowNQAAD5AAAAcAAAAEMDIyMZADAAIAAAAUAAABZJAEAAIAAAAUAAABeJAQAAIAAAAHAAABjJARAAIAAAAHAAABlJASAAIAAAAHAAABnJEBAAcAAAAEAQIDAJKQAAIAAAAENzAwAJKRAAIAAAAENzAwAJKSAAIAAAAENzAwAKAAAAcAAAAEMDEwMKABAAMAAAABAAEAAKACAAQAAAABAAACgKADAAQAAAABAAABaKQGAAMAAAABAAAAAAAAAAAyMDI2OjEyOjAxIDAwOjIwOjA1ADIwMTY6MDU6MjAgMTU6NTQ6NTkAKzA4OjAwAAArMDg6MDAAACswODowMAAA/+0AglBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAABJHAFaAAMbJUccAgAAAgACHAI/AAsxNTU0NTktMDQwMBwCPgAIMjAxNjA1MjAcAjcACDIwMjYxMjAxHAI8AAswMDIwMDUrMDgwMAA4QklNBCUAAAAAABC8IEsarjAlvllValbhSVOs/8AAEQgBaAKAAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMAAgICAgICAwICAwUDAwMFBgUFBQUGCAYGBgYGCAoICAgICAgKCgoKCgoKCgwMDAwMDA4ODg4ODw8PDw8PDw8PD//bAEMBAgMDBAQEBwQEBxALCQsQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEP/dAAQAKP/aAAwDAQACEQMRAD8A/n/ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9D+f+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/0f5/6KKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/S/n/ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9P+f+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/1P5/6KKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/V/n/ooooAKKKKACiipEV3ZUXq3FAEdFewf8KI+KH/AECB/wCBEH/xdH/CiPih/wBAgf8AgRB/8XXnf2hhv+fsf/Aj7X/U/iD/AKAan/gD/wAjx+ivYP8AhRHxQ/6BA/8AAiD/AOLo/wCFEfFD/oED/wACIP8A4uj+0MN/z9j/AOBB/qfxB/0A1P8AwB/5Hj9Fewf8KI+KH/QIH/gRB/8AF0f8KI+KH/QIH/gRB/8AF0f2hhv+fsf/AAIP9T+IP+gGp/4A/wDI8for2D/hRHxQ/wCgQP8AwIg/+Lo/4UR8UP8AoED/AMCIP/i6P7Qw3/P2P/gQf6n8Qf8AQDU/8Af+R4/RXsH/AAoj4of9Agf+BEH/AMXR/wAKI+KH/QIH/gRB/wDF0f2hhv8An7H/AMCD/U/iD/oBqf8AgD/yPH6K9g/4UR8UP+gQP/AiD/4uj/hRHxQ/6BA/8CIP/i6P7Qw3/P2P/gQf6n8Qf9ANT/wB/wCR4/RXsH/CiPih/wBAgf8AgRB/8XR/woj4of8AQIH/AIEQf/F0f2hhv+fsf/Ag/wBT+IP+gGp/4A/8jx+ivYP+FEfFD/oED/wIg/8Ai6P+FEfFD/oED/wIg/8Ai6P7Qw3/AD9j/wCBB/qfxB/0A1P/AAB/5Hj9Fewf8KI+KH/QIH/gRB/8XR/woj4of9Agf+BEH/xdH9oYb/n7H/wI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x7/6Hfwz/wB93n/yLR/w5P8Aj3/0O/hn/vu8/wDkWvg//huf9rzOf+Fs+IPp9tk/xo/4bn/a8zn/AIWz4g+n22T/ABoA+8P+HJ/x7/6Hfwz/AN93n/yLR/w5P+Pf/Q7+Gf8Avu8/+Ra+D/8Ahuf9rzOf+Fs+IPp9tk/xo/4bn/a8zn/hbPiD6fbZP8aAPvD/AIcn/Hv/AKHfwz/33ef/ACLR/wAOT/j3/wBDv4Z/77vP/kWvg/8A4bn/AGvM5/4Wz4g+n22T/Gj/AIbn/a8zn/hbPiD6fbZP8aAPvD/hyf8AHv8A6Hfwz/33ef8AyLR/w5P+Pf8A0O/hn/vu8/8AkWvg/wD4bn/a8zn/AIWz4g+n22T/ABo/4bn/AGvM5/4Wz4g+n22T/GgD7w/4cn/Hv/od/DP/AH3ef/ItH/Dk/wCPf/Q7+Gf++7z/AORa+D/+G5/2vM5/4Wz4g+n22T/Gj/huf9rzOf8AhbPiD6fbZP8AGgD7w/4cn/Hv/od/DP8A33ef/ItH/Dk/49/9Dv4Z/wC+7z/5Fr4P/wCG5/2vM5/4Wz4g+n22T/Gj/huf9rzOf+Fs+IPp9tk/xoA+xPHf/BH343eAfA/iHx3qfjLw7cWXhzT7rUp44HuzK8NpE0zhAbYAttU4BIye9fkZX09rH7Z/7U/iDR73QNa+J+u3unalBLbXMEt5I8csEylJEdSSCrKSCD2r5hoAKKKKACiiigD/1v5/6KKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/X/n/ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9D+f+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/0f5/6KKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/S/n/ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9P+f+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/1P5/6KKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/V/n/ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9k="/></div><div class="provider-name">Marvel Studios</div><div class="provider-sub">Movie Studio</div></article>
 </div>
 <div class="provider-results section" id="provider-results" aria-live="polite" hidden>
-  <div class="section-head"><h2 class="section-title" id="provider-results-title">Movies</h2></div>
+  <div class="section-head"><h2 class="section-title" id="provider-results-title">Movies</h2><div class="arrows"><button class="arrow" aria-label="Scroll provider results left" onclick="scrollRow('provider-results-row',-330)">‹</button><button class="arrow" aria-label="Scroll provider results right" onclick="scrollRow('provider-results-row',330)">›</button></div></div>
   <div class="row" id="provider-results-row"><p class="empty">Choose a provider to browse its titles.</p></div>
 </div>
 </section>
 <section class="section tmdb-section">
-<div class="section-head"><h2 class="section-title">Trending</h2></div>
+<div class="section-head"><h2 class="section-title">Trending</h2><div class="arrows"><button class="arrow" aria-label="Scroll Trending left" onclick="scrollRow('tmdb-trending-row',-330)">‹</button><button class="arrow" aria-label="Scroll Trending right" onclick="scrollRow('tmdb-trending-row',330)">›</button></div></div>
 <div class="row" id="tmdb-trending-row"><p class="empty">Loading trending titles…</p></div>
 </section>
 <section class="section tmdb-section">
-<div class="section-head"><h2 class="section-title">New Movies</h2></div>
+<div class="section-head"><h2 class="section-title">New Movies</h2><div class="arrows"><button class="arrow" aria-label="Scroll New Movies left" onclick="scrollRow('tmdb-movies-row',-330)">‹</button><button class="arrow" aria-label="Scroll New Movies right" onclick="scrollRow('tmdb-movies-row',330)">›</button></div></div>
 <div class="row" id="tmdb-movies-row"><p class="empty">Loading new movies…</p></div>
 </section>
 <section class="section tmdb-section">
-<div class="section-head"><h2 class="section-title">Series</h2></div>
+<div class="section-head"><h2 class="section-title">Series</h2><div class="arrows"><button class="arrow" aria-label="Scroll Series left" onclick="scrollRow('tmdb-tv-row',-330)">‹</button><button class="arrow" aria-label="Scroll Series right" onclick="scrollRow('tmdb-tv-row',330)">›</button></div></div>
 <div class="row" id="tmdb-tv-row"><p class="empty">Loading popular series…</p></div>
 </section>
+<div id="discovery-shelves"></div>
 <div id="category-sections"></div>
 <div class="status" id="home-status">Connecting to StarStream…</div>
 </div>
@@ -545,9 +608,6 @@ const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_K
 
 let allVideos = [];
 let allCategories = [];
-let heroVideos = [];
-let heroIndex = 0;
-let heroTimer = null;
 let activeCategory = 'all';
 let currentView = 'home';
 let hlsInstance = null;
@@ -624,58 +684,30 @@ function filterByCategory(videos, categoryId) {
   return categoryId === 'all' ? videos : videos.filter(v => String(v.category_id) === String(categoryId));
 }
 function renderHome() {
-  const top = [...allVideos].sort((a,b) => Number(b.views_count||0)-Number(a.views_count||0)).slice(0,10);
-  document.getElementById('top-row').innerHTML = top.map((v,i) => makeCard(v,i+1)).join('');
   document.getElementById('category-sections').innerHTML = allCategories.map(c => {
+    // Sci-Fi and Comedy already have dedicated TMDB discovery shelves above;
+    // skip their duplicate database-category sections at the bottom of Home.
+    const categoryName = String(c.name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '');
+    if (categoryName === 'scifi' || categoryName === 'comedy') return '';
     const items = allVideos.filter(v => String(v.category_id) === String(c.category_id));
     if (!items.length) return '';
     const rowId = 'category-' + String(c.category_id).replace(/[^a-zA-Z0-9_-]/g,'');
     return `<section class="section"><div class="section-head"><h2 class="section-title">${escapeHTML(c.name)}</h2><div class="arrows"><button class="arrow" onclick="scrollRow('${rowId}',-330)">‹</button><button class="arrow" onclick="scrollRow('${rowId}',330)">›</button></div></div><div class="row" id="${rowId}">${items.map(v=>makeCard(v)).join('')}</div></section>`;
   }).join('');
-  heroVideos = allVideos.slice(0, Math.min(5, allVideos.length));
-  heroIndex = 0;
-  renderHero();
-  startHeroTimer();
 }
-function renderHero() {
-  const v = heroVideos[heroIndex];
-  if (!v) return;
-  const banner = safeURL(v.banner_url) || safeURL(v.tmdb_backdrop_url) ||
-    safeURL(v.backdrop_url) || safeURL(v.thumbnail_url) || safeURL(v.poster_url) ||
-    safeURL(v.image_url) || safeURL(v.tmdb_poster_url);
-  document.getElementById('hero').style.backgroundImage = banner ? `url("${banner.replace(/"/g,'%22')}")` : 'none';
-  document.getElementById('hero-title').textContent = v.title || 'StarStream';
-  document.getElementById('hero-rating').textContent = v.rating || '—';
-  document.getElementById('hero-year').textContent = v.release_year || 'New release';
-  document.getElementById('hero-type').textContent = v.is_premium ? 'Premium' : 'Free to watch';
-  document.getElementById('hero-desc').textContent = v.description || 'Discover this title on StarStream.';
-  document.getElementById('hero-play').onclick = () => openPlayer(v);
-  updateHeroSaveButton(v);
-  document.getElementById('hero-save').onclick = () => toggleSaved(v);
-  document.getElementById('hero-dots').innerHTML = heroVideos.map((_,i)=>`<button class="dot ${i===heroIndex?'active':''}" aria-label="Featured item ${i+1}" onclick="setHero(${i})"></button>`).join('');
-}
-function updateHeroSaveButton(v) {
-  document.getElementById('hero-save').textContent = isSaved(v) ? '✓ Added to My List' : '＋ My List';
-}
-function setHero(i) { heroIndex = i; renderHero(); }
-function nextHero() { if (heroVideos.length > 1) { heroIndex = (heroIndex+1)%heroVideos.length; renderHero(); } }
-function startHeroTimer() {
-  clearInterval(heroTimer);
-  if (heroVideos.length > 1) heroTimer = setInterval(nextHero, 7000);
-}
+
 function toggleSaved(v) {
   const id = getVideoId(v);
   if (!id) return;
   if (isSaved(v)) myListIds = myListIds.filter(x=>x!==id);
   else myListIds.push(id);
   saveList();
-  if (heroVideos[heroIndex] && getVideoId(heroVideos[heroIndex])===id) updateHeroSaveButton(v);
   if (currentView==='list') renderGrid('all-grid', savedVideos(), 'Your list is empty. Add a title from Home.');
-  const btn = document.getElementById('hero-save');
-  if (heroVideos[heroIndex] && getVideoId(heroVideos[heroIndex])===id) btn.textContent = isSaved(v) ? '✓ Added to My List' : '＋ My List';
 }
 function savedVideos() {
-  return myListIds.map(id=>allVideos.find(v=>getVideoId(v)===id)).filter(Boolean);
+  let tmdbSaved=[];
+  try { tmdbSaved=JSON.parse(localStorage.getItem('starstream_tmdb_saved_v1')||'[]'); if(!Array.isArray(tmdbSaved))tmdbSaved=[]; } catch {}
+  return myListIds.map(id=>allVideos.find(v=>getVideoId(v)===id)||tmdbSaved.find(v=>getVideoId(v)===id)).filter(Boolean);
 }
 function scrollRow(id, amount) {
   const el = document.getElementById(id);
@@ -774,13 +806,14 @@ async function tmdbFetch(path){
 }
 function tmdbTitle(item,type){return type==='tv'?(item.name||item.original_name):(item.title||item.original_title);}
 function tmdbYear(item,type){const date=type==='tv'?item.first_air_date:item.release_date;return date?date.slice(0,4):'—';}
-function tmdbCard(item,type,recentlyAdded=false){
+function tmdbCard(item,type,recentlyAdded=false,rank=null){
   if(type==='all') type=item.media_type==='tv'?'tv':'movie';
   const title=escapeHTML(tmdbTitle(item,type)||'Untitled');
   const poster=item.poster_path?TMDB_IMAGE+'w342'+item.poster_path:'https://placehold.co/400x600/19191f/ffffff?text=No+Poster';
   const rating=Number(item.vote_average||0).toFixed(1);
   const badge=recentlyAdded?'<span class="badge"><span class="badge-text">Recently Added</span></span>':'';
-  return `<article class="tmdb-card" data-tmdb-id="${Number(item.id)}" data-tmdb-type="${type}" tabindex="0" role="button" aria-label="View details for ${title}"><div class="poster-wrap"><img class="poster" loading="lazy" src="${escapeHTML(poster)}" alt="${title} poster" onerror="this.onerror=null;this.src='https://placehold.co/400x600/19191f/ffffff?text=No+Poster'">${badge}</div><div class="card-title">${title}</div><div class="card-meta"><span class="star">★</span> ${rating} &nbsp; ${escapeHTML(tmdbYear(item,type))}</div></article>`;
+  const card = `<article class="tmdb-card" data-tmdb-id="${Number(item.id)}" data-tmdb-type="${type}" tabindex="0" role="button" aria-label="View details for ${title}"><div class="poster-wrap"><img class="poster" loading="lazy" src="${escapeHTML(poster)}" alt="${title} poster" onerror="this.onerror=null;this.src='https://placehold.co/400x600/19191f/ffffff?text=No+Poster'">${badge}</div><div class="card-title">${title}</div><div class="card-meta"><span class="star">★</span> ${rating} &nbsp; ${escapeHTML(tmdbYear(item,type))}</div></article>`;
+  return rank ? `<div class="top-card"><div class="rank">${rank}</div>${card}</div>` : card;
 }
 async function loadTmdbRow(endpoint,rowId,type,showRecentlyAdded=false){
   const row=document.getElementById(rowId);
@@ -791,6 +824,82 @@ async function loadTmdbRow(endpoint,rowId,type,showRecentlyAdded=false){
   }catch(error){
     console.warn('TMDB loading error:',error);
     row.innerHTML=`<p class="empty">${escapeHTML(error.message)} Check that the deployed index.html contains your TMDB v3 API key, then reload the page.</p>`;
+  }
+}
+let top10CurrentType='all';
+async function loadTop10Movies(type=top10CurrentType){
+  const row=document.getElementById('tmdb-top10-row');
+  if(!row) return;
+  top10CurrentType=type;
+  row.innerHTML='<p class="empty">Loading Top 10…</p>';
+  try{
+    const endpoint=type==='movie'?'/movie/popular?page=1':type==='tv'?'/tv/popular?page=1':'/trending/all/week?page=1';
+    const data=await tmdbFetch(endpoint);
+    const items=(data.results||[]).filter(item=>item && item.id && item.poster_path).slice(0,10);
+    row.innerHTML=items.length?items.map((item,index)=>{
+      const mediaType=type==='all'?(item.media_type==='tv'?'tv':'movie'):type;
+      return tmdbCard(item,mediaType, false,index+1);
+    }).join(''):'<p class="empty">Walang Top 10 results mula sa TMDB ngayon.</p>';
+  }catch(error){
+    console.warn('Top 10 TMDB loading error:',error);
+    row.innerHTML=`<p class="empty">Hindi ma-load ang Top 10 mula sa TMDB. ${escapeHTML(error.message||'Pakisubukan ulit mamaya.')}</p>`;
+  }
+}
+function setupTop10Tabs(){
+  document.querySelectorAll('.top10-tab').forEach(button=>button.addEventListener('click',()=>{
+    document.querySelectorAll('.top10-tab').forEach(tab=>{
+      const active=tab===button;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));
+    });
+    loadTop10Movies(button.dataset.top10Type||'all');
+  }));
+}
+
+// Independent discovery shelves: each genre/type has its own horizontal poster row.
+const discoveryShelves = [
+  {id:'shelf-horror', title:'Horror', path:'/discover/movie?with_genres=27&sort_by=popularity.desc', type:'movie'},
+  {id:'shelf-action', title:'Action', path:'/discover/movie?with_genres=28&sort_by=popularity.desc', type:'movie'},
+  {id:'shelf-comedy', title:'Comedy', path:'/discover/movie?with_genres=35&sort_by=popularity.desc', type:'movie'},
+  {id:'shelf-romance', title:'Romance', path:'/discover/movie?with_genres=10749&sort_by=popularity.desc', type:'movie'},
+  {id:'shelf-scifi', title:'Sci-Fi', path:'/discover/movie?with_genres=878&sort_by=popularity.desc', type:'movie'},
+  {id:'shelf-thriller', title:'Thriller', path:'/discover/movie?with_genres=53&sort_by=popularity.desc', type:'movie'},
+  {id:'shelf-animation', title:'Animation', path:'/discover/movie?with_genres=16&sort_by=popularity.desc', type:'movie'},
+  {id:'shelf-documentary', title:'Documentary', path:'/discover/movie?with_genres=99&sort_by=popularity.desc', type:'movie'},
+  {id:'shelf-popular-tv', title:'Popular TV', path:'/tv/popular', type:'tv'},
+  {id:'shelf-tv-action', title:'TV Action', path:'/discover/tv?with_genres=10759&sort_by=popularity.desc', type:'tv'},
+  {id:'shelf-tv-comedy', title:'TV Comedy', path:'/discover/tv?with_genres=35&sort_by=popularity.desc', type:'tv'},
+  {id:'shelf-tv-drama', title:'TV Drama', path:'/discover/tv?with_genres=18&sort_by=popularity.desc', type:'tv'},
+  {id:'shelf-popular-week', title:'Popular This Week', path:'/trending/movie/week', type:'movie'},
+  {id:'shelf-recent-movies', title:'Recent Movies', path:'/movie/now_playing', type:'movie', recent:true},
+  {id:'shelf-recent-tv', title:'Recent TV', path:'/tv/airing_today', type:'tv'},
+  {id:'shelf-highly-rated', title:'Highly Rated', path:'/movie/top_rated', type:'movie'},
+  {id:'shelf-related', title:'Top Related Movies', related:true, type:'movie'}
+];
+function renderDiscoveryShelves(){
+  const host=document.getElementById('discovery-shelves');
+  host.innerHTML=discoveryShelves.map(s=>`<section class="section discovery-shelf"><div class="section-head"><h2 class="section-title">${escapeHTML(s.title)}</h2><div class="arrows"><button class="arrow" aria-label="Scroll ${escapeHTML(s.title)} left" onclick="scrollRow('${s.id}',-330)">‹</button><button class="arrow" aria-label="Scroll ${escapeHTML(s.title)} right" onclick="scrollRow('${s.id}',330)">›</button></div></div><div class="row" id="${s.id}"><p class="empty">Loading ${escapeHTML(s.title)}…</p></div></section>`).join('');
+}
+async function loadDiscoveryShelf(s){
+  const row=document.getElementById(s.id);
+  try{
+    let data;
+    if(s.related){
+      const trending=await tmdbFetch('/trending/movie/week');
+      const seed=(trending.results||[]).find(x=>x.id);
+      if(!seed) throw new Error('No movie available to find related titles.');
+      data=await tmdbFetch('/movie/'+Number(seed.id)+'/recommendations');
+    } else data=await tmdbFetch(s.path);
+    const items=(data.results||[]).filter(x=>x.poster_path);
+    row.innerHTML=items.length?items.slice(0,20).map(x=>tmdbCard(x,s.type,!!s.recent)).join(''):'<p class="empty">Wala pang titles sa section na ito.</p>';
+  }catch(error){
+    console.warn('Discovery shelf error ('+s.title+'):',error);
+    row.innerHTML='<p class="empty">Hindi ma-load ang '+escapeHTML(s.title)+'. Pakisubukan ulit mamaya.</p>';
+  }
+}
+async function loadAllDiscoveryShelves(){
+  renderDiscoveryShelves();
+  // Small batches keep requests friendly to the TMDB API and mobile connections.
+  for(let i=0;i<discoveryShelves.length;i+=4){
+    await Promise.all(discoveryShelves.slice(i,i+4).map(loadDiscoveryShelf));
   }
 }
 // Streaming-provider and studio browsing. Streaming availability is filtered to the
@@ -878,16 +987,148 @@ function setupProviderCards(){
   });
 }
 
+let tmdbHeroItems=[];
+let tmdbHeroIndex=0;
+let tmdbHeroTimer=null;
+let tmdbHeroTransitionToken=0;
+function tmdbHeroVideo(item){
+ const type=item.media_type==='tv'?'tv':'movie';
+ return {id:'tmdb-'+type+'-'+item.id,video_id:'tmdb-'+type+'-'+item.id,title:tmdbTitle(item,type)||'Featured on StarStream',description:item.overview||'Discover this title on StarStream.',rating:Number(item.vote_average||0).toFixed(1),release_year:tmdbYear(item,type),type:type==='tv'?'TV':'Movie',tmdb_poster_url:item.poster_path?TMDB_IMAGE+'w500'+item.poster_path:'',tmdb_backdrop_url:item.backdrop_path?TMDB_IMAGE+'w1280'+item.backdrop_path:'',tmdb_id:item.id,media_type:type};
+}
+function updateTmdbHeroSaveButton(video){
+ const button=document.getElementById('tmdb-hero-save');
+ button.querySelector('span').textContent=isSaved(video)?'✓ Added to List':'Add to List';
+}
+function showTmdbHero(index=0){
+ if(!tmdbHeroItems.length)return;
+ tmdbHeroIndex=(index+tmdbHeroItems.length)%tmdbHeroItems.length;
+ const item=tmdbHeroItems[tmdbHeroIndex];
+ const video=tmdbHeroVideo(item);
+ const type=video.media_type;
+ const backdrop=video.tmdb_backdrop_url||video.tmdb_poster_url;
+ const heroBg=document.getElementById('tmdb-hero-bg');
+ const heroInfo=document.querySelector('.tmdb-hero-info');
+ const token=++tmdbHeroTransitionToken;
+ const nextImage=backdrop?`url(\"${backdrop}\")`:'';
+ const preload=new Image();
+ if(backdrop)preload.src=backdrop;
+ heroBg.classList.add('is-changing');heroInfo.classList.add('is-changing');
+ // Let the current slide fade away before replacing its content.
+ setTimeout(()=>{
+  if(token!==tmdbHeroTransitionToken)return;
+  heroBg.style.backgroundImage=nextImage;
+  document.getElementById('tmdb-hero-title').textContent=video.title;
+  document.getElementById('tmdb-hero-rating').textContent='★ '+video.rating+'/10';
+  document.getElementById('tmdb-hero-year').textContent=video.release_year;
+  document.getElementById('tmdb-hero-type').textContent=type==='tv'?'TV Series':'Movie';
+  document.getElementById('tmdb-hero-desc').textContent=video.description;
+  document.getElementById('tmdb-hero-play').onclick=()=>openPlayer(video);
+  updateTmdbHeroSaveButton(video);
+  document.getElementById('tmdb-hero-save').onclick=()=>{
+    let cached=[];try{cached=JSON.parse(localStorage.getItem('starstream_tmdb_saved_v1')||'[]');if(!Array.isArray(cached))cached=[];}catch{}
+    const id=getVideoId(video);
+    if(isSaved(video)){myListIds=myListIds.filter(x=>x!==id);cached=cached.filter(x=>getVideoId(x)!==id);}
+    else{myListIds.push(id);cached=cached.filter(x=>getVideoId(x)!==id);cached.push(video);}
+    saveList();localStorage.setItem('starstream_tmdb_saved_v1',JSON.stringify(cached));updateTmdbHeroSaveButton(video);
+    if(currentView==='list')renderGrid('all-grid',savedVideos(),'Your list is empty. Add a title from Home.');
+  };
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(token!==tmdbHeroTransitionToken)return;
+    heroBg.classList.remove('is-changing');heroInfo.classList.remove('is-changing');
+  }));
+ },650);
+ const dots=document.getElementById('tmdb-hero-dots');
+ dots.innerHTML=tmdbHeroItems.map((_,i)=>`<button class="tmdb-hero-dot ${i===tmdbHeroIndex?'active':''}" type="button" aria-label="Show featured slide ${i+1}" data-slide="${i}"></button>`).join('');
+ dots.querySelectorAll('[data-slide]').forEach(dot=>dot.addEventListener('click',()=>{showTmdbHero(Number(dot.dataset.slide));startTmdbHeroTimer();}));
+}
+async function loadTmdbHero(){
+ const title=document.getElementById('tmdb-hero-title');
+ try{
+  const data=await tmdbFetch('/trending/all/week?page=1');
+  tmdbHeroItems=(data.results||[]).filter(x=>x&&x.id&&(x.backdrop_path||x.poster_path)).slice(0,10);
+  if(tmdbHeroItems.length){showTmdbHero(0);startTmdbHeroTimer();}
+  else {title.textContent='Discover Movies & Series';document.getElementById('tmdb-hero-desc').textContent='No featured titles are available from TMDB right now.';}
+ }catch(error){title.textContent='Featured titles unavailable';document.getElementById('tmdb-hero-desc').textContent='Unable to load the featured title from TMDB. '+(error.message||'Please try again later.');}
+}
+function nextTmdbHero(){if(tmdbHeroItems.length>1)showTmdbHero(tmdbHeroIndex+1);}
+function previousTmdbHero(){if(tmdbHeroItems.length>1)showTmdbHero(tmdbHeroIndex-1);}
+function startTmdbHeroTimer(){clearInterval(tmdbHeroTimer);if(tmdbHeroItems.length>1)tmdbHeroTimer=setInterval(nextTmdbHero,7000);}
+function setupTmdbHero(){
+ const hero=document.getElementById('tmdb-hero');
+ let startX=0,startY=0,pointerId=null,mouseSwipe=false,horizontalSwipe=false;
+ let touchStartX=0,touchStartY=0,touchActive=false,touchMoved=false,suppressHeroClickUntil=0;
+ const finishSwipe=(dx)=>{
+  if(Math.abs(dx)>=26){
+   if(dx<0)nextTmdbHero();else previousTmdbHero();
+   suppressHeroClickUntil=Date.now()+450;
+  }
+  hero.classList.remove('is-dragging');
+  startTmdbHeroTimer();
+ };
+ // Native touch handlers are used on phones/tablets for reliable iOS Safari swiping.
+ hero.addEventListener('touchstart',event=>{
+  if(!event.touches||event.touches.length!==1)return;
+  const t=event.touches[0];touchStartX=t.clientX;touchStartY=t.clientY;touchActive=true;touchMoved=false;
+  clearInterval(tmdbHeroTimer);
+ },{passive:true,capture:true});
+ hero.addEventListener('touchmove',event=>{
+  if(!touchActive||!event.touches||event.touches.length!==1)return;
+  const t=event.touches[0],dx=t.clientX-touchStartX,dy=t.clientY-touchStartY;
+  if(!touchMoved&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.08){touchMoved=true;hero.classList.add('is-dragging');}
+  if(touchMoved&&event.cancelable)event.preventDefault();
+ },{passive:false,capture:true});
+ hero.addEventListener('touchend',event=>{
+  if(!touchActive)return;
+  const t=event.changedTouches&&event.changedTouches[0];
+  const dx=t?t.clientX-touchStartX:0,dy=t?t.clientY-touchStartY:0;
+  const didSwipe=touchMoved&&Math.abs(dx)>=26&&Math.abs(dx)>Math.abs(dy)*1.05;
+  touchActive=false;touchMoved=false;
+  if(didSwipe)finishSwipe(dx);else{hero.classList.remove('is-dragging');startTmdbHeroTimer();}
+ },{passive:true,capture:true});
+ hero.addEventListener('touchcancel',()=>{touchActive=false;touchMoved=false;hero.classList.remove('is-dragging');startTmdbHeroTimer();},{passive:true,capture:true});
+ // Pointer handling remains for mouse/trackpad drag on desktop; touch is handled above.
+ hero.addEventListener('pointerdown',event=>{
+  if(event.pointerType==='touch'||(event.pointerType==='mouse'&&event.button!==0))return;
+  startX=event.clientX;startY=event.clientY;pointerId=event.pointerId;mouseSwipe=true;horizontalSwipe=false;
+  clearInterval(tmdbHeroTimer);
+ });
+ hero.addEventListener('pointermove',event=>{
+  if(!mouseSwipe||event.pointerId!==pointerId)return;
+  const dx=event.clientX-startX,dy=event.clientY-startY;
+  if(!horizontalSwipe&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.08){horizontalSwipe=true;hero.classList.add('is-dragging');try{hero.setPointerCapture(event.pointerId);}catch{}}
+  if(horizontalSwipe&&event.cancelable)event.preventDefault();
+ });
+ hero.addEventListener('pointerup',event=>{
+  if(!mouseSwipe||event.pointerId!==pointerId)return;
+  const dx=event.clientX-startX,dy=event.clientY-startY;
+  const didSwipe=horizontalSwipe&&Math.abs(dx)>=26&&Math.abs(dx)>Math.abs(dy)*1.05;
+  mouseSwipe=false;pointerId=null;horizontalSwipe=false;
+  if(didSwipe)finishSwipe(dx);else{hero.classList.remove('is-dragging');startTmdbHeroTimer();}
+ });
+ const cancelPointer=()=>{mouseSwipe=false;pointerId=null;horizontalSwipe=false;hero.classList.remove('is-dragging');startTmdbHeroTimer();};
+ hero.addEventListener('pointercancel',cancelPointer);
+ hero.addEventListener('lostpointercapture',()=>{if(mouseSwipe)cancelPointer();});
+ hero.addEventListener('click',event=>{if(Date.now()<suppressHeroClickUntil){event.preventDefault();event.stopPropagation();}},true);
+ document.getElementById('tmdb-hero-next').addEventListener('click',()=>{nextTmdbHero();startTmdbHeroTimer();});
+}
+
 async function loadTmdbCatalog(){
+  setupTop10Tabs();
+  setupTmdbHero();
   if(!tmdbConfigured()){
-    ['tmdb-trending-row','tmdb-movies-row','tmdb-tv-row'].forEach(id=>document.getElementById(id).innerHTML='<p class="empty">Add your TMDB v3 API Key in the code to enable automatic movie and series updates.</p>');
+    ['tmdb-top10-row','tmdb-trending-row','tmdb-movies-row','tmdb-tv-row'].forEach(id=>document.getElementById(id).innerHTML='<p class="empty">Add your TMDB v3 API Key in the code to enable automatic movie and series updates.</p>');
+    renderDiscoveryShelves();
+    discoveryShelves.forEach(s=>document.getElementById(s.id).innerHTML='<p class="empty">Add your TMDB v3 API Key to load this section.</p>');
     return;
   }
   await Promise.all([
+    loadTmdbHero(),
+    loadTop10Movies(),
     loadTmdbRow('/trending/all/week','tmdb-trending-row','all'),
     loadTmdbRow('/movie/now_playing','tmdb-movies-row','movie',true),
     loadTmdbRow('/tv/popular','tmdb-tv-row','tv')
   ]);
+  await loadAllDiscoveryShelves();
 }
 async function openTmdbDetails(id,type){
   const modal=document.getElementById('tmdb-modal');
@@ -1027,14 +1268,12 @@ async function init() {
     renderHome();
     showStatus(allVideos.length ? `${allVideos.length} titles available` : 'No videos found in the database.');
     if (!allVideos.length) {
-      document.getElementById('hero-title').textContent='Welcome to StarStream';
-      document.getElementById('hero-desc').textContent='Your video catalog is currently empty.';
+      /* Featured content is populated independently from TMDB. */
     }
   } catch (error) {
     console.error('StarStream initialization error:',error);
     showStatus('Database connection failed: '+(error.message||'Unknown error'),true);
-    document.getElementById('hero-title').textContent='Unable to load videos';
-    document.getElementById('hero-desc').textContent='Check your Supabase URL, publishable key, table names, and Row Level Security policies.';
+    /* TMDB featured content remains available if the video library is offline. */
   }
 }
 
@@ -1074,7 +1313,6 @@ document.addEventListener('keydown',e=>{
   }
 });
 document.getElementById('search-input').addEventListener('input',e=>runSearch(e.target.value));
-document.getElementById('hero-next').addEventListener('click',nextHero);
 document.getElementById('player-close').addEventListener('click',closePlayer);
 document.getElementById('player-modal').addEventListener('click',e=>{if(e.target.id==='player-modal')closePlayer();});
 
@@ -1091,8 +1329,6 @@ document.getElementById('player-modal').addEventListener('click',e=>{if(e.target
 })();
 
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden) clearInterval(heroTimer);
-  else startHeroTimer();
 });
 
 setupProviderCards();
