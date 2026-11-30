@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<title>StarStream</title>
+
+<!-- Supabase JavaScript v2 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- HLS.js enables .m3u8 playback in browsers without native HLS support -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+<style>
+:root{color-scheme:dark;--bg:#09090b;--panel:#17171b;--line:#292930;--muted:#a1a1aa;--red:#e50914;--blue:#0ea5e9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:1440px;margin:auto;padding-bottom:112px}
+button,input{font:inherit}
+button{cursor:pointer}
+.hide{display:none!important}
+header{height:62px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1d1d22;background:#09090beF;position:sticky;top:0;z-index:50;backdrop-filter:blur(14px)}
+.brand{font-size:22px;font-weight:950;letter-spacing:-1px}.brand span{color:var(--red)}
+.header-actions{display:flex;gap:10px;align-items:center}
+.header-btn{border:1px solid var(--line);background:#17171b;color:#eee;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700}
+.hero-wrap{padding:20px 20px 6px}
+.hero{height:min(64vh,590px);min-height:390px;border-radius:18px;position:relative;overflow:hidden;background:#18181b center/cover no-repeat;border:1px solid #292930;display:flex;align-items:flex-end;padding:clamp(20px,4vw,42px)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09090bf2 0%,#09090bbd 42%,transparent 100%),linear-gradient(0deg,#09090b 0%,transparent 65%)}
+.hero-info{position:relative;z-index:2;max-width:620px}
+.eyebrow{font-size:11px;color:#fca5a5;font-weight:900;letter-spacing:2px;margin-bottom:10px}
+.hero-title{font-size:clamp(30px,5vw,58px);font-weight:950;line-height:.98;text-transform:uppercase;margin-bottom:12px;text-shadow:0 3px 18px #0008}
+.meta{display:flex;gap:13px;flex-wrap:wrap;color:#d4d4d8;font-size:13px;font-weight:650;margin-bottom:12px}.star{color:#f5c518}
+.hero-desc{font-size:14px;line-height:1.55;color:#d4d4d8;max-width:550px;margin-bottom:20px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:8px;padding:11px 17px;font-size:13px;font-weight:800}
+.btn-primary{background:#fff;color:#09090b}.btn-secondary{background:#ffffff20;color:#fff;border:1px solid #ffffff35}
+.hero-next{position:absolute;right:16px;top:50%;z-index:4;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid #ffffff40;background:#09090b99;color:#fff;font-size:24px}
+.dots{position:absolute;right:24px;bottom:20px;z-index:4;display:flex;gap:6px}.dot{height:6px;width:6px;border-radius:10px;background:#ffffff66;border:0}.dot.active{width:20px;background:#fff}
+.section{padding:18px 20px 8px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.section-title{font-size:17px;font-weight:850;letter-spacing:-.3px}
+.row{display:flex;gap:13px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;padding:2px 1px 10px}.row::-webkit-scrollbar{display:none}
+.arrows{display:flex;gap:7px}.arrow{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#17171b;color:#ddd;font-size:18px}
+.card{width:138px;flex:0 0 138px;cursor:pointer;min-width:0}
+.poster-wrap{position:relative;margin-bottom:7px;overflow:hidden;border-radius:9px;background:#19191f;aspect-ratio:2/3}
+.poster{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.card:hover .poster{transform:scale(1.045)}
+.badge{position:absolute;left:7px;top:7px;border-radius:4px;padding:4px 6px;background:#b91c1c;color:#fff;font-size:9px;font-weight:900;letter-spacing:.5px}
+.badge.free{background:#0369a1}
+.card-title{font-size:12px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-meta{font-size:11px;color:#92929b;margin-top:4px}
+.top-card{display:flex;align-items:flex-end;flex:0 0 auto}
+.rank{font-size:88px;line-height:.76;font-weight:950;color:var(--bg);-webkit-text-stroke:2px #666;margin-right:-13px;z-index:1}
+.top-card .card{z-index:2}
+.provider{width:160px;flex:0 0 160px;cursor:pointer}
+.provider-box{height:94px;border:1px solid #292930;border-radius:11px;background:#19191f;display:flex;align-items:center;justify-content:center;padding:14px;margin-bottom:8px}
+.provider-name{font-size:13px;font-weight:800}.provider-sub{font-size:11px;color:#92929b;margin-top:3px}
+.page{padding:22px 20px;min-height:65vh}
+.page-title{font-size:23px;font-weight:900;margin-bottom:15px}
+.searchbox{width:100%;background:#17171b;border:1px solid #34343c;border-radius:10px;color:#fff;padding:14px 15px;outline:0;margin-bottom:12px}
+.searchbox:focus{border-color:#777}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:14px}
+.filter{white-space:nowrap;background:#17171b;color:#aaa;border:1px solid #303038;border-radius:20px;padding:7px 12px;font-size:11px;font-weight:750}
+.filter.active{background:#fff;color:#09090b;border-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:17px 12px}
+.grid .card{width:100%;min-width:0}
+.empty{color:#92929b;padding:20px 0;font-size:14px}
+.notice{position:fixed;inset:0;background:#000d;backdrop-filter:blur(10px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px}
+.notice-box{position:relative;width:100%;max-width:360px;background:#19191f;border:1px solid #303038;border-radius:17px;padding:27px 22px 22px;text-align:center;box-shadow:0 25px 70px #000b}
+.notice-close{position:absolute;right:10px;top:8px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:#c7c7ce;font-size:42px;line-height:1;cursor:pointer;transition:background .2s,color .2s}.notice-close:hover{background:#ffffff12;color:#fff}.notice-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.notice-box h2{font-size:19px;margin:4px 0 10px}.notice-box p{font-size:13px;line-height:1.55;color:#aaa;margin-bottom:17px}
+.notice-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.notice-links a{min-height:58px;padding:10px 8px;border:1px solid #34343c;border-radius:12px;background:#111116;color:#eee;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px;transition:border-color .2s,background .2s}.notice-links a:hover{border-color:#555;background:#1b1b22}.notice-social-icon{width:25px;height:25px;flex:0 0 25px;display:block}
+.notice-check{display:flex;gap:9px;align-items:center;color:#aaa;font-size:12px;text-align:left}
+.bottom-wrap{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:0;right:0;z-index:80;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none}
+.to-top,.bottom-nav{pointer-events:auto;background:#17171beF;border:1px solid #303038;backdrop-filter:blur(16px)}
+.to-top{border-radius:20px;color:#ccc;padding:6px 13px;font-size:10px;font-weight:800}
+.bottom-nav{display:flex;gap:clamp(17px,5vw,34px);padding:9px 19px;border-radius:15px}
+.nav-item{border:0;background:none;color:#85858f;display:flex;align-items:center;flex-direction:column;gap:4px;font-size:10px;font-weight:750;min-width:38px}
+.nav-item.active{color:#fff}.nav-item svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.modal{position:fixed;inset:0;background:#000f;z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{width:100%;max-width:900px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.modal-title{font-size:15px;font-weight:850}
+.close{border:0;background:var(--red);color:#fff;padding:8px 13px;border-radius:7px;font-weight:850}
+.player{width:100%;max-height:70vh;aspect-ratio:16/9;background:#080808;border-radius:10px;display:block;margin-bottom:10px}
+.player-note{font-size:12px;color:#aaa;line-height:1.5}
+.status{padding:12px 20px;color:#aaa;font-size:12px}
+@media(max-width:600px){
+ header{height:56px;padding:0 15px}.brand{font-size:20px}
+ .hero-wrap{padding:12px 12px 3px}.hero{min-height:430px;height:58vh;padding:20px}
+ .hero:before{background:linear-gradient(0deg,#09090b 0%,#09090bbd 48%,#09090b20 100%)}
+ .hero-info{max-width:100%}.hero-title{font-size:34px}
+ .hero-desc{font-size:12px;-webkit-line-clamp:3}
+ .section{padding:15px 13px 6px}.section-title{font-size:15px}
+ .card{width:116px;flex-basis:116px}.rank{font-size:73px}
+ .page{padding:18px 13px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 9px}
+ .grid .card{width:100%}.bottom-nav{gap:20px;padding:9px 16px}
+ .modal{padding:10px}.player{max-height:58vh}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">STAR<span>STREAM</span></div>
+  <div class="header-actions">
+    <button class="header-btn" onclick="navigate('search')">⌕ Search</button>
+  </div>
+</header>
+
+<main>
+  <div id="view-home">
+    <div class="hero-wrap">
+      <section class="hero" id="hero">
+        <div class="hero-info">
+          <div class="eyebrow">FEATURED ON STARSTREAM</div>
+          <h1 class="hero-title" id="hero-title">Welcome to StarStream</h1>
+          <div class="meta"><span><b id="hero-rating">—</b> / 10 <span class="star">★</span></span><span id="hero-year">Discover</span><span id="hero-type">Movies & Series</span></div>
+          <p class="hero-desc" id="hero-desc">Your entertainment starts here.</p>
+          <div class="actions">
+            <button class="btn btn-primary" id="hero-play">▶ Play Now</button>
+            <button class="btn btn-secondary" id="hero-save">＋ My List</button>
+          </div>
+        </div>
+        <button class="hero-next" id="hero-next" aria-label="Next featured video">›</button>
+        <div class="dots" id="hero-dots"></div>
+      </section>
+    </div>
+
+    <section class="section">
+      <div class="section-head"><h2 class="section-title">TOP 10 ON STARSTREAM</h2><div class="arrows"><button class="arrow" onclick="scrollRow('top-row',-330)">‹</button><button class="arrow" onclick="scrollRow('top-row',330)">›</button></div></div>
+      <div class="row" id="top-row"></div>
+    </section>
+
+    <section class="section" style="border-top:1px solid #1d1d22;margin-top:12px;padding-top:19px">
+      <div class="section-head"><h2 class="section-title">STREAMING PROVIDERS</h2><div class="arrows"><button class="arrow" onclick="scrollRow('provider-row',-330)">‹</button><button class="arrow" onclick="scrollRow('provider-row',330)">›</button></div></div>
+      <div class="row" id="provider-row"></div>
+    </section>
+    <div id="category-sections"></div>
+    <div class="status" id="home-status">Connecting to StarStream…</div>
+  </div>
+
+  <section id="view-search" class="page hide">
+    <h1 class="page-title">Search</h1>
+    <input id="search-input" class="searchbox" type="search" placeholder="Search movies, series, or descriptions…" autocomplete="off">
+    <div id="search-filters" class="filters"></div>
+    <div class="grid" id="search-grid"></div>
+  </section>
+
+  <section id="view-all" class="page hide">
+    <h1 class="page-title" id="all-title">All Videos</h1>
+    <div id="all-filters" class="filters"></div>
+    <div class="grid" id="all-grid"></div>
+  </section>
+</main>
+
+<div class="bottom-wrap">
+  <button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌃ SCROLL TO TOP</button>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-nav="home" onclick="navigate('home')"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button class="nav-item" data-nav="search" onclick="navigate('search')"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg>Search</button>
+    <button class="nav-item" data-nav="all" onclick="navigate('all')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 3v18M16 3v18M3 12h18"/></svg>All Videos</button>
+    <button class="nav-item" data-nav="list" onclick="navigate('list')"><svg viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v17l-8-5-8 5V5a2 2 0 0 1 2-2z"/></svg>My List</button>
+  </nav>
+</div>
+
+<div class="modal" id="player-modal" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="modal-box">
+    <div class="modal-head"><b class="modal-title" id="player-title">Now Playing</b><button class="close" id="player-close">✕ Close</button></div>
+    <video id="video-player" class="player hide" controls playsinline preload="metadata"></video>
+    <iframe id="iframe-player" class="player hide" title="Video player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <p class="player-note" id="player-description"></p>
+  </div>
+</div>
+
+<div class="notice" id="notice">
+  <div class="notice-box">
+    <button class="notice-close" id="notice-close" aria-label="Close notice">&times;</button>
+    <h2>Stay Connected</h2>
+    <p>This site may be taken down at any time. Follow us to stay updated with new links and alternative access &amp; Don’t forget Handsome Creator: Benjamin Tecson [Soon to Launch🚀]</p>
+    <div class="notice-links">
+      <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+        <svg class="notice-social-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="12" fill="#229ED9"/>
+          <path d="M18.9 6.7 16.7 17c-.16.73-.6.91-1.22.57l-3.38-2.49-1.63 1.57c-.18.18-.33.33-.68.33l.24-3.44 6.26-5.66c.27-.24-.06-.38-.42-.14l-7.74 4.88-3.33-1.04c-.72-.23-.73-.72.15-1.06l13.02-5.02c.6-.22 1.12.14.93 1.2Z" fill="#fff"/>
+        </svg>
+        <span>Telegram ↗</span>
+      </a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <svg class="notice-social-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+          <path d="M13.55 20v-7.3h2.45l.37-2.85h-2.82V8.03c0-.83.23-1.4 1.41-1.4h1.51V4.08c-.26-.04-1.16-.11-2.21-.11-2.19 0-3.69 1.34-3.69 3.8v2.08H8.1v2.85h2.47V20h2.98Z" fill="#fff"/>
+        </svg>
+        <span>Facebook ↗</span>
+      </a>
+    </div>
+    <label class="notice-check"><input type="checkbox" id="notice-dont-show"> Don't show this again</label>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/*
+ * CONFIGURATION
+ * Use your Supabase project URL and publishable/anon key here.
+ * Never put a Supabase service_role/secret key in browser-side code.
+ */
+const SUPABASE_URL = 'https://idcmqgzbccqsqqgyisdc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_2BTkvuU8Byq5LRT3yEOBUg_34mGPNoE';
+
+const supabaseReady = Boolean(window.supabase && window.supabase.createClient);
+const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+let allVideos = [];
+let allCategories = [];
+let heroVideos = [];
+let heroIndex = 0;
+let heroTimer = null;
+let activeCategory = 'all';
+let currentView = 'home';
+let hlsInstance = null;
+let currentVideo = null;
+
+const STORAGE_KEY = 'starstream_my_list_v2';
+const NOTICE_KEY = 'starstream_notice_v2';
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[ch]));
+}
+function safeURL(value) {
+  try {
+    const u = new URL(String(value || ''), window.location.href);
+    return ['https:','http:'].includes(u.protocol) ? u.href : '';
+  } catch { return ''; }
+}
+function getVideoId(v) { return String(v.video_id ?? v.id ?? ''); }
+function getCategoryName(v) {
+  const c = allCategories.find(x => String(x.category_id) === String(v.category_id));
+  return c?.name || v.category || '';
+}
+function loadSavedList() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    return Array.isArray(saved) ? saved.map(x => typeof x === 'object' ? getVideoId(x) : String(x)).filter(Boolean) : [];
+  } catch { return []; }
+}
+let myListIds = loadSavedList();
+function saveList() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(myListIds));
+}
+function isSaved(v) { return myListIds.includes(getVideoId(v)); }
+function showStatus(message, isError=false) {
+  const el = document.getElementById('home-status');
+  el.textContent = message;
+  el.style.color = isError ? '#fca5a5' : '#92929b';
+}
+
+function makeCard(v, rank=null) {
+  const id = escapeHTML(getVideoId(v));
+  const image = escapeHTML(safeURL(v.thumbnail_url) || 'https://placehold.co/400x600/19191f/ffffff?text=StarStream');
+  const title = escapeHTML(v.title || 'Untitled');
+  const year = escapeHTML(v.release_year || '—');
+  const premium = v.is_premium === true || v.is_premium === 'true';
+  const badge = `<span class="badge ${premium ? '' : 'free'}">${premium ? 'PREMIUM' : 'FREE'}</span>`;
+  const card = `<article class="card" data-video-id="${id}" tabindex="0" role="button" aria-label="Open ${title}">
+    <div class="poster-wrap"><img class="poster" loading="lazy" src="${image}" alt="${title} poster" onerror="this.onerror=null;this.src='https://placehold.co/400x600/19191f/ffffff?text=No+Poster'">${badge}</div>
+    <div class="card-title">${title}</div><div class="card-meta"><span class="star">★</span> ${escapeHTML(v.rating || '—')} &nbsp; ${year}</div>
+  </article>`;
+  return rank ? `<div class="top-card"><div class="rank">${rank}</div>${card}</div>` : card;
+}
+
+function renderGrid(targetId, videos, emptyText='No videos found.') {
+  const el = document.getElementById(targetId);
+  el.innerHTML = videos.length ? videos.map(v => makeCard(v)).join('') : `<p class="empty">${escapeHTML(emptyText)}</p>`;
+}
+function renderFilters(targetId, selected='all') {
+  const el = document.getElementById(targetId);
+  const items = [{category_id:'all',name:'All'}].concat(allCategories);
+  el.innerHTML = items.map(c => `<button class="filter ${String(c.category_id)===String(selected)?'active':''}" data-filter="${escapeHTML(c.category_id)}">${escapeHTML(c.name)}</button>`).join('');
+}
+function filterByCategory(videos, categoryId) {
+  return categoryId === 'all' ? videos : videos.filter(v => String(v.category_id) === String(categoryId));
+}
+function renderHome() {
+  const top = [...allVideos].sort((a,b) => Number(b.views_count||0)-Number(a.views_count||0)).slice(0,10);
+  document.getElementById('top-row').innerHTML = top.map((v,i) => makeCard(v,i+1)).join('');
+  document.getElementById('category-sections').innerHTML = allCategories.map(c => {
+    const items = allVideos.filter(v => String(v.category_id) === String(c.category_id));
+    if (!items.length) return '';
+    const rowId = 'category-' + String(c.category_id).replace(/[^a-zA-Z0-9_-]/g,'');
+    return `<section class="section"><div class="section-head"><h2 class="section-title">${escapeHTML(c.name)}</h2><div class="arrows"><button class="arrow" onclick="scrollRow('${rowId}',-330)">‹</button><button class="arrow" onclick="scrollRow('${rowId}',330)">›</button></div></div><div class="row" id="${rowId}">${items.map(v=>makeCard(v)).join('')}</div></section>`;
+  }).join('');
+  heroVideos = allVideos.slice(0, Math.min(5, allVideos.length));
+  heroIndex = 0;
+  renderHero();
+  startHeroTimer();
+}
+function renderHero() {
+  const v = heroVideos[heroIndex];
+  if (!v) return;
+  const banner = safeURL(v.banner_url) || safeURL(v.thumbnail_url);
+  document.getElementById('hero').style.backgroundImage = banner ? `url("${banner.replace(/"/g,'%22')}")` : 'none';
+  document.getElementById('hero-title').textContent = v.title || 'StarStream';
+  document.getElementById('hero-rating').textContent = v.rating || '—';
+  document.getElementById('hero-year').textContent = v.release_year || 'New release';
+  document.getElementById('hero-type').textContent = v.is_premium ? 'Premium' : 'Free to watch';
+  document.getElementById('hero-desc').textContent = v.description || 'Discover this title on StarStream.';
+  document.getElementById('hero-play').onclick = () => openPlayer(v);
+  updateHeroSaveButton(v);
+  document.getElementById('hero-save').onclick = () => toggleSaved(v);
+  document.getElementById('hero-dots').innerHTML = heroVideos.map((_,i)=>`<button class="dot ${i===heroIndex?'active':''}" aria-label="Featured item ${i+1}" onclick="setHero(${i})"></button>`).join('');
+}
+function updateHeroSaveButton(v) {
+  document.getElementById('hero-save').textContent = isSaved(v) ? '✓ Added to My List' : '＋ My List';
+}
+function setHero(i) { heroIndex = i; renderHero(); }
+function nextHero() { if (heroVideos.length > 1) { heroIndex = (heroIndex+1)%heroVideos.length; renderHero(); } }
+function startHeroTimer() {
+  clearInterval(heroTimer);
+  if (heroVideos.length > 1) heroTimer = setInterval(nextHero, 7000);
+}
+function toggleSaved(v) {
+  const id = getVideoId(v);
+  if (!id) return;
+  if (isSaved(v)) myListIds = myListIds.filter(x=>x!==id);
+  else myListIds.push(id);
+  saveList();
+  if (heroVideos[heroIndex] && getVideoId(heroVideos[heroIndex])===id) updateHeroSaveButton(v);
+  if (currentView==='list') renderGrid('all-grid', savedVideos(), 'Your list is empty. Add a title from Home.');
+  const btn = document.getElementById('hero-save');
+  if (heroVideos[heroIndex] && getVideoId(heroVideos[heroIndex])===id) btn.textContent = isSaved(v) ? '✓ Added to My List' : '＋ My List';
+}
+function savedVideos() {
+  return myListIds.map(id=>allVideos.find(v=>getVideoId(v)===id)).filter(Boolean);
+}
+function scrollRow(id, amount) {
+  const el = document.getElementById(id);
+  if (el) el.scrollBy({left:amount,behavior:'smooth'});
+}
+
+function navigate(view) {
+  currentView = view;
+  document.getElementById('view-home').classList.toggle('hide', view!=='home');
+  document.getElementById('view-search').classList.toggle('hide', view!=='search');
+  document.getElementById('view-all').classList.toggle('hide', !['all','list'].includes(view));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.nav===view || (view==='list'&&b.dataset.nav==='list')));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (view==='all') {
+    document.getElementById('all-title').textContent='All StarStream Videos';
+    activeCategory='all'; renderFilters('all-filters'); renderGrid('all-grid',allVideos,'No videos are available yet.');
+  } else if (view==='list') {
+    document.getElementById('all-title').textContent='My Saved List';
+    document.getElementById('all-filters').innerHTML='';
+    renderGrid('all-grid',savedVideos(),'Your list is empty. Add a title from Home.');
+  } else if (view==='search') {
+    renderFilters('search-filters');
+    runSearch(document.getElementById('search-input').value);
+    setTimeout(()=>document.getElementById('search-input').focus(),100);
+  }
+}
+function runSearch(query='') {
+  const q = query.trim().toLowerCase();
+  const filtered = allVideos.filter(v => {
+    const haystack = [v.title,v.description,v.release_year,getCategoryName(v)].join(' ').toLowerCase();
+    return haystack.includes(q);
+  });
+  renderGrid('search-grid',filterByCategory(filtered,activeCategory),'No matching titles found.');
+}
+function stopPlayback() {
+  const video = document.getElementById('video-player');
+  const frame = document.getElementById('iframe-player');
+  if (hlsInstance) { hlsInstance.destroy(); hlsInstance=null; }
+  video.pause(); video.removeAttribute('src'); video.load();
+  frame.src='about:blank';
+  video.classList.add('hide'); frame.classList.add('hide');
+}
+async function openPlayer(v) {
+  if (!v) return;
+  const stream = safeURL(v.video_stream_url);
+  document.getElementById('player-title').textContent = v.title || 'Now Playing';
+  document.getElementById('player-description').textContent = v.description || '';
+  document.getElementById('player-modal').classList.add('open');
+  stopPlayback();
+  currentVideo = v;
+  if (!stream) {
+    document.getElementById('player-description').textContent = 'A valid HTTPS video_stream_url is not configured for this title.';
+    return;
+  }
+  const video = document.getElementById('video-player');
+  const frame = document.getElementById('iframe-player');
+  const path = new URL(stream).pathname.toLowerCase();
+  const isHls = path.endsWith('.m3u8') || /\.m3u8($|\?)/i.test(stream);
+  const isMp4 = path.endsWith('.mp4') || /\.mp4($|\?)/i.test(stream);
+  if (isHls || isMp4) {
+    video.classList.remove('hide');
+    if (isHls && !video.canPlayType('application/vnd.apple.mpegurl') && window.Hls && Hls.isSupported()) {
+      hlsInstance = new Hls();
+      hlsInstance.loadSource(stream);
+      hlsInstance.attachMedia(video);
+      hlsInstance.on(Hls.Events.ERROR, (_,data) => {
+        if (data.fatal) document.getElementById('player-description').textContent='Unable to load this stream. Check the video URL and CORS settings.';
+      });
+    } else {
+      video.src=stream;
+    }
+    try { await video.play(); } catch { /* Browser may require the user to press Play. */ }
+  } else {
+    frame.classList.remove('hide');
+    frame.src=stream;
+  }
+  // Best-effort view counter update. The page remains usable if RLS blocks updates.
+  if (db && v.video_id != null) {
+    try { await db.from('videos').update({views_count:Number(v.views_count||0)+1}).eq('video_id',v.video_id); } catch(e) { console.warn('View count was not updated:',e); }
+  }
+}
+function closePlayer() {
+  stopPlayback();
+  document.getElementById('player-modal').classList.remove('open');
+  currentVideo=null;
+}
+
+async function init() {
+  if (!supabaseReady) {
+    showStatus('Supabase library did not load. Check your internet connection.',true);
+    return;
+  }
+  try {
+    const [videoResult, categoryResult] = await Promise.all([
+      db.from('videos').select('*').order('created_at',{ascending:false}),
+      db.from('categories').select('*')
+    ]);
+    if (videoResult.error) throw videoResult.error;
+    allVideos = Array.isArray(videoResult.data) ? videoResult.data : [];
+    allCategories = Array.isArray(categoryResult.data) ? categoryResult.data : [];
+    if (categoryResult.error) console.warn('Categories could not be loaded:',categoryResult.error.message);
+    renderHome();
+    showStatus(allVideos.length ? `${allVideos.length} titles available` : 'No videos found in the database.');
+    if (!allVideos.length) {
+      document.getElementById('hero-title').textContent='Welcome to StarStream';
+      document.getElementById('hero-desc').textContent='Your video catalog is currently empty.';
+    }
+  } catch (error) {
+    console.error('StarStream initialization error:',error);
+    showStatus('Database connection failed: '+(error.message||'Unknown error'),true);
+    document.getElementById('hero-title').textContent='Unable to load videos';
+    document.getElementById('hero-desc').textContent='Check your Supabase URL, publishable key, table names, and Row Level Security policies.';
+  }
+}
+
+// Delegated card click and keyboard support.
+document.addEventListener('click',e=>{
+  const card=e.target.closest('[data-video-id]');
+  if (!card) return;
+  const v=allVideos.find(x=>getVideoId(x)===card.dataset.videoId);
+  if (v) openPlayer(v);
+  const filter=e.target.closest('[data-filter]');
+  if (filter) {
+    const target=filter.closest('#search-filters')?'search-filters':'all-filters';
+    activeCategory=filter.dataset.filter;
+    renderFilters(target,activeCategory);
+    if (target==='search-filters') runSearch(document.getElementById('search-input').value);
+    else renderGrid('all-grid',filterByCategory(allVideos,activeCategory),'No videos in this category.');
+  }
+});
+document.addEventListener('keydown',e=>{
+  if (e.key==='Escape') closePlayer();
+  if ((e.key==='Enter'||e.key===' ') && e.target.matches('[data-video-id]')) {
+    e.preventDefault(); e.target.click();
+  }
+});
+document.getElementById('search-input').addEventListener('input',e=>runSearch(e.target.value));
+document.getElementById('hero-next').addEventListener('click',nextHero);
+document.getElementById('player-close').addEventListener('click',closePlayer);
+document.getElementById('player-modal').addEventListener('click',e=>{if(e.target.id==='player-modal')closePlayer();});
+
+(function setupNotice(){
+  const notice=document.getElementById('notice');
+  const checkbox=document.getElementById('notice-dont-show');
+  function close(){
+    if(checkbox.checked) localStorage.setItem(NOTICE_KEY,'1');
+    notice.classList.add('hide');
+  }
+  document.getElementById('notice-close').addEventListener('click',close);
+  notice.addEventListener('click',e=>{if(e.target===notice)close();});
+  if(localStorage.getItem(NOTICE_KEY)==='1') notice.classList.add('hide');
+})();
+
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden) clearInterval(heroTimer);
+  else startHeroTimer();
+});
+
+init();
+</script>
+</body>
+</html>
