@@ -748,6 +748,18 @@ header{
 .music-consent input{margin-top:2px;accent-color:#c9a7ff}
 .music-search{width:100%;background:#1a1820;border:1px solid #393441;border-radius:11px;padding:12px;color:#fff;outline:0;margin:3px 0 13px}
 .music-search:focus{border-color:#b58be9}
+.music-search-row{display:flex;gap:9px;align-items:center;margin:3px 0 13px}
+.music-search-row .music-search{margin:0;min-width:0;flex:1}
+.music-search-btn{border:0;border-radius:11px;padding:12px 16px;background:linear-gradient(135deg,#9a63db,#6840b2);color:#fff;font-weight:800;cursor:pointer;white-space:nowrap}
+.music-result-art{width:54px;height:54px;object-fit:cover;border-radius:9px;flex-shrink:0;background:#292333}
+.music-result-meta{min-width:0;flex:1}
+.music-result-meta b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.music-result-meta small{display:block;color:#aaa1b5;margin-top:4px}
+.music-result-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.music-result-actions a{color:#c5a5f3;font-size:12px;text-decoration:none}
+.music-results-note{color:#a9a1b2;font-size:12px;margin:0 0 10px}
+@media(max-width:520px){.music-search-row{align-items:stretch}.music-search-btn{padding:10px 12px}.music-track{gap:9px}.music-result-actions{width:100%;padding-left:63px}}
+
 .music-track{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #292631}
 .music-track:last-child{border-bottom:0}
 .music-art{width:43px;height:43px;flex:0 0 43px;border-radius:10px;background:linear-gradient(145deg,#573a78,#1b1922);display:grid;place-items:center;font-size:20px}
@@ -893,7 +905,16 @@ header{
     </div>
     <div class="music-status" id="music-status" aria-live="polite"></div>
   </div>
-  <input class="music-search" id="music-search" type="search" placeholder="Search your music library…" autocomplete="off">
+  <div class="music-panel">
+    <h2>🌐 Search Music</h2>
+    <p class="music-muted">Search songs and play available 30-second previews from the iTunes Store catalog. Full playback availability depends on the music provider.</p>
+    <div class="music-search-row">
+      <input class="music-search" id="music-search" type="search" placeholder="Search song, artist or album…" autocomplete="off">
+      <button class="music-search-btn" id="music-search-btn" type="button">Search</button>
+    </div>
+    <div class="music-status" id="music-search-status" aria-live="polite"></div>
+    <div id="music-search-results"><div class="music-empty">Search for a song or artist to see playable previews.</div></div>
+  </div>
   <div class="music-panel">
     <h2 id="music-list-heading">My Library</h2>
     <div id="music-track-list"><div class="music-empty">Your music library is empty. Add audio files that you own or are authorized to use.</div></div>
@@ -1859,6 +1880,8 @@ let musicActiveTab = 'library';
 let musicShuffle = false;
 let musicRepeat = false;
 let musicSleepTimer = null;
+let musicPreviewResults = [];
+let musicSearchRequest = 0;
 
 function musicStatus(message, player=false){
   const el=document.getElementById(player?'music-player-status':'music-status');
@@ -2003,6 +2026,62 @@ async function deleteMusicTrack(id){
   }
   await musicDelete(id);await refreshMusicTracks();musicStatus('Removed from this device.');
 }
+
+function musicSearchStatus(message){
+  const el=document.getElementById('music-search-status');
+  if(el)el.textContent=message||'';
+}
+function renderMusicSearchResults(){
+  const host=document.getElementById('music-search-results');
+  if(!host)return;
+  if(!musicPreviewResults.length){
+    host.innerHTML='<div class="music-empty">No results yet. Search for a song or artist.</div>';
+    return;
+  }
+  host.innerHTML=musicPreviewResults.map((t,i)=>`
+    <div class="music-track">
+      <img class="music-result-art" src="${escapeHTML(t.artworkUrl100||'')}" alt="" loading="lazy">
+      <div class="music-result-meta"><b>${escapeHTML(t.trackName||'Unknown track')}</b><small>${escapeHTML(t.artistName||'Unknown artist')} · ${escapeHTML(t.collectionName||'')}</small></div>
+      <div class="music-result-actions">
+        ${t.previewUrl?`<button type="button" class="primary" data-preview-play="${i}">▶ Preview</button>`:'<small>Preview unavailable</small>'}
+        ${t.trackViewUrl?`<a href="${escapeHTML(t.trackViewUrl)}" target="_blank" rel="noopener noreferrer">Open store ↗</a>`:''}
+      </div>
+    </div>`).join('');
+}
+async function searchMusicCatalog(){
+  const term=document.getElementById('music-search').value.trim();
+  if(!term){musicSearchStatus('Enter a song title, artist, or album.');return;}
+  const request=++musicSearchRequest;
+  musicSearchStatus('Searching music catalog…');
+  const host=document.getElementById('music-search-results');
+  host.innerHTML='<div class="music-empty">Searching…</div>';
+  try{
+    const url='https://itunes.apple.com/search?'+new URLSearchParams({term,media:'music',entity:'song',country:'ph',limit:'25'});
+    const response=await fetch(url);
+    if(!response.ok)throw new Error('Music catalog is temporarily unavailable.');
+    const data=await response.json();
+    if(request!==musicSearchRequest)return;
+    musicPreviewResults=(data.results||[]).filter(x=>x.kind==='song');
+    renderMusicSearchResults();
+    musicSearchStatus(musicPreviewResults.length?`${musicPreviewResults.length} songs found. Tap Preview to listen to a sample.`:'No songs found. Try another search.');
+  }catch(error){
+    if(request!==musicSearchRequest)return;
+    host.innerHTML='<div class="music-empty">Could not load music results. Check your internet connection and try again.</div>';
+    musicSearchStatus(error.message||'Music search failed.');
+  }
+}
+async function playMusicPreview(index){
+  const track=musicPreviewResults[index];
+  if(!track||!track.previewUrl)return;
+  const audio=document.getElementById('music-audio');
+  if(musicObjectUrl){URL.revokeObjectURL(musicObjectUrl);musicObjectUrl=null;}
+  audio.src=track.previewUrl;
+  musicCurrentId=null;
+  document.getElementById('music-now-title').textContent=track.trackName||'Music preview';
+  document.getElementById('music-now-subtitle').textContent=(track.artistName||'')+' · Preview from iTunes Store';
+  try{await audio.play();musicStatus('Playing a catalog preview. Full track playback may require the music provider.',true);}
+  catch(e){musicStatus('Tap Play on the audio player to start the preview.',true);}
+}
 async function initMusicLibrary(){
   try{
     musicDB=await openMusicDB();
@@ -2019,6 +2098,12 @@ async function initMusicLibrary(){
     e.target.value='';
   });
   document.getElementById('music-search').addEventListener('input',renderMusicTracks);
+  document.getElementById('music-search-btn').addEventListener('click',searchMusicCatalog);
+  document.getElementById('music-search').addEventListener('keydown',e=>{if(e.key==='Enter')searchMusicCatalog();});
+  document.getElementById('music-search-results').addEventListener('click',e=>{
+    const btn=e.target.closest('[data-preview-play]');
+    if(btn)playMusicPreview(Number(btn.dataset.previewPlay));
+  });
   document.querySelectorAll('[data-music-tab]').forEach(btn=>btn.addEventListener('click',()=>{
     musicActiveTab=btn.dataset.musicTab;
     document.querySelectorAll('[data-music-tab]').forEach(b=>b.classList.toggle('active',b===btn));
