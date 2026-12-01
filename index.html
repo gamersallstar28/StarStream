@@ -2048,6 +2048,27 @@ function renderMusicSearchResults(){
       </div>
     </div>`).join('');
 }
+function requestITunesJSONP(term,requestId){
+  return new Promise((resolve,reject)=>{
+    const callbackName='__starstreamMusicCallback'+requestId;
+    const script=document.createElement('script');
+    let settled=false;
+    const finish=(err,data)=>{
+      if(settled)return;
+      settled=true;
+      clearTimeout(timer);
+      script.remove();
+      try{delete window[callbackName];}catch(e){window[callbackName]=undefined;}
+      if(err)reject(err);else resolve(data);
+    };
+    const timer=setTimeout(()=>finish(new Error('Music catalog timed out. Please try again.')),15000);
+    window[callbackName]=data=>finish(null,data);
+    const params=new URLSearchParams({term,media:'music',entity:'song',country:'ph',limit:'25',callback:callbackName});
+    script.src='https://itunes.apple.com/search?'+params.toString();
+    script.onerror=()=>finish(new Error('Music catalog could not be reached. Check your connection.'));
+    document.head.appendChild(script);
+  });
+}
 async function searchMusicCatalog(){
   const term=document.getElementById('music-search').value.trim();
   if(!term){musicSearchStatus('Enter a song title, artist, or album.');return;}
@@ -2056,17 +2077,14 @@ async function searchMusicCatalog(){
   const host=document.getElementById('music-search-results');
   host.innerHTML='<div class="music-empty">Searching…</div>';
   try{
-    const url='https://itunes.apple.com/search?'+new URLSearchParams({term,media:'music',entity:'song',country:'ph',limit:'25'});
-    const response=await fetch(url);
-    if(!response.ok)throw new Error('Music catalog is temporarily unavailable.');
-    const data=await response.json();
+    const data=await requestITunesJSONP(term,request);
     if(request!==musicSearchRequest)return;
     musicPreviewResults=(data.results||[]).filter(x=>x.kind==='song');
     renderMusicSearchResults();
     musicSearchStatus(musicPreviewResults.length?`${musicPreviewResults.length} songs found. Tap Preview to listen to a sample.`:'No songs found. Try another search.');
   }catch(error){
     if(request!==musicSearchRequest)return;
-    host.innerHTML='<div class="music-empty">Could not load music results. Check your internet connection and try again.</div>';
+    host.innerHTML='<div class="music-empty">Music search could not connect. Open the website with internet access and try again.</div>';
     musicSearchStatus(error.message||'Music search failed.');
   }
 }
