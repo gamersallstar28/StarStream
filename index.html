@@ -464,7 +464,7 @@ header{
 .top10-next{margin-left:auto;border:0;background:transparent;color:#55555d;font-size:48px;font-weight:200;line-height:1;width:30px;cursor:pointer}
 .top10-row{gap:0;padding:1px 0 20px;overflow-x:auto;scroll-snap-type:x proximity}
 .top10-row .top-card{position:relative;display:flex;align-items:flex-end;flex:0 0 315px;width:315px;scroll-snap-align:start}
-.top10-row .rank{font-size:150px;line-height:.72;font-weight:300;color:var(--bg);-webkit-text-stroke:2px #77777e;letter-spacing:-8px;width:72px;flex:0 0 72px;margin:0 -10px 75px -12px;z-index:1}
+.top10-row .rank{font-size:150px;line-height:.72;font-weight:300;color:var(--bg);-webkit-text-stroke:4px #77777e;paint-order:stroke fill;letter-spacing:-8px;width:72px;flex:0 0 72px;margin:0 -10px 75px -12px;z-index:1}
 .top10-row .tmdb-card{position:relative;z-index:2;width:231px;flex:0 0 231px;min-width:0}
 .top10-row .poster-wrap{aspect-ratio:2/3;border-radius:10px;margin-bottom:10px}
 .top10-row .card-title{font-size:21px;font-weight:500}
@@ -489,7 +489,7 @@ header{
  /* Two complete Top 10 cards fit across a phone screen. */
  .top10-row .top-card{display:flex;flex:0 0 calc((100vw - 56px)/2 - 20px);width:calc((100vw - 56px)/2 - 20px);min-width:0}
  .top10-row .tmdb-card{width:calc((100vw - 56px)/2 - 76px);flex:0 0 calc((100vw - 56px)/2 - 76px);min-width:0}
- .top10-row .rank{position:relative;left:auto;bottom:auto;font-size:clamp(76px, 22vw, 92px);line-height:.76;font-weight:850;width:40px;flex:0 0 40px;margin:0 8px 58px 0;letter-spacing:-5px;-webkit-text-stroke:2.5px #77777e}
+ .top10-row .rank{position:relative;left:auto;bottom:auto;font-size:clamp(76px, 22vw, 92px);line-height:.76;font-weight:850;width:40px;flex:0 0 40px;margin:0 9px 58px 0;letter-spacing:-5px;-webkit-text-stroke:5px #77777e}
  .top10-row .top-card:first-child .rank{margin-left:0}
  .top10-row .poster-wrap{margin-bottom:8px;border-radius:8px}
  .top10-row .card-title{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -796,6 +796,727 @@ header{
 #view-search .search-movie-groups .card-meta{font-size:11px}
 @media(min-width:701px){#view-search .search-movie-groups .tmdb-card{width:150px;flex-basis:150px}}
 
+
+/* Equal-width bottom navigation with consistent icon alignment. */
+.bottom-nav{display:flex;align-items:stretch;justify-content:space-between;gap:0;padding-left:6px;padding-right:6px}
+.bottom-nav .nav-item{flex:1 1 0;width:20%;min-width:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;margin:0;line-height:1.15;text-align:center;white-space:nowrap}
+.bottom-nav .nav-item svg,.bottom-nav .nav-item .nav-movies-emoji{display:flex;flex:0 0 28px;width:28px;height:28px;align-items:center;justify-content:center}
+.bottom-nav .nav-item .nav-movies-emoji{font-size:24px;line-height:1}
+@media(max-width:480px){
+  .bottom-nav{padding-left:4px;padding-right:4px}
+  .bottom-nav .nav-item{font-size:12px;gap:5px}
+  .bottom-nav .nav-item svg,.bottom-nav .nav-item .nav-movies-emoji{flex-basis:27px;width:27px;height:27px}
+  .bottom-nav .nav-item .nav-movies-emoji{font-size:23px}
+}
+
+#view-more{padding-bottom:145px}.more-shell{max-width:900px;margin:auto;padding:18px 0 30px}.more-subnav{display:flex;gap:6px;background:#19191c;border:1px solid #303034;border-radius:18px;padding:6px;margin:0 0 28px;position:sticky;top:8px;z-index:8}.more-tab{flex:1;min-height:56px;border:0;border-radius:12px;background:transparent;color:#a5a5ae;font-size:22px}.more-tab span{font-size:15px}.more-tab.active{background:#29292d;color:#fff}.more-panel h1{font-size:clamp(28px,5vw,38px);margin:22px 0 8px}.more-lead{color:#a5a5ae;font-size:17px;line-height:1.5;margin:0 0 30px}.more-crumb{color:#a5a5ae;margin:8px 0 40px}.library-tools{display:flex;gap:10px;margin:28px 0 34px}.library-search{flex:1;min-width:0;height:54px;border:1px solid #3a3a40;background:#171719;border-radius:13px;display:flex;align-items:center;padding:0 14px;color:#aaa;font-size:27px}.library-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:16px;padding-left:10px}.library-filter{display:flex;background:#19191c;border:1px solid #38383d;border-radius:13px;padding:5px}.library-filter button{width:42px;border:0;border-radius:9px;background:transparent;color:#fff;font-size:20px}.library-filter button.active{background:#2c2c31}.more-divider{height:1px;background:#29292d;margin:34px 0 28px}.more-panel h2{font-size:23px;margin:0 0 18px}.library-list-links{display:grid;gap:12px}.library-link{width:100%;min-height:96px;border:0;border-radius:14px;background:#19191c;color:#fff;display:flex;align-items:center;text-align:left;padding:16px;gap:16px;cursor:pointer}.library-icon,.settings-icon{width:54px;height:54px;flex:0 0 54px;border-radius:13px;background:#29292d;display:grid;place-items:center;font-size:28px;color:#f5f5f7}.library-link b,.settings-copy b{display:block;font-size:18px;font-weight:500}.library-link small,.settings-copy small{display:block;color:#a5a5ae;font-size:15px;line-height:1.4;margin-top:5px}.library-count{margin-left:auto;color:#aaa}.library-results{margin-top:30px}.library-results-head{display:flex;align-items:center;gap:16px}.library-results-head button{border:0;background:transparent;color:#ddd;font-size:16px}.settings-group{margin:38px 0 0}.settings-group>h2{margin:0 0 3px;font-size:22px}.settings-group>p{margin:0 0 20px;color:#a5a5ae;font-size:15px}.settings-card{background:#19191c;border-radius:18px;overflow:hidden}.settings-row{width:100%;min-height:88px;padding:15px 18px;display:flex;align-items:center;gap:16px;border:0;border-bottom:1px solid #303034;background:transparent;color:#fff;text-align:left}.settings-row:last-child{border-bottom:0}.settings-icon{font-size:24px;color:#a5a5ae}.settings-copy{flex:1;min-width:0}.settings-row select{max-width:135px;border:1px solid #3d3d43;border-radius:10px;padding:10px 12px;background:#242428;color:#fff;font-size:15px}.switch{position:relative;width:54px;height:30px;flex:0 0 54px}.switch input{opacity:0;width:0;height:0}.switch i{position:absolute;inset:0;border-radius:30px;background:#444}.switch i:before{content:'';position:absolute;width:22px;height:22px;left:4px;top:4px;border-radius:50%;background:white;transition:.2s}.switch input:checked+i{background:#e5e5e8}.switch input:checked+i:before{transform:translateX(24px);background:#171719}.settings-danger{cursor:pointer}.settings-danger .settings-icon{background:#342123;color:#ff7777}.install-card{background:#19191c;border-radius:18px;padding:30px 22px;text-align:center}.install-app-icon{width:76px;height:76px;border-radius:20px;background:#303036;margin:0 auto 18px;display:grid;place-items:center;font-size:32px}.install-card p{color:#a5a5ae}.more-primary{background:#eee;color:#171719;border:0;border-radius:12px;padding:13px 24px;font-weight:650;font-size:16px;margin:12px auto}body[data-more-theme=light] #view-more{background:#f5f5f7;color:#171719}body[data-more-theme=light] .library-link,body[data-more-theme=light] .settings-card,body[data-more-theme=light] .install-card{background:#e7e7eb;color:#171719}body[data-more-accent=blue]{--more-accent:#4d9cff}body[data-more-accent=purple]{--more-accent:#a77bff}body[data-more-accent=green]{--more-accent:#35b987}body[data-more-accent=red]{--more-accent:#e45b5b}@media(max-width:600px){.more-shell{padding-top:10px}.more-tab{min-height:54px}.more-tab span{font-size:14px}.settings-row{padding:13px 12px;gap:12px}.settings-icon{width:48px;height:48px;flex-basis:48px}.settings-copy b{font-size:16px}.settings-copy small{font-size:14px}.settings-row select{max-width:112px;padding:9px 8px}}
+
+/* Compact controls for the More area */
+#view-more .more-subnav{padding:4px;gap:4px;margin-bottom:22px}
+#view-more .more-tab{min-height:46px;font-size:19px;border-radius:10px;padding:5px 8px}
+#view-more .more-tab span{font-size:13px}
+#view-more .library-tools{gap:8px;margin:22px 0 26px}
+#view-more .library-search{height:46px;padding:0 11px;font-size:23px}
+#view-more .library-search input{font-size:14px}
+#view-more .library-filter{padding:4px}
+#view-more .library-filter button{width:34px;height:34px;font-size:17px}
+#view-more .library-list-links{gap:9px}
+#view-more .library-link{min-height:78px;padding:11px 13px;gap:12px;border-radius:12px}
+#view-more .library-icon,#view-more .settings-icon{width:44px;height:44px;flex-basis:44px;border-radius:11px;font-size:23px}
+#view-more .library-link b,#view-more .settings-copy b{font-size:16px}
+#view-more .library-link small,#view-more .settings-copy small{font-size:13px;margin-top:3px}
+#view-more .settings-group{margin-top:30px}
+#view-more .settings-group>h2{font-size:20px}
+#view-more .settings-group>p{font-size:14px;margin-bottom:14px}
+#view-more .settings-row{min-height:70px;padding:10px 13px;gap:12px}
+#view-more .settings-row select{padding:7px 9px;font-size:13px;max-width:120px}
+#view-more .switch{width:46px;height:26px;flex-basis:46px}
+#view-more .switch i:before{width:18px;height:18px;left:4px;top:4px}
+#view-more .switch input:checked+i:before{transform:translateX(20px)}
+#view-more .more-primary{padding:10px 19px;font-size:14px;border-radius:10px}
+#view-more .install-card{padding:24px 17px}
+@media(max-width:600px){
+ #view-more .more-tab{min-height:43px;font-size:18px}
+ #view-more .more-tab span{font-size:12px}
+ #view-more .library-link{min-height:72px;padding:10px 11px}
+ #view-more .settings-row{min-height:66px;padding:9px 10px}
+}
+
+
+/* Screenshot-matched Light appearance */
+body[data-more-theme="light"],body[data-more-theme="light"] #app,
+body[data-more-theme="light"] main{background:#fff!important;color:#111!important}
+body[data-more-theme="light"] #view-more{background:#fff!important;color:#111!important}
+body[data-more-theme="light"] #view-more .more-subnav{background:rgba(255,255,255,.94);border:1px solid #e5e5e9;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+body[data-more-theme="light"] #view-more .more-tab{color:#777984}
+body[data-more-theme="light"] #view-more .more-tab.active{background:#f1f1f3;color:#111}
+body[data-more-theme="light"] #view-more .more-crumb,
+body[data-more-theme="light"] #view-more .more-lead,
+body[data-more-theme="light"] #view-more .settings-group>p{color:#777984}
+body[data-more-theme="light"] #view-more .more-divider{background:#e5e5e8}
+body[data-more-theme="light"] #view-more .library-search,
+body[data-more-theme="light"] #view-more .library-filter{background:#fff;border:1px solid #dedee3;color:#777}
+body[data-more-theme="light"] #view-more .library-search input{color:#111}
+body[data-more-theme="light"] #view-more .library-filter button{color:#222}
+body[data-more-theme="light"] #view-more .library-filter button.active{background:#f0f0f2}
+body[data-more-theme="light"] #view-more .library-link,
+body[data-more-theme="light"] #view-more .settings-card,
+body[data-more-theme="light"] #view-more .install-card{background:#fff!important;color:#111!important;border:1px solid #f0f0f2;box-shadow:0 2px 7px rgba(0,0,0,.10)}
+body[data-more-theme="light"] #view-more .library-icon,
+body[data-more-theme="light"] #view-more .settings-icon{background:#f2f2f4;color:#777984}
+body[data-more-theme="light"] #view-more .library-link small,
+body[data-more-theme="light"] #view-more .settings-copy small,
+body[data-more-theme="light"] #view-more .install-card p{color:#777984}
+body[data-more-theme="light"] #view-more .settings-row{color:#111;border-bottom-color:#e1e1e5}
+body[data-more-theme="light"] #view-more .settings-row select{background:#fff;color:#111;border:1px solid #dedee3}
+body[data-more-theme="light"] #view-more .switch i{background:#e5e5e8}
+body[data-more-theme="light"] #view-more .switch i:before{background:#fff;box-shadow:0 1px 3px #0002}
+body[data-more-theme="light"] #view-more .switch input:checked+i{background:#222}
+body[data-more-theme="light"] #view-more .switch input:checked+i:before{background:#fff}
+body[data-more-theme="light"] #view-more .settings-danger .settings-icon{background:#fbe7e8;color:#e12b2b}
+body[data-more-theme="light"] #view-more .settings-chevron{color:#777984}
+body[data-more-theme="light"] #view-more .more-primary{background:#171719;color:#fff}
+body[data-more-theme="light"] .bottom-nav{background:rgba(255,255,255,.92)!important;border:1px solid #e0e0e4!important;box-shadow:0 2px 10px rgba(0,0,0,.10)!important}
+body[data-more-theme="light"] .bottom-nav .nav-item{color:#777984}
+body[data-more-theme="light"] .bottom-nav .nav-item.active{color:#111}
+body[data-more-theme="light"] .bottom-nav .nav-item svg{stroke:currentColor}
+body[data-more-theme="light"] .bottom-nav .nav-movies-emoji{filter:none}
+body[data-more-theme="light"] .bottom-wrap .to-top{color:#222}
+body[data-more-theme="light"] #view-more .library-results-head button{color:#222}
+body[data-more-theme="light"] #view-more .custom-list-chip{background:#fff;color:#111;border-color:#ddd}
+
+
+/* In Light mode, keep hero and Popular Searches typography white,
+   while the Movies browse groups use black typography. */
+body[data-more-theme="light"] #view-home .tmdb-hero,
+body[data-more-theme="light"] #view-home .tmdb-hero-info,
+body[data-more-theme="light"] #view-home .tmdb-hero-title,
+body[data-more-theme="light"] #view-home .tmdb-hero-meta,
+body[data-more-theme="light"] #view-home .tmdb-hero-desc{
+  color:#fff!important;
+}
+body[data-more-theme="light"] #view-home .tmdb-hero-meta{color:#f0f0f2!important}
+body[data-more-theme="light"] #view-home .tmdb-hero-desc{color:#ededf0!important}
+body[data-more-theme="light"] #view-search .popular-searches-title,
+body[data-more-theme="light"] #view-search .popular-search-chip{
+  color:#fff!important;
+}
+body[data-more-theme="light"] #view-search .popular-search-chip{
+  background:#28282c!important;
+  border-color:#3a3a40!important;
+}
+body[data-more-theme="light"][data-current-view="movies"] #view-all .section-title,
+body[data-more-theme="light"][data-current-view="movies"] #view-all .card-title,
+body[data-more-theme="light"][data-current-view="movies"] #view-all .card-meta,
+body[data-more-theme="light"][data-current-view="movies"] #view-all .tmdb-card,
+body[data-more-theme="light"][data-current-view="movies"] #view-all .tmdb-card *{
+  color:#111!important;
+}
+body[data-more-theme="light"][data-current-view="movies"] #view-all #all-title,
+body[data-more-theme="light"][data-current-view="movies"] #view-all #all-subtitle{
+  color:#111!important;
+}
+
+
+/* Apple-inspired Dark Mode: softer charcoal surfaces instead of pure black */
+body[data-more-theme="dark"]{
+  --bg:#1c1c1e;
+  --panel:#2c2c2e;
+  --panel2:#3a3a3c;
+  --line:#48484a;
+  --muted:#aeaeb2;
+  --text:#f2f2f7;
+  background:#1c1c1e!important;
+  color:#f2f2f7!important;
+  color-scheme:dark;
+}
+body[data-more-theme="dark"] html,
+body[data-more-theme="dark"] main,
+body[data-more-theme="dark"] #app,
+body[data-more-theme="dark"] .page{
+  background-color:#1c1c1e;
+  color:#f2f2f7;
+}
+body[data-more-theme="dark"] .bottom-nav,
+body[data-more-theme="dark"] .more-subnav,
+body[data-more-theme="dark"] .library-filter,
+body[data-more-theme="dark"] .settings-card,
+body[data-more-theme="dark"] .library-link,
+body[data-more-theme="dark"] .install-card,
+body[data-more-theme="dark"] .library-search{
+  background-color:#2c2c2e!important;
+  border-color:#48484a!important;
+}
+body[data-more-theme="dark"] .library-icon,
+body[data-more-theme="dark"] .settings-icon,
+body[data-more-theme="dark"] .more-tab.active{
+  background-color:#3a3a3c!important;
+}
+body[data-more-theme="dark"] .settings-row,
+body[data-more-theme="dark"] .more-divider{
+  border-color:#48484a!important;
+}
+body[data-more-theme="dark"] .settings-row select{
+  background-color:#3a3a3c!important;
+  border-color:#545456!important;
+  color:#f2f2f7!important;
+}
+body[data-more-theme="dark"] .more-tab,
+body[data-more-theme="dark"] .bottom-nav .nav-item{
+  color:#aeaeb2;
+}
+body[data-more-theme="dark"] .bottom-nav .nav-item.active,
+body[data-more-theme="dark"] .more-tab.active{
+  color:#f2f2f7;
+}
+body[data-more-theme="dark"] .library-link small,
+body[data-more-theme="dark"] .settings-copy small,
+body[data-more-theme="dark"] .more-lead,
+body[data-more-theme="dark"] .more-crumb,
+body[data-more-theme="dark"] .settings-group>p{
+  color:#aeaeb2!important;
+}
+body[data-more-theme="dark"] .switch i{background:#636366}
+body[data-more-theme="dark"] .switch input:checked+i{background:#f2f2f7}
+body[data-more-theme="dark"] .switch input:checked+i:before{background:#2c2c2e}
+
+
+/* =========================================================
+   StarStream — Apple-inspired system appearance
+   Soft materials, restrained contrast, rounded surfaces.
+   ========================================================= */
+:root{
+  --ui-radius:18px;
+  --ui-motion:cubic-bezier(.2,.7,.2,1);
+}
+body[data-more-theme="dark"]{
+  --bg:#1c1c1e!important;
+  --panel:#2c2c2e;
+  --panel2:#3a3a3c;
+  --line:#48484a;
+  --muted:#aeaeb2;
+  --text:#f5f5f7;
+  background:#1c1c1e!important;
+  color:#f5f5f7!important;
+  color-scheme:dark;
+}
+body[data-more-theme="light"]{
+  --bg:#f5f5f7!important;
+  --panel:#ffffff;
+  --panel2:#f0f0f2;
+  --line:#d2d2d7;
+  --muted:#6e6e73;
+  --text:#1d1d1f;
+  background:#f5f5f7!important;
+  color:#1d1d1f!important;
+  color-scheme:light;
+}
+body[data-more-theme="dark"],body[data-more-theme="light"]{
+  transition:background-color .28s var(--ui-motion),color .28s var(--ui-motion);
+}
+body[data-more-theme="dark"] main,
+body[data-more-theme="dark"] #app,
+body[data-more-theme="dark"] .page,
+body[data-more-theme="dark"] .bottom-wrap{background:#1c1c1e;color:#f5f5f7}
+body[data-more-theme="light"] main,
+body[data-more-theme="light"] #app,
+body[data-more-theme="light"] .page,
+body[data-more-theme="light"] .bottom-wrap{background:#f5f5f7;color:#1d1d1f}
+
+/* Content surfaces */
+body[data-more-theme="dark"] .poster-wrap{background:#2c2c2e}
+body[data-more-theme="light"] .poster-wrap{background:#e8e8ed}
+body[data-more-theme="dark"] .provider-box{background:#2c2c2e;border-color:#48484a;box-shadow:0 8px 24px #0003}
+body[data-more-theme="light"] .provider-box{background:#fff;border-color:#e5e5ea;box-shadow:0 6px 20px #00000012}
+body[data-more-theme="light"] .provider-name,
+body[data-more-theme="light"] .section-title,
+body[data-more-theme="light"] .page-title,
+body[data-more-theme="light"] .card-title,
+body[data-more-theme="light"] .tmdb-card .card-title,
+body[data-more-theme="light"] .provider-sub{color:#1d1d1f}
+body[data-more-theme="dark"] .section-title,
+body[data-more-theme="dark"] .page-title,
+body[data-more-theme="dark"] .card-title,
+body[data-more-theme="dark"] .tmdb-card .card-title,
+body[data-more-theme="dark"] .provider-name{color:#f5f5f7}
+body[data-more-theme="light"] .card-meta,
+body[data-more-theme="light"] .all-subtitle,
+body[data-more-theme="light"] .popular-searches-subtitle{color:#6e6e73}
+body[data-more-theme="dark"] .card-meta,
+body[data-more-theme="dark"] .all-subtitle,
+body[data-more-theme="dark"] .popular-searches-subtitle{color:#aeaeb2}
+body[data-more-theme="light"] .discovery-shelf,
+body[data-more-theme="light"] #provider-results{border-color:#d2d2d7}
+body[data-more-theme="dark"] .discovery-shelf,
+body[data-more-theme="dark"] #provider-results{border-color:#48484a}
+
+/* Inputs, filters and buttons */
+body[data-more-theme="dark"] .searchbox,
+body[data-more-theme="dark"] .filter{background:#2c2c2e;color:#f5f5f7;border-color:#48484a}
+body[data-more-theme="light"] .searchbox,
+body[data-more-theme="light"] .filter{background:#fff;color:#1d1d1f;border-color:#d2d2d7;box-shadow:0 1px 3px #00000008}
+body[data-more-theme="light"] .filter{color:#6e6e73}
+body[data-more-theme="light"] .filter.active{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+body[data-more-theme="dark"] .filter.active{background:#f5f5f7;color:#1c1c1e;border-color:#f5f5f7}
+body[data-more-theme="light"] .arrow{color:#6e6e73}
+body[data-more-theme="dark"] .arrow{color:#aeaeb2}
+body[data-more-theme="light"] .arrow:last-child{color:#1d1d1f}
+body[data-more-theme="dark"] .arrow:last-child{color:#f5f5f7}
+
+/* Search chips intentionally retain white text on charcoal for legibility */
+body[data-more-theme="light"] #view-search .popular-searches-title{color:#1d1d1f}
+body[data-more-theme="light"] #view-search .popular-searches-subtitle{color:#6e6e73}
+body[data-more-theme="light"] #view-search .popular-search-chip{background:#2c2c2e!important;color:#fff!important;border-color:#48484a!important}
+body[data-more-theme="dark"] #view-search .popular-search-chip{background:#3a3a3c;color:#f5f5f7;border-color:#545456}
+
+/* Navigation — translucent, subtle and floating */
+body[data-more-theme="dark"] .bottom-nav{
+  background:rgba(44,44,46,.88)!important;border:1px solid rgba(255,255,255,.10)!important;
+  box-shadow:0 8px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+}
+body[data-more-theme="light"] .bottom-nav{
+  background:rgba(255,255,255,.84)!important;border:1px solid rgba(60,60,67,.16)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.8)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+}
+body[data-more-theme="dark"] .bottom-nav .nav-item{color:#aeaeb2}
+body[data-more-theme="dark"] .bottom-nav .nav-item.active{color:#f5f5f7}
+body[data-more-theme="light"] .bottom-nav .nav-item{color:#8e8e93}
+body[data-more-theme="light"] .bottom-nav .nav-item.active{color:#1d1d1f}
+
+/* More tabs and preference cards */
+body[data-more-theme="dark"] #view-more .more-subnav,
+body[data-more-theme="dark"] #view-more .library-link,
+body[data-more-theme="dark"] #view-more .settings-card,
+body[data-more-theme="dark"] #view-more .install-card,
+body[data-more-theme="dark"] #view-more .library-search,
+body[data-more-theme="dark"] #view-more .library-filter{
+  background:#2c2c2e!important;border-color:#48484a!important;color:#f5f5f7;
+}
+body[data-more-theme="light"] #view-more .more-subnav{
+  background:rgba(255,255,255,.82);border-color:#e5e5ea;
+  box-shadow:0 5px 18px rgba(0,0,0,.06);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+}
+body[data-more-theme="light"] #view-more .library-link,
+body[data-more-theme="light"] #view-more .settings-card,
+body[data-more-theme="light"] #view-more .install-card{
+  background:#fff!important;border:1px solid #e8e8ed!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.045);
+}
+body[data-more-theme="dark"] #view-more .library-icon,
+body[data-more-theme="dark"] #view-more .settings-icon{background:#3a3a3c;color:#d1d1d6}
+body[data-more-theme="light"] #view-more .library-icon,
+body[data-more-theme="light"] #view-more .settings-icon{background:#f2f2f7;color:#6e6e73}
+body[data-more-theme="light"] #view-more .settings-row{color:#1d1d1f;border-color:#e5e5ea}
+body[data-more-theme="dark"] #view-more .settings-row{color:#f5f5f7;border-color:#48484a}
+body[data-more-theme="light"] #view-more .settings-row select{background:#f5f5f7;color:#1d1d1f;border-color:#d2d2d7}
+body[data-more-theme="dark"] #view-more .settings-row select{background:#3a3a3c;color:#f5f5f7;border-color:#545456}
+body[data-more-theme="light"] #view-more .more-lead,
+body[data-more-theme="light"] #view-more .more-crumb,
+body[data-more-theme="light"] #view-more .settings-group>p,
+body[data-more-theme="light"] #view-more .library-link small,
+body[data-more-theme="light"] #view-more .settings-copy small{color:#6e6e73!important}
+body[data-more-theme="dark"] #view-more .more-lead,
+body[data-more-theme="dark"] #view-more .more-crumb,
+body[data-more-theme="dark"] #view-more .settings-group>p,
+body[data-more-theme="dark"] #view-more .library-link small,
+body[data-more-theme="dark"] #view-more .settings-copy small{color:#aeaeb2!important}
+
+/* Modals, dialogs and player surroundings */
+body[data-more-theme="dark"] .modal-box,
+body[data-more-theme="dark"] .tmdb-modal-box,
+body[data-more-theme="dark"] .notice-box{background:#2c2c2e;color:#f5f5f7;border:1px solid #48484a}
+body[data-more-theme="light"] .modal-box,
+body[data-more-theme="light"] .tmdb-modal-box,
+body[data-more-theme="light"] .notice-box{background:#fff;color:#1d1d1f;border:1px solid #e5e5ea;box-shadow:0 18px 50px #0002}
+body[data-more-theme="light"] .modal-title,
+body[data-more-theme="light"] .tmdb-detail-content h2,
+body[data-more-theme="light"] .notice-box h2{color:#1d1d1f}
+body[data-more-theme="dark"] .modal-title,
+body[data-more-theme="dark"] .tmdb-detail-content h2,
+body[data-more-theme="dark"] .notice-box h2{color:#f5f5f7}
+body[data-more-theme="light"] .close,
+body[data-more-theme="light"] .tmdb-modal-close{color:#6e6e73}
+
+/* Keep the featured artwork legible in both appearances */
+body[data-more-theme="light"] #view-home .tmdb-hero-title,
+body[data-more-theme="light"] #view-home .tmdb-hero-meta,
+body[data-more-theme="light"] #view-home .tmdb-hero-desc,
+body[data-more-theme="dark"] #view-home .tmdb-hero-title,
+body[data-more-theme="dark"] #view-home .tmdb-hero-meta,
+body[data-more-theme="dark"] #view-home .tmdb-hero-desc{color:#fff!important}
+body[data-more-theme="light"] #view-home .tmdb-hero:before{
+  background:linear-gradient(180deg,rgba(0,0,0,.02) 0%,rgba(8,8,10,.08) 35%,rgba(8,8,10,.76) 72%,#1c1c1e 100%),linear-gradient(90deg,rgba(8,8,10,.18) 0%,transparent 65%);
+}
+body[data-more-theme="dark"] #view-home .tmdb-hero:before{
+  background:linear-gradient(180deg,rgba(0,0,0,.02) 0%,rgba(8,8,10,.08) 35%,rgba(8,8,10,.78) 72%,#1c1c1e 100%),linear-gradient(90deg,rgba(8,8,10,.18) 0%,transparent 65%);
+}
+/* Movies collection/group labels remain dark in Light mode, as previously requested */
+body[data-more-theme="light"][data-current-view="movies"] #view-all,
+body[data-more-theme="light"][data-current-view="movies"] #view-all .section-title,
+body[data-more-theme="light"][data-current-view="movies"] #view-all .card-title,
+body[data-more-theme="light"][data-current-view="movies"] #view-all .card-meta{color:#1d1d1f!important}
+
+/* Premium touch feedback */
+body[data-more-theme] button,
+body[data-more-theme] .library-link,
+body[data-more-theme] .settings-row{transition:background-color .2s var(--ui-motion),border-color .2s var(--ui-motion),color .2s var(--ui-motion),transform .2s var(--ui-motion)}
+@media(hover:hover) and (pointer:fine){
+ body[data-more-theme="light"] .library-link:hover,
+ body[data-more-theme="light"] .settings-row:hover{background:#f8f8fa}
+ body[data-more-theme="dark"] .library-link:hover,
+ body[data-more-theme="dark"] .settings-row:hover{background:#343436}
+}
+
+
+/* Universal cross-device appearance system.
+   Uses the browser/OS preference in System mode, with explicit Light/Dark overrides. */
+:root{
+  color-scheme:light dark;
+  --ui-bg:#F5F5F7;
+  --ui-surface:#FFFFFF;
+  --ui-surface-2:#F2F2F7;
+  --ui-surface-3:#E5E5EA;
+  --ui-border:rgba(60,60,67,.18);
+  --ui-text:#1D1D1F;
+  --ui-secondary:#6E6E73;
+  --ui-tertiary:#8E8E93;
+  --ui-shadow:0 2px 10px rgba(0,0,0,.07);
+  --ui-blur: saturate(180%) blur(22px);
+}
+html,body{min-height:100%;background:var(--ui-bg)}
+body{color:var(--ui-text);transition:background-color .24s ease,color .24s ease}
+button,input,select,textarea{color:inherit}
+input,select,textarea{color-scheme:inherit}
+body[data-more-theme="light"]{
+  color-scheme:light;
+  --ui-bg:#F5F5F7;--ui-surface:#FFFFFF;--ui-surface-2:#F2F2F7;
+  --ui-surface-3:#E5E5EA;--ui-border:rgba(60,60,67,.18);
+  --ui-text:#1D1D1F;--ui-secondary:#6E6E73;--ui-tertiary:#8E8E93;
+  --ui-shadow:0 2px 10px rgba(0,0,0,.07);
+  background:var(--ui-bg)!important;color:var(--ui-text)!important;
+}
+body[data-more-theme="dark"]{
+  color-scheme:dark;
+  --ui-bg:#1C1C1E;--ui-surface:#2C2C2E;--ui-surface-2:#3A3A3C;
+  --ui-surface-3:#48484A;--ui-border:rgba(235,235,245,.16);
+  --ui-text:#F5F5F7;--ui-secondary:#AEAEB2;--ui-tertiary:#8E8E93;
+  --ui-shadow:0 2px 12px rgba(0,0,0,.22);
+  background:var(--ui-bg)!important;color:var(--ui-text)!important;
+}
+/* Shared page and content surfaces */
+body[data-more-theme] main,
+body[data-more-theme] #view-home,
+body[data-more-theme] #view-search,
+body[data-more-theme] #view-all,
+body[data-more-theme] #view-more{background:var(--ui-bg);color:var(--ui-text)}
+body[data-more-theme] .section,
+body[data-more-theme] .search-section,
+body[data-more-theme] .browse-section{color:var(--ui-text)}
+body[data-more-theme] .section-title,
+body[data-more-theme] .section-head,
+body[data-more-theme] .all-title,
+body[data-more-theme] #all-title{color:var(--ui-text)}
+body[data-more-theme] .card,
+body[data-more-theme] .tmdb-card,
+body[data-more-theme] .provider,
+body[data-more-theme] .search-result,
+body[data-more-theme] .search-suggestion,
+body[data-more-theme] .search-history-item,
+body[data-more-theme] .genre-chip,
+body[data-more-theme] .top10-tab,
+body[data-more-theme] .movie-genre-btn,
+body[data-more-theme] .movie-more-menu,
+body[data-more-theme] .filter-menu,
+body[data-more-theme] .modal-content,
+body[data-more-theme] .player-modal-content{
+  color:var(--ui-text);
+}
+body[data-more-theme] .search-input,
+body[data-more-theme] #search-input,
+body[data-more-theme] input[type="search"],
+body[data-more-theme] input[type="text"],
+body[data-more-theme] select,
+body[data-more-theme] textarea{
+  background:var(--ui-surface);color:var(--ui-text);border-color:var(--ui-border);
+}
+body[data-more-theme] ::placeholder{color:var(--ui-tertiary);opacity:1}
+body[data-more-theme] .muted,
+body[data-more-theme] .card-meta,
+body[data-more-theme] .provider-sub,
+body[data-more-theme] .subtitle,
+body[data-more-theme] .description-muted{color:var(--ui-secondary)}
+body[data-more-theme] .bottom-nav{
+  background:color-mix(in srgb,var(--ui-surface) 82%,transparent)!important;
+  border-color:var(--ui-border)!important;box-shadow:var(--ui-shadow)!important;
+  -webkit-backdrop-filter:var(--ui-blur);backdrop-filter:var(--ui-blur);
+}
+body[data-more-theme] .bottom-nav .nav-item{color:var(--ui-secondary)}
+body[data-more-theme] .bottom-nav .nav-item.active{color:var(--ui-text)}
+body[data-more-theme] .arrow,
+body[data-more-theme] .tmdb-hero-next{background:var(--ui-surface-2);color:var(--ui-text);border-color:var(--ui-border)}
+body[data-more-theme] .top10-tab{background:var(--ui-surface-2);color:var(--ui-secondary);border-color:var(--ui-border)}
+body[data-more-theme] .top10-tab.active{background:var(--ui-text);color:var(--ui-bg)}
+body[data-more-theme] .more-subnav{background:color-mix(in srgb,var(--ui-surface) 86%,transparent);border-color:var(--ui-border);-webkit-backdrop-filter:var(--ui-blur);backdrop-filter:var(--ui-blur)}
+body[data-more-theme] .settings-card,
+body[data-more-theme] .library-link,
+body[data-more-theme] .install-card{background:var(--ui-surface);color:var(--ui-text);border-color:var(--ui-border)}
+body[data-more-theme] .settings-row{color:var(--ui-text);border-color:var(--ui-border)}
+body[data-more-theme] .settings-icon,
+body[data-more-theme] .library-icon{background:var(--ui-surface-2);color:var(--ui-secondary)}
+body[data-more-theme] .settings-copy small,
+body[data-more-theme] .library-link small,
+body[data-more-theme] .more-lead,
+body[data-more-theme] .more-crumb,
+body[data-more-theme] .settings-group>p{color:var(--ui-secondary)}
+body[data-more-theme] .settings-row select{background:var(--ui-surface-2);color:var(--ui-text);border-color:var(--ui-border)}
+body[data-more-theme] .library-search,
+body[data-more-theme] .library-filter{background:var(--ui-surface);border-color:var(--ui-border);color:var(--ui-text)}
+body[data-more-theme] .library-search input{background:transparent;color:var(--ui-text)}
+body[data-more-theme] .library-filter button{color:var(--ui-text)}
+body[data-more-theme] .library-filter button.active{background:var(--ui-surface-2)}
+body[data-more-theme] .more-divider{background:var(--ui-border)}
+body[data-more-theme] .more-tab{color:var(--ui-secondary)}
+body[data-more-theme] .more-tab.active{background:var(--ui-surface-2);color:var(--ui-text)}
+body[data-more-theme] .settings-danger .settings-icon{background:rgba(255,59,48,.12);color:#FF453A}
+/* Featured artwork always retains its legible white overlay typography. */
+body[data-more-theme] #view-home .tmdb-hero,
+body[data-more-theme] #view-home .tmdb-hero-info,
+body[data-more-theme] #view-home .tmdb-hero-title,
+body[data-more-theme] #view-home .tmdb-hero-meta,
+body[data-more-theme] #view-home .tmdb-hero-desc{color:#fff!important}
+body[data-more-theme] #view-home .tmdb-hero-meta{color:#F2F2F7!important}
+body[data-more-theme] #view-home .tmdb-hero-desc{color:#F2F2F7!important}
+/* Popular-search labels retain white text on their dark chips. */
+body[data-more-theme] #view-search .popular-searches-title,
+body[data-more-theme] #view-search .popular-search-chip{color:#fff!important}
+body[data-more-theme] #view-search .popular-search-chip{background:#2C2C2E!important;border-color:#48484A!important}
+/* The movie browse groups use dark text on the Light surface, as requested. */
+body[data-more-theme="light"][data-current-view="movies"] #view-all .section-title,
+body[data-more-theme="light"][data-current-view="movies"] #view-all .card-title,
+body[data-more-theme="light"][data-current-view="movies"] #view-all .card-meta,
+body[data-more-theme="light"][data-current-view="movies"] #view-all .tmdb-card,
+body[data-more-theme="light"][data-current-view="movies"] #view-all .tmdb-card *,
+body[data-more-theme="light"][data-current-view="movies"] #view-all #all-title,
+body[data-more-theme="light"][data-current-view="movies"] #view-all #all-subtitle{color:#1D1D1F!important}
+/* System mode follows the current OS setting on iOS, Android, Windows, macOS, ChromeOS and Linux. */
+@media(prefers-color-scheme:dark){
+  body:not([data-more-theme]){background:#1C1C1E;color:#F5F5F7}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-more-theme]{transition:none}
+}
+@media(max-width:600px){
+  body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+  .bottom-nav{padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+
+
+/* Theme indicator icon changes together with Light/Dark/System selection */
+#view-more .settings-icon.theme-mode-icon-dark,
+#view-more .settings-icon.theme-mode-icon-light{
+  display:grid;place-items:center;font-size:23px;
+  transition:background-color .25s ease,color .25s ease,transform .25s ease;
+}
+#view-more .settings-icon.theme-mode-icon-dark{transform:rotate(-12deg)}
+#view-more .settings-icon.theme-mode-icon-light{transform:rotate(0deg)}
+body[data-more-theme="dark"] #view-more .settings-icon.theme-mode-icon-dark{
+  color:#F5D78E;background:#3A3A3C;
+}
+body[data-more-theme="light"] #view-more .settings-icon.theme-mode-icon-light{
+  color:#D68A16;background:#FFF3D6;
+}
+
+/* Homepage featured video card: keep the next (›) arrow background fully transparent. */
+#view-home .tmdb-hero-next,
+#view-home .tmdb-hero-next:hover,
+#view-home .tmdb-hero-next:focus-visible{
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+
+/* The hero's transparent next arrow belongs to the active featured card.
+   Fade it out during slide changes, then reveal it for the incoming card. */
+#view-home .tmdb-hero-next{
+  opacity:1;
+  visibility:visible;
+  transition:opacity .28s ease,visibility .28s ease,transform .28s ease !important;
+}
+#view-home .tmdb-hero-next.is-changing{
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+@media(prefers-reduced-motion:reduce){
+  #view-home .tmdb-hero-next{transition:none !important}
+}
+
+
+/* Search / Popular Searches — Apple-inspired light appearance, always legible. */
+body[data-more-theme="light"] #view-search .popular-searches{
+  display:block!important;visibility:visible!important;opacity:1!important;
+}
+body[data-more-theme="light"] #view-search .popular-searches-title{
+  display:block!important;color:#1d1d1f!important;font-size:15px!important;
+  font-weight:650!important;letter-spacing:-.2px;margin:0 0 12px!important;
+  opacity:1!important;visibility:visible!important;
+}
+body[data-more-theme="light"] #view-search .popular-search-chip{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  min-height:30px!important;padding:6px 12px!important;border-radius:999px!important;
+  background:#e9e9ee!important;color:#1d1d1f!important;
+  border:1px solid rgba(60,60,67,.10)!important;
+  box-shadow:0 1px 2px rgba(0,0,0,.035)!important;
+  font-size:12px!important;font-weight:550!important;
+}
+body[data-more-theme="light"] #view-search .popular-search-chip:hover,
+body[data-more-theme="light"] #view-search .popular-search-chip:focus-visible{
+  background:#dedee5!important;border-color:rgba(60,60,67,.18)!important;
+}
+body[data-more-theme="light"] #view-search .popular-searches.hide{display:none!important}
+body[data-more-theme="dark"] #view-search .popular-searches-title{
+  display:block!important;color:#f5f5f7!important;opacity:1!important;visibility:visible!important;
+}
+/* The hero arrow fades in lockstep with the title/metadata block (1.35s). */
+#view-home .tmdb-hero-next{
+  opacity:1;visibility:visible;
+  transition:opacity 1.35s cubic-bezier(.22,.61,.36,1),
+             visibility 0s linear 0s,
+             transform .28s ease!important;
+}
+#view-home .tmdb-hero-next.is-changing{
+  opacity:0!important;visibility:visible!important;
+  pointer-events:none!important;
+  transition:opacity 1.35s cubic-bezier(.22,.61,.36,1),
+             visibility 0s linear 1.35s,
+             transform .28s ease!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #view-home .tmdb-hero-next{transition:none!important}
+}
+
+
+
+/* StarStream More — Apple-inspired system experience */
+#view-more{--more-radius:22px;--more-accent:#0a84ff;--more-card:var(--ui-surface,#1c1c1e);--more-line:var(--ui-border,rgba(142,142,147,.22));--more-muted:var(--ui-secondary,#98989f);}
+#view-more .more-shell{max-width:760px;padding:clamp(18px,4vw,34px) 18px 46px}
+#view-more .more-subnav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 7px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;margin:0 0 34px;border:1px solid var(--more-line);border-radius:17px;background:color-mix(in srgb,var(--more-card) 84%,transparent);box-shadow:0 8px 26px rgba(0,0,0,.08);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+#view-more .more-tab{min-height:43px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:transparent;color:var(--more-muted);font-size:14px;font-weight:600;letter-spacing:-.15px;transition:background .22s ease,color .22s ease,transform .22s ease}
+#view-more .more-tab span{font-size:14px;font-weight:600}
+#view-more .more-tab.active{background:var(--ui-surface-2,#343438);color:var(--ui-text,#fff);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#view-more .more-panel h1{margin:0 0 7px;font-size:clamp(32px,7vw,42px);font-weight:750;letter-spacing:-1.35px;line-height:1.08}
+#view-more .more-lead{margin:0 0 30px;max-width:570px;color:var(--more-muted);font-size:15px;line-height:1.55;letter-spacing:-.1px}
+#view-more .more-crumb{margin:0 0 12px;color:var(--more-muted);font-size:13px;font-weight:550}
+#view-more .library-tools{gap:9px;margin:24px 0 30px}
+#view-more .library-search{height:48px;gap:7px;border:1px solid var(--more-line);border-radius:14px;background:var(--more-card);padding:0 13px;font-size:22px;color:var(--more-muted)}
+#view-more .library-search input{font-size:15px;letter-spacing:-.15px}
+#view-more .library-filter{align-items:center;gap:2px;padding:4px;border:1px solid var(--more-line);border-radius:14px;background:var(--more-card)}
+#view-more .library-filter button{width:36px;height:36px;border-radius:10px;font-size:17px;color:var(--more-muted)}
+#view-more .library-filter button.active{background:var(--ui-surface-2,#38383c);color:var(--ui-text,#fff)}
+#view-more .more-divider{height:0;margin:28px 0 25px;background:none;border-top:1px solid var(--more-line)}
+#view-more .more-panel h2{margin:0 0 13px;font-size:21px;font-weight:700;letter-spacing:-.45px}
+#view-more .library-list-links{gap:0;overflow:hidden;border:1px solid var(--more-line);border-radius:var(--more-radius);background:var(--more-card);box-shadow:0 5px 20px rgba(0,0,0,.045)}
+#view-more .library-link{position:relative;min-height:82px;padding:13px 16px;gap:14px;border:0;border-radius:0;background:transparent;color:var(--ui-text,#fff);transition:background .18s ease}
+#view-more .library-link:not(:last-child)::after{content:"";position:absolute;left:74px;right:0;bottom:0;height:1px;background:var(--more-line)}
+#view-more .library-link:active{background:var(--ui-surface-2,rgba(128,128,128,.12))}
+#view-more .library-icon{width:43px;height:43px;flex-basis:43px;border-radius:13px;background:var(--ui-surface-2,#333337);color:var(--ui-text,#f5f5f7);font-size:22px}
+#view-more .library-link b{font-size:15px;font-weight:650;letter-spacing:-.2px}
+#view-more .library-link small{margin-top:3px;color:var(--more-muted);font-size:12.5px;line-height:1.35}
+#view-more .library-count{color:var(--more-muted);font-size:14px}
+#view-more .library-results{margin-top:24px}
+#view-more .library-results-head{margin-bottom:14px}
+#view-more .library-results-head h2{margin:0}
+#view-more .library-results-head button{padding:8px 0;color:var(--more-accent);font-size:14px;font-weight:600}
+#view-more .settings-group{margin:28px 0 0}
+#view-more .settings-group>h2{margin:0 0 6px;font-size:21px;font-weight:720;letter-spacing:-.45px}
+#view-more .settings-group>p{margin:0 0 11px;color:var(--more-muted);font-size:13px;line-height:1.4}
+#view-more .settings-card{overflow:hidden;border:1px solid var(--more-line);border-radius:var(--more-radius);background:var(--more-card);box-shadow:0 5px 20px rgba(0,0,0,.04)}
+#view-more .settings-row{position:relative;min-height:76px;padding:12px 16px;gap:13px;border:0;border-radius:0;background:transparent;color:var(--ui-text,#fff);transition:background .18s ease}
+#view-more .settings-row:not(:last-child)::after{content:"";position:absolute;left:73px;right:0;bottom:0;height:1px;background:var(--more-line)}
+#view-more .settings-row:active{background:var(--ui-surface-2,rgba(128,128,128,.12))}
+#view-more .settings-icon{width:42px;height:42px;flex-basis:42px;display:grid;place-items:center;border-radius:12px;background:var(--ui-surface-2,#333337);color:var(--more-accent);font-size:20px;font-weight:600}
+#view-more .settings-copy b{font-size:14.5px;font-weight:620;letter-spacing:-.15px}
+#view-more .settings-copy small{margin-top:3px;color:var(--more-muted);font-size:12px;line-height:1.35}
+#view-more .settings-row select{max-width:125px;min-height:35px;padding:6px 27px 6px 10px;border:1px solid var(--more-line);border-radius:10px;background:var(--ui-surface-2,#333337);color:var(--ui-text,#fff);font-size:13px;text-align:right}
+#view-more .switch{width:48px;height:28px;flex-basis:48px}
+#view-more .switch i{background:#77777d;transition:background .2s ease}
+#view-more .switch i:before{width:22px;height:22px;left:3px;top:3px;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+#view-more .switch input:checked+i{background:#30d158}
+#view-more .switch input:checked+i:before{transform:translateX(20px);background:#fff}
+#view-more .settings-danger .settings-icon{background:rgba(255,59,48,.13);color:#ff453a}
+#view-more .settings-danger .settings-copy b{color:#ff453a}
+#view-more .settings-chevron{margin-left:auto;color:var(--more-muted)}
+#view-more .install-card{position:relative;overflow:hidden;padding:clamp(28px,7vw,48px) 22px;border:1px solid var(--more-line);border-radius:26px;background:var(--more-card);box-shadow:0 12px 35px rgba(0,0,0,.08);text-align:center}
+#view-more .install-app-icon{width:88px;height:88px;margin:0 auto 21px;border:1px solid rgba(255,255,255,.13);border-radius:23px;background:linear-gradient(145deg,#3b3b42,#17171b);box-shadow:0 10px 26px rgba(0,0,0,.22);color:#fff;font-size:35px}
+#view-more .install-card h2{margin:0 0 8px;font-size:25px;font-weight:750;letter-spacing:-.7px}
+#view-more .install-card p{max-width:390px;margin:0 auto 18px;color:var(--more-muted);font-size:14px;line-height:1.5}
+#view-more .more-primary{min-height:44px;min-width:150px;margin:8px auto 16px;padding:11px 23px;border:0;border-radius:999px;background:#0a84ff;color:#fff;font-size:15px;font-weight:700;box-shadow:0 5px 14px rgba(10,132,255,.25);transition:transform .18s ease,filter .18s ease}
+#view-more .more-primary:active{transform:scale(.97);filter:brightness(.94)}
+#view-more #install-help{margin:8px auto 0;font-size:12px;color:var(--more-muted)}
+#view-more :is(button,input,select){-webkit-tap-highlight-color:transparent}
+#view-more button:focus-visible,#view-more select:focus-visible,#view-more input:focus-visible{outline:2px solid var(--more-accent);outline-offset:3px}
+body[data-more-theme="light"] #view-more{background:transparent!important;color:#1c1c1e!important}
+body[data-more-theme="light"] #view-more .more-subnav{background:rgba(248,248,250,.88);border-color:rgba(60,60,67,.16);box-shadow:0 7px 24px rgba(0,0,0,.07)}
+body[data-more-theme="light"] #view-more .more-tab.active{background:#e5e5ea;color:#1c1c1e;box-shadow:none}
+body[data-more-theme="light"] #view-more .library-list-links,
+body[data-more-theme="light"] #view-more .settings-card,
+body[data-more-theme="light"] #view-more .install-card{background:#fff;border-color:rgba(60,60,67,.14);box-shadow:0 5px 20px rgba(0,0,0,.055)}
+body[data-more-theme="light"] #view-more .library-link,
+body[data-more-theme="light"] #view-more .settings-row{color:#1c1c1e}
+body[data-more-theme="light"] #view-more .library-icon,
+body[data-more-theme="light"] #view-more .settings-icon{background:#f2f2f7;color:#0a84ff}
+body[data-more-theme="light"] #view-more .settings-row select,
+body[data-more-theme="light"] #view-more .library-search,
+body[data-more-theme="light"] #view-more .library-filter{background:#f2f2f7;color:#1c1c1e;border-color:rgba(60,60,67,.12)}
+body[data-more-theme="light"] #view-more .library-search input{color:#1c1c1e}
+body[data-more-theme="light"] #view-more .library-filter button.active{background:#dedee3;color:#1c1c1e}
+body[data-more-theme="light"] #view-more .install-app-icon{background:linear-gradient(145deg,#34343a,#111);border-color:#ffffff30}
+body[data-more-theme="light"] #view-more .settings-danger .settings-icon{background:#fff0ef;color:#ff3b30}
+body[data-more-theme="dark"] #view-more .more-tab.active{background:#38383d}
+@media(max-width:480px){
+ #view-more .more-shell{padding-left:14px;padding-right:14px}
+ #view-more .more-subnav{margin-bottom:28px}
+ #view-more .settings-row{min-height:70px;padding:10px 12px;gap:10px}
+ #view-more .settings-icon{width:39px;height:39px;flex-basis:39px}
+ #view-more .settings-row:not(:last-child)::after{left:61px}
+ #view-more .library-link:not(:last-child)::after{left:69px}
+ #view-more .settings-copy small{font-size:11.5px}
+ #view-more .settings-row select{max-width:112px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#view-more *{transition:none!important;scroll-behavior:auto!important}}
+
+
+
+/* iPhone-inspired Install icon in the More navigation */
+#view-more .more-tab-install{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+#view-more .more-install-nav-icon{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease,color .2s ease}
+#view-more .more-tab-install.active .more-install-nav-icon{color:#0a84ff;transform:translateY(-1px)}
+#view-more .install-android-help{margin:9px auto 0!important;font-size:12px!important;line-height:1.5;color:var(--more-muted)}
+@media(max-width:600px){#view-more .more-install-nav-icon{width:21px;height:21px}}
+
+/* Apple Books-inspired Library icon — More top navigation */
+#view-more .more-tab-library{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+#view-more .more-library-nav-icon{display:block;width:24px;height:24px;flex:0 0 24px;fill:none;stroke:currentColor;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round;transition:color .2s ease,transform .2s ease}
+#view-more .more-tab-library.active .more-library-nav-icon{transform:translateY(-1px)}
+@media(max-width:480px){#view-more .more-library-nav-icon{width:23px;height:23px;flex-basis:23px}}
+
+/* Apple-style Settings gear and Library filter glyphs */
+#view-more .more-tab-settings{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+#view-more .more-settings-nav-icon{display:block;width:25px;height:25px;flex:0 0 25px;fill:none;stroke:currentColor;stroke-width:2.15;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease,color .2s ease}
+#view-more .more-tab-settings.active .more-settings-nav-icon{color:var(--more-accent,#0a84ff);transform:rotate(12deg)}
+#view-more .library-filter{display:flex;align-items:center;gap:2px}
+#view-more .library-filter button{display:grid;place-items:center;padding:0}
+#view-more .library-filter button svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#view-more .library-filter button.active svg{stroke-width:2.2}
+@media(max-width:480px){#view-more .more-settings-nav-icon{width:23px;height:23px;flex-basis:23px}#view-more .library-filter button svg{width:21px;height:21px}}
+
+
+#view-more #clear-watch-progress .clear-progress-icon{background:#fbe7e8!important;color:#e50914!important;border-radius:13px}
+#view-more #clear-watch-progress .clear-progress-icon svg{display:block}
 </style>
 </head>
 <body>
@@ -901,15 +1622,24 @@ header{
 <div class="movie-results-head" id="movie-results-head"><span id="movie-results-label">Popular Movies</span><span>Total results: <b id="movie-results-count">—</b></span></div>
 <div class="grid" id="all-grid"><p class="empty">Loading movies…</p></div>
 </section>
+<section class="page hide" id="view-more"><div class="more-shell"><nav class="more-subnav"><button class="more-tab active more-tab-library" data-more-tab="library" aria-label="Library"><svg class="more-library-nav-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M5.1 5.1h4.1c1.7 0 2.9 1.2 2.9 2.9v14.8H7.8c-1.5 0-2.7-1.2-2.7-2.7V5.1Z"/><path d="M10.2 5.1h4.1c1.7 0 2.9 1.2 2.9 2.9v14.8h-4.2c-1.5 0-2.8-1.2-2.8-2.7V5.1Z"/><path d="m16.1 5.3 3.1-.9c1.5-.4 2.9.5 3.3 2l3.4 13.5c.4 1.5-.5 2.9-2 3.3l-3.1.9-4.7-18.8Z"/></svg><span>Library</span></button><button class="more-tab more-tab-settings" data-more-tab="settings" aria-label="Settings"><svg class="more-settings-nav-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M11.2 3.8h5.6l.8 2.5c.7.3 1.3.6 1.9 1.1l2.5-.7 2.8 4.8-1.8 1.9c.1.7.1 1.4 0 2.1l1.8 1.9-2.8 4.8-2.5-.7c-.6.5-1.2.9-1.9 1.1l-.8 2.5h-5.6l-.8-2.5c-.7-.3-1.3-.6-1.9-1.1L6 22.2l-2.8-4.8L5 15.5a9 9 0 0 1 0-2.1l-1.8-1.9L6 6.7l2.5.7c.6-.5 1.2-.9 1.9-1.1l.8-2.5Z"/><circle cx="14" cy="14.5" r="4"/></svg><span>Settings</span></button><button class="more-tab more-tab-install" data-more-tab="install" aria-label="Install"><svg class="more-install-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.2"></rect><path d="M12 6.8v8.1m-3.2-3.1 3.2 3.2 3.2-3.2M7.7 17.4h8.6"></path></svg><span>Install</span></button></nav>
+<section class="more-panel" id="more-library"><div class="more-crumb">Home　›　Library</div><h1>My Library</h1><p class="more-lead">Pick up where you left off or explore your saved titles.</p><div class="library-tools"><label class="library-search">⌕ <input id="library-search" type="search" placeholder="Search library..."></label><div class="library-filter" role="group" aria-label="Filter library"><button class="active" data-library-filter="all" aria-label="All titles"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 4.5v19M11 4.5v19M17 4.5l5 19"/></svg></button><button data-library-filter="movies" aria-label="Movies"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20" rx="2"/><path d="M4 10h20M4 17h20M10 4v20M18 4v20"/></svg></button><button data-library-filter="series" aria-label="Series"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="7" width="22" height="16" rx="2.5"/><path d="m10 3 4 4 4-4M14 11v8"/></svg></button></div></div><div class="more-divider"></div><h2>Your Lists</h2><div class="library-list-links"><button class="library-link" data-library-list="watchlist"><span class="library-icon">♧</span><span><b>Watchlist</b><small>Titles you want to watch</small></span><span id="count-watchlist" class="library-count"></span></button><button class="library-link" data-library-list="favorites"><span class="library-icon">♡</span><span><b>Favorites</b><small>Your favorite titles</small></span><span id="count-favorites" class="library-count"></span></button><button class="library-link" data-library-list="history"><span class="library-icon">◴</span><span><b>History</b><small>Recently watched</small></span><span id="count-history" class="library-count"></span></button><button class="library-link" id="create-custom-list"><span class="library-icon">＋</span><span><b>Create list</b><small>Make your own collection</small></span></button></div><div class="library-results hide" id="library-results"><div class="library-results-head"><button id="library-back">‹ Back</button><h2 id="library-list-title"></h2></div><div class="grid" id="library-grid"></div></div><div class="library-results hide" id="library-search-results"><h2>Search results</h2><div class="grid" id="library-search-grid"></div></div><div id="library-custom-wrap"></div></section>
+<section class="more-panel hide" id="more-settings"><h1>Settings</h1><p class="more-lead">Customize your watching experience.</p>
+<div class="settings-group"><h2>General</h2><p>Customize your site preferences.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">文</span><span class="settings-copy"><b>Language</b><small>Choose your preferred site language</small></span><select id="setting-language"><option>English</option><option>Filipino</option><option>日本語</option><option>Español</option></select></div></div></div>
+<div class="settings-group"><h2>Playback</h2><p>Control how videos behave when you watch.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">▷</span><span class="settings-copy"><b>Autoplay</b><small>Automatically start playing videos</small></span><label class="switch"><input id="setting-autoplay" type="checkbox"><i></i></label></div><div class="settings-row"><span class="settings-icon">›</span><span class="settings-copy"><b>Next episode</b><small>Automatically play the next episode</small></span><label class="switch"><input id="setting-next" type="checkbox"><i></i></label></div><div class="settings-row"><span class="settings-icon">◖))</span><span class="settings-copy"><b>Default volume</b><small>Volume used when starting a video</small></span><select id="setting-volume"><option>100</option><option>75</option><option>50</option><option>25</option><option>0</option></select></div></div></div>
+<div class="settings-group"><h2>Subtitles</h2><p>Choose your preferred subtitle settings.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">▤</span><span class="settings-copy"><b>Default language</b><small>Preferred subtitle language</small></span><select id="setting-subtitle-language"><option>English</option><option>Filipino</option><option>Spanish</option><option>Japanese</option></select></div><div class="settings-row"><span class="settings-icon">▤</span><span class="settings-copy"><b>Auto subtitles</b><small>Automatically enable subtitles when available</small></span><label class="switch"><input id="setting-subtitles" type="checkbox"><i></i></label></div></div></div>
+<div class="settings-group"><h2>Appearance</h2><p>Customize how the site looks.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">☾</span><span class="settings-copy"><b>Theme</b><small>Choose your preferred appearance</small></span><select id="setting-theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></div><div class="settings-row"><span class="settings-icon">◉</span><span class="settings-copy"><b>Accent color</b><small>Choose your preferred accent color</small></span><select id="setting-accent"><option value="red">Red</option><option value="orange">Orange</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="green">Green</option><option value="pink">Pink</option><option value="teal">Teal</option><option value="yellow">Yellow</option></select></div></div></div>
+<div class="settings-group"><h2>Data</h2><p>Manage your saved viewing data.</p><div class="settings-card"><button class="settings-row settings-danger" id="clear-watch-progress"><span class="settings-icon clear-progress-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1Z"/><path d="M6 7l1 13a1.5 1.5 0 0 0 1.5 1.4h7A1.5 1.5 0 0 0 17 20L18 7"/><path d="M10 11v6M14 11v6"/></svg></span><span class="settings-copy"><b>Clear watch progress</b><small>Remove all saved playback progress</small></span><span>›</span></button></div></div></section>
+<section class="more-panel hide" id="more-install"><h1>Install StarStream</h1><p class="more-lead">Add the website to your home screen for a faster, app-like experience.</p><div class="install-card"><div class="install-app-icon">▶</div><h2>StarStream</h2><p>Stream your favorite movies and series from your home screen.</p><button class="more-primary" id="install-app-button">Install app</button><p id="install-help">On iPhone: tap Share in Safari, then choose “Add to Home Screen”.</p><p class="install-android-help">On Android: Install the app for quick access from your device.</p></div></section></div></section>
 </main>
 <div class="bottom-wrap">
 <button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌃ SCROLL TO TOP</button>
 <nav aria-label="Main navigation" class="bottom-nav">
 <button type="button" class="nav-item active" data-nav="home" onclick="navigate('home')"><svg viewbox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"></path></svg>Home</button>
 <button type="button" class="nav-item" data-nav="search" onclick="navigate('search')"><svg viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"></circle><path d="m16.2 16.2 5 5"></path></svg>Search</button>
-<button type="button" class="nav-item" data-nav="movies" onclick="navigate('movies')"><svg viewbox="0 0 24 24"><path d="M4 5h16v14H4z"></path><path d="m8 5 3 14M13 5l3 14M4 9h16M4 15h16"></path></svg>Movies</button>
+<button type="button" class="nav-item" data-nav="movies" onclick="navigate('movies')"><span class="nav-movies-emoji" aria-hidden="true">🎬</span><span>Movies</span></button>
 <button type="button" class="nav-item" data-nav="series" onclick="navigate('series')"><svg viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m8 2 4 3 4-3"></path></svg>Series</button>
-<button type="button" class="nav-item" data-nav="more" onclick="navigate('list')"><svg viewbox="0 0 24 24"><circle cx="5" cy="12" fill="currentColor" r="1.5"></circle><circle cx="12" cy="12" fill="currentColor" r="1.5"></circle><circle cx="19" cy="12" fill="currentColor" r="1.5"></circle></svg>More</button>
+<button type="button" class="nav-item" data-nav="more" onclick="navigate('more')"><svg viewbox="0 0 24 24"><circle cx="5" cy="12" fill="currentColor" r="1.5"></circle><circle cx="12" cy="12" fill="currentColor" r="1.5"></circle><circle cx="19" cy="12" fill="currentColor" r="1.5"></circle></svg>More</button>
 </nav>
 </div>
 <div aria-label="Video player" aria-modal="true" class="modal" id="player-modal" role="dialog">
@@ -1104,24 +1834,28 @@ function navigate(view) {
   // Bottom navigation destinations are explicit: Home, Search, Movies, Series and My List.
   const destination = view === 'all' ? 'movies' : view;
   currentView = destination;
+  document.body.dataset.currentView = destination;
   const isBrowse = destination === 'movies' || destination === 'series';
   const isList = destination === 'list';
+  const isMore = destination === 'more' || isList;
 
   document.getElementById('view-home').classList.toggle('hide', destination !== 'home');
   document.getElementById('view-search').classList.toggle('hide', destination !== 'search');
-  document.getElementById('view-all').classList.toggle('hide', !(isBrowse || isList));
+  document.getElementById('view-all').classList.toggle('hide', !(isBrowse || (isList && false)));
+  document.getElementById('view-more').classList.toggle('hide', !isMore);
 
   document.querySelectorAll('.nav-item').forEach(button => {
     const target = button.dataset.nav;
     button.classList.toggle('active',
-      target === destination || (isList && target === 'more'));
+      target === destination || (isMore && target === 'more'));
     button.setAttribute('aria-current',
-      target === destination || (isList && target === 'more') ? 'page' : 'false');
+      target === destination || (isMore && target === 'more') ? 'page' : 'false');
   });
 
   window.scrollTo({top:0,behavior:'smooth'});
 
-  if (destination === 'movies') {
+  if (isMore) { showMoreTab('library'); refreshLibraryCounts(); }
+  else if (destination === 'movies') {
     document.getElementById('all-title').textContent = 'Movies';
     document.getElementById('all-subtitle').textContent = 'Explore movies, from new releases to timeless favorites.';
     document.getElementById('all-subtitle').classList.remove('hide');
@@ -1377,7 +2111,9 @@ async function openPlayer(v) {
     } else {
       video.src=stream;
     }
-    try { await video.play(); } catch { /* Browser may require the user to press Play. */ }
+    const savedPrefs = (()=>{try{return JSON.parse(localStorage.getItem('StarStream_more_settings_v1')||'{}')}catch{return {}}})();
+    video.volume = Math.max(0, Math.min(100, Number(savedPrefs.volume ?? 100))) / 100;
+    if (savedPrefs.autoplay !== false) { try { await video.play(); } catch { /* Browser may require the user to press Play. */ } }
   } else {
     frame.classList.remove('hide');
     frame.src=stream;
@@ -1642,11 +2378,16 @@ function showTmdbHero(index=0){
  const backdrop=video.tmdb_backdrop_url||video.tmdb_poster_url;
  const heroBg=document.getElementById('tmdb-hero-bg');
  const heroInfo=document.querySelector('.tmdb-hero-info');
+ const heroNext=document.getElementById('tmdb-hero-next');
  const token=++tmdbHeroTransitionToken;
  const nextImage=backdrop?`url(\"${backdrop}\")`:'';
  const preload=new Image();
  if(backdrop)preload.src=backdrop;
  heroBg.classList.add('is-changing');heroInfo.classList.add('is-changing');
+ // Hide the transparent next arrow while the featured card is changing.
+ heroNext?.classList.add('is-changing');
+ heroNext?.setAttribute('aria-hidden','true');
+ heroNext?.setAttribute('tabindex','-1');
  // Let the current slide fade away before replacing its content.
  setTimeout(()=>{
   if(token!==tmdbHeroTransitionToken)return;
@@ -1669,6 +2410,9 @@ function showTmdbHero(index=0){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(token!==tmdbHeroTransitionToken)return;
     heroBg.classList.remove('is-changing');heroInfo.classList.remove('is-changing');
+    heroNext?.classList.remove('is-changing');
+    heroNext?.removeAttribute('aria-hidden');
+    heroNext?.removeAttribute('tabindex');
   }));
  },650);
  const dots=document.getElementById('tmdb-hero-dots');
@@ -1974,6 +2718,79 @@ document.addEventListener('visibilitychange',()=>{
 
 setupProviderCards();
 init();
+const MORE_SETTINGS_KEY='StarStream_more_settings_v1',MORE_FAVORITES_KEY='StarStream_favorites_v1';
+function moreRead(k,f){try{const v=JSON.parse(localStorage.getItem(k)||'null');return Array.isArray(f)?(Array.isArray(v)?v:f):(v&&typeof v==='object'?v:f)}catch{return f}}
+function showMoreTab(t){document.querySelectorAll('.more-tab').forEach(b=>b.classList.toggle('active',b.dataset.moreTab===t));['library','settings','install'].forEach(x=>document.getElementById('more-'+x).classList.toggle('hide',x!==t));if(t==='library')refreshLibraryCounts()}
+function refreshLibraryCounts(){const f=moreRead(MORE_FAVORITES_KEY,[]),h=moreRead('starstream_ss3_history',[]),w=moreRead('starstream_ss3_watchlist',[]);[['watchlist',Math.max(w.length,(savedVideos()||[]).length)],['favorites',f.length],['history',h.length]].forEach(([k,n])=>{const e=document.getElementById('count-'+k);if(e)e.textContent=n||''})}
+function moreTitles(){return [...(allVideos||[]),...moreRead('starstream_ss3_watchlist',[]),...moreRead('starstream_ss3_history',[])].filter((v,i,a)=>v&&getVideoId(v)&&a.findIndex(x=>getVideoId(x)===getVideoId(v))===i)}
+function openMoreList(k){const f=moreRead(MORE_FAVORITES_KEY,[]);let a=k==='watchlist'?[...(savedVideos()||[]),...moreRead('starstream_ss3_watchlist',[])]:k==='favorites'?moreTitles().filter(v=>f.includes(String(getVideoId(v)))):moreRead('starstream_ss3_history',[]);a=a.filter((v,i)=>v&&a.findIndex(x=>getVideoId(x)===getVideoId(v))===i);document.getElementById('library-results').classList.remove('hide');document.getElementById('library-search-results').classList.add('hide');document.getElementById('library-list-title').textContent=k[0].toUpperCase()+k.slice(1);document.getElementById('library-grid').innerHTML=a.length?a.map(v=>makeCard(v)).join(''):'<p class="empty">No titles here yet. Save titles while browsing to build your library.</p>'}
+document.querySelectorAll('.more-tab').forEach(b=>b.addEventListener('click',()=>showMoreTab(b.dataset.moreTab)));document.querySelectorAll('[data-library-list]').forEach(b=>b.addEventListener('click',()=>openMoreList(b.dataset.libraryList)));document.getElementById('library-back')?.addEventListener('click',()=>document.getElementById('library-results').classList.add('hide'));
+document.getElementById('create-custom-list')?.addEventListener('click',()=>{const n=prompt('Name your new list:');if(!n||!n.trim())return;const a=moreRead('StarStream_custom_lists_v1',[]);a.push({name:n.trim().slice(0,40),items:[]});localStorage.setItem('StarStream_custom_lists_v1',JSON.stringify(a));document.getElementById('library-custom-wrap').innerHTML=a.map(x=>'<div class="custom-list-chip">'+escapeHTML(x.name)+'</div>').join('')});
+let libFilter='all';document.querySelectorAll('[data-library-filter]').forEach(b=>b.addEventListener('click',()=>{libFilter=b.dataset.libraryFilter;document.querySelectorAll('[data-library-filter]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('library-search').dispatchEvent(new Event('input'))}));document.getElementById('library-search')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),box=document.getElementById('library-search-results');if(!q){box.classList.add('hide');return}box.classList.remove('hide');document.getElementById('library-results').classList.add('hide');const a=moreTitles().filter(v=>String(v.title||'').toLowerCase().includes(q)&&(libFilter==='all'||(libFilter==='movies'?!v.is_series:/tv|series/i.test(v.type||'')||v.is_series)));document.getElementById('library-search-grid').innerHTML=a.length?a.map(v=>makeCard(v)).join(''):'<p class="empty">No matching titles found.</p>'});
+
+const settingMap={'setting-language':'language','setting-autoplay':'autoplay','setting-next':'next','setting-volume':'volume','setting-subtitle-language':'subtitleLanguage','setting-subtitles':'subtitles','setting-theme':'theme','setting-accent':'accent'};
+const moreAccentPalette={red:'#ff453a',orange:'#ff9500',blue:'#0a84ff',purple:'#af52de',green:'#30b158',pink:'#ff2d55',teal:'#00a6a6',yellow:'#c99500'};
+function applyMoreAccent(choice){
+  const color=moreAccentPalette[choice]||moreAccentPalette.red;
+  document.body.dataset.moreAccent=choice in moreAccentPalette?choice:'red';
+  const moreView=document.getElementById('view-more');
+  if(moreView) moreView.style.setProperty('--more-accent',color);
+  const accentIcon=document.getElementById('setting-accent')?.closest('.settings-row')?.querySelector('.settings-icon');
+  if(accentIcon){accentIcon.style.color=color;accentIcon.setAttribute('aria-label',(choice||'red')+' accent color');}
+}
+const moreSystemScheme=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+function resolvedMoreTheme(choice){
+  if(choice==='system'||!choice) return moreSystemScheme&&moreSystemScheme.matches?'dark':'light';
+  return choice==='light'?'light':'dark';
+}
+function applyMoreTheme(choice){
+  const resolved=resolvedMoreTheme(choice);
+  document.documentElement.dataset.theme=resolved;
+  document.body.dataset.moreTheme=resolved;
+  document.documentElement.style.colorScheme=resolved;
+  document.body.style.colorScheme=resolved;
+  const themeSelect=document.getElementById('setting-theme');
+  const themeRow=themeSelect?.closest('.settings-row');
+  const themeIcon=themeRow?.querySelector('.settings-icon');
+  if(themeIcon){
+    themeIcon.textContent=resolved==='dark'?'☾':'☀';
+    themeIcon.setAttribute('aria-label',resolved==='dark'?'Dark mode':'Light mode');
+    themeIcon.setAttribute('title',resolved==='dark'?'Dark mode':'Light mode');
+    themeIcon.classList.toggle('theme-mode-icon-dark',resolved==='dark');
+    themeIcon.classList.toggle('theme-mode-icon-light',resolved==='light');
+  }
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content',resolved==='dark'?'#1C1C1E':'#F5F5F7');
+  return resolved;
+}
+function loadMoreSettings(){
+  const d={language:'English',autoplay:true,next:true,volume:'100',subtitleLanguage:'English',subtitles:false,theme:'system',accent:'red',...moreRead(MORE_SETTINGS_KEY,{})};
+  Object.entries(settingMap).forEach(([id,k])=>{
+    const e=document.getElementById(id);
+    if(e){if(e.type==='checkbox')e.checked=!!d[k];else e.value=d[k]}
+  });
+  applyMoreTheme(d.theme);
+  applyMoreAccent(d.accent);
+}
+Object.entries(settingMap).forEach(([id,k])=>{
+  document.getElementById(id)?.addEventListener('change',e=>{
+    const d=moreRead(MORE_SETTINGS_KEY,{});
+    d[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;
+    moreWrite(MORE_SETTINGS_KEY,d);
+    if(k==='theme') applyMoreTheme(d.theme);
+    if(k==='accent') applyMoreAccent(d.accent||'red');
+  });
+});
+if(moreSystemScheme){
+  const onSystemThemeChange=()=>{
+    const d=moreRead(MORE_SETTINGS_KEY,{});
+    if(!d.theme||d.theme==='system') applyMoreTheme('system');
+  };
+  if(moreSystemScheme.addEventListener) moreSystemScheme.addEventListener('change',onSystemThemeChange);
+  else if(moreSystemScheme.addListener) moreSystemScheme.addListener(onSystemThemeChange);
+}
+
+document.getElementById('clear-watch-progress')?.addEventListener('click',()=>{if(!confirm('Clear saved watch progress on this device? This cannot be undone.'))return;['starstream_ss3_history','starstream_watch_progress','watchProgress','StarStream_watch_progress'].forEach(k=>localStorage.removeItem(k));refreshLibraryCounts();alert('Saved watch progress cleared.')});let moreInstallPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();moreInstallPrompt=e});document.getElementById('install-app-button')?.addEventListener('click',async()=>{if(moreInstallPrompt){moreInstallPrompt.prompt();await moreInstallPrompt.userChoice;moreInstallPrompt=null}else document.getElementById('install-help').textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?'In Safari, tap Share, then “Add to Home Screen”.':'Open your browser menu and choose “Install app” or “Add to Home Screen”.'});loadMoreSettings();
 </script>
 </body>
 </html>
