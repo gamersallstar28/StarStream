@@ -7,9 +7,11 @@
 <meta content="#09090b" name="theme-color"/>
 <title>StarStream</title>
 <!-- Supabase JavaScript v2 -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <!-- HLS.js enables .m3u8 playback in browsers without native HLS support -->
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <style>
 :root{
   color-scheme:dark;
@@ -1496,6 +1498,15 @@ body[data-more-theme="dark"] #view-more .more-tab.active{background:#38383d}
 #view-more .more-install-nav-icon{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease,color .2s ease}
 #view-more .more-tab-install.active .more-install-nav-icon{color:#0a84ff;transform:translateY(-1px)}
 #view-more .install-android-help{margin:9px auto 0!important;font-size:12px!important;line-height:1.5;color:var(--more-muted)}
+#view-more .install-action-group{display:flex;flex-direction:column;align-items:center;gap:0;margin:14px auto 20px}
+#view-more .install-action-group .more-primary{margin:0 auto 7px;min-width:190px}
+#view-more .apple-share-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#1687ff!important;color:#fff!important;opacity:.82;cursor:not-allowed}
+#view-more .apple-share-button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#view-more .install-action-status{margin:5px 0 0;color:var(--more-muted);font-size:12px;font-weight:700;letter-spacing:.02em;text-align:center}
+#view-more .install-action-description{margin:0 auto!important;font-size:13px!important;line-height:1.45;color:var(--more-muted);text-align:center}
+#view-more .install-android-help{margin:0 auto!important}
+#view-more .android-install-group{margin-top:18px}
+
 @media(max-width:600px){#view-more .more-install-nav-icon{width:21px;height:21px}}
 
 /* Apple Books-inspired Library icon — More top navigation */
@@ -1517,6 +1528,147 @@ body[data-more-theme="dark"] #view-more .more-tab.active{background:#38383d}
 
 #view-more #clear-watch-progress .clear-progress-icon{background:#fbe7e8!important;color:#e50914!important;border-radius:13px}
 #view-more #clear-watch-progress .clear-progress-icon svg{display:block}
+
+/* Functional Library shortcuts shared by Library and Settings */
+.settings-library-shortcuts{margin:20px 0 30px!important}.settings-library-shortcuts .library-list-links{gap:9px}.settings-library-shortcuts .library-link{min-height:76px;padding:12px}.settings-library-shortcuts .library-icon{width:44px;height:44px;flex-basis:44px;font-size:24px}.custom-list-heading{margin:28px 0 14px!important}.library-link:active{transform:scale(.99);background:#25252b}
+
+/* Accessible, working Home > Library / Home > Settings breadcrumbs */
+#view-more .more-crumb{display:flex;align-items:center;gap:13px;min-height:44px;margin:0 0 12px;color:var(--more-muted);font-size:13px;font-weight:550}
+#view-more .more-crumb button{appearance:none;border:0;background:transparent;color:inherit;font:inherit;padding:8px 2px;min-height:40px;cursor:pointer;border-radius:7px;touch-action:manipulation}
+#view-more .more-crumb button:active{background:var(--ui-surface-2,rgba(128,128,128,.14))}
+#view-more .more-crumb button[aria-current="page"]{color:var(--ui-text,#fff);font-weight:700}
+
+
+/* Custom collection controls: open the collection separately from its delete action. */
+#view-more .custom-collection-row{display:flex;align-items:stretch;padding:0;gap:0}
+#view-more .custom-collection-row::after{display:none}
+#view-more .custom-collection-open{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:13px 10px 13px 16px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+#view-more .custom-collection-copy{flex:1;min-width:0}
+#view-more .custom-collection-open .library-count{margin-left:auto}
+#view-more .custom-collection-delete{align-self:flex-start;flex:0 0 26px;width:26px;height:26px;margin:8px 9px 0 0;display:grid;place-items:center;border:0;border-radius:8px;background:var(--ui-surface-2,#38383c);color:#ff7777;cursor:pointer}
+#view-more .custom-collection-delete svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#view-more .custom-title-item{position:relative;min-width:0}
+#view-more .custom-title-delete{position:absolute;z-index:5;top:8px;right:8px;width:27px;height:27px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:rgba(25,25,27,.92);color:#ff7777;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#view-more .custom-title-delete svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#view-more .custom-title-delete:active{transform:scale(.92)}
+#view-more .custom-collection-delete:active{transform:scale(.92);background:rgba(255,80,80,.16)}
+
+/* =========================================================
+   StarStream cross-device compatibility layer
+   Progressive enhancements with safe fallbacks for older browsers.
+   ========================================================= */
+
+/* Stable viewport sizing; dynamic viewport is used when supported. */
+html { min-height: 100%; }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+@supports (min-height: 100dvh) {
+  body { min-height: 100dvh; }
+  #view-search { min-height: 100dvh; }
+  .modal, .notice, .tmdb-modal { min-height: 100dvh; }
+}
+
+/* Prevent narrow-screen layout blowouts without changing intended card rows. */
+img, video, canvas, iframe, svg { max-width: 100%; }
+input, select, textarea { max-width: 100%; }
+button, a { -webkit-touch-callout: none; }
+button { touch-action: manipulation; }
+.row, .top10-row, .popular-search-row {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+}
+
+/* Keep form controls usable on iOS Safari without disabling page zoom. */
+input, select, textarea {
+  font-size: 16px;
+  font-size: max(16px, 1em);
+}
+:where(button, a, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--accent, #f5c518);
+  outline-offset: 3px;
+}
+
+/* Coarse pointers: comfortable touch targets while preserving compact desktop UI. */
+@media (hover: none) and (pointer: coarse) {
+  button, [role="button"], .popular-search-chip {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bottom-nav button,
+  .more-subnav button,
+  .tmdb-hero-actions .btn,
+  .popular-search-chip,
+  .custom-collection-delete,
+  .library-link button {
+    min-height: 44px;
+  }
+}
+
+/* Browsers without backdrop-filter still get readable, opaque surfaces. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bottom-wrap,
+  #view-more .more-subnav,
+  .modal,
+  .notice,
+  .tmdb-modal {
+    background-color: rgba(24, 24, 28, .98);
+  }
+}
+
+/* Fallback when color-mix() is unavailable. */
+#view-more .more-subnav {
+  background-color: rgba(30, 30, 34, .96);
+}
+@supports (background: color-mix(in srgb, white 50%, black)) {
+  #view-more .more-subnav {
+    background: color-mix(in srgb, var(--more-card) 84%, transparent);
+  }
+}
+
+/* Avoid hover-only affordances on touch devices and respect reduced transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  .bottom-wrap,
+  #view-more .more-subnav {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: rgba(24, 24, 28, .98) !important;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --line: #66666f;
+    --muted: #c4c4cc;
+  }
+  button, a { text-decoration-thickness: 2px; }
+}
+
+/* Prevent accidental horizontal page scrolling on narrow and zoomed layouts. */
+html, body { max-width: 100%; }
+body { overflow-x: clip; }
+@supports not (overflow: clip) {
+  body { overflow-x: hidden; }
+}
+
+/* Keep controls and labels legible when users enlarge text in the browser/OS. */
+@media (max-width: 380px) {
+  .section { padding-left: 14px; padding-right: 14px; }
+  .section-title { font-size: clamp(20px, 6vw, 25px); }
+}
+
+
+/* Performance: keep motion refresh-rate agnostic; do not force a fixed FPS. */
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .row { scroll-behavior: smooth; }
+}
+img { image-rendering: auto; }
+
 </style>
 </head>
 <body>
@@ -1623,14 +1775,15 @@ body[data-more-theme="dark"] #view-more .more-tab.active{background:#38383d}
 <div class="grid" id="all-grid"><p class="empty">Loading movies…</p></div>
 </section>
 <section class="page hide" id="view-more"><div class="more-shell"><nav class="more-subnav"><button class="more-tab active more-tab-library" data-more-tab="library" aria-label="Library"><svg class="more-library-nav-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M5.1 5.1h4.1c1.7 0 2.9 1.2 2.9 2.9v14.8H7.8c-1.5 0-2.7-1.2-2.7-2.7V5.1Z"/><path d="M10.2 5.1h4.1c1.7 0 2.9 1.2 2.9 2.9v14.8h-4.2c-1.5 0-2.8-1.2-2.8-2.7V5.1Z"/><path d="m16.1 5.3 3.1-.9c1.5-.4 2.9.5 3.3 2l3.4 13.5c.4 1.5-.5 2.9-2 3.3l-3.1.9-4.7-18.8Z"/></svg><span>Library</span></button><button class="more-tab more-tab-settings" data-more-tab="settings" aria-label="Settings"><svg class="more-settings-nav-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M11.2 3.8h5.6l.8 2.5c.7.3 1.3.6 1.9 1.1l2.5-.7 2.8 4.8-1.8 1.9c.1.7.1 1.4 0 2.1l1.8 1.9-2.8 4.8-2.5-.7c-.6.5-1.2.9-1.9 1.1l-.8 2.5h-5.6l-.8-2.5c-.7-.3-1.3-.6-1.9-1.1L6 22.2l-2.8-4.8L5 15.5a9 9 0 0 1 0-2.1l-1.8-1.9L6 6.7l2.5.7c.6-.5 1.2-.9 1.9-1.1l.8-2.5Z"/><circle cx="14" cy="14.5" r="4"/></svg><span>Settings</span></button><button class="more-tab more-tab-install" data-more-tab="install" aria-label="Install"><svg class="more-install-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.2"></rect><path d="M12 6.8v8.1m-3.2-3.1 3.2 3.2 3.2-3.2M7.7 17.4h8.6"></path></svg><span>Install</span></button></nav>
-<section class="more-panel" id="more-library"><div class="more-crumb">Home　›　Library</div><h1>My Library</h1><p class="more-lead">Pick up where you left off or explore your saved titles.</p><div class="library-tools"><label class="library-search">⌕ <input id="library-search" type="search" placeholder="Search library..."></label><div class="library-filter" role="group" aria-label="Filter library"><button class="active" data-library-filter="all" aria-label="All titles"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 4.5v19M11 4.5v19M17 4.5l5 19"/></svg></button><button data-library-filter="movies" aria-label="Movies"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20" rx="2"/><path d="M4 10h20M4 17h20M10 4v20M18 4v20"/></svg></button><button data-library-filter="series" aria-label="Series"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="7" width="22" height="16" rx="2.5"/><path d="m10 3 4 4 4-4M14 11v8"/></svg></button></div></div><div class="more-divider"></div><h2>Your Lists</h2><div class="library-list-links"><button class="library-link" data-library-list="watchlist"><span class="library-icon">♧</span><span><b>Watchlist</b><small>Titles you want to watch</small></span><span id="count-watchlist" class="library-count"></span></button><button class="library-link" data-library-list="favorites"><span class="library-icon">♡</span><span><b>Favorites</b><small>Your favorite titles</small></span><span id="count-favorites" class="library-count"></span></button><button class="library-link" data-library-list="history"><span class="library-icon">◴</span><span><b>History</b><small>Recently watched</small></span><span id="count-history" class="library-count"></span></button><button class="library-link" id="create-custom-list"><span class="library-icon">＋</span><span><b>Create list</b><small>Make your own collection</small></span></button></div><div class="library-results hide" id="library-results"><div class="library-results-head"><button id="library-back">‹ Back</button><h2 id="library-list-title"></h2></div><div class="grid" id="library-grid"></div></div><div class="library-results hide" id="library-search-results"><h2>Search results</h2><div class="grid" id="library-search-grid"></div></div><div id="library-custom-wrap"></div></section>
-<section class="more-panel hide" id="more-settings"><h1>Settings</h1><p class="more-lead">Customize your watching experience.</p>
-<div class="settings-group"><h2>General</h2><p>Customize your site preferences.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">文</span><span class="settings-copy"><b>Language</b><small>Choose your preferred site language</small></span><select id="setting-language"><option>English</option><option>Filipino</option><option>日本語</option><option>Español</option></select></div></div></div>
+<section class="more-panel" id="more-library"><div class="more-crumb" aria-label="Breadcrumb"><button type="button" data-more-home>Home</button><span aria-hidden="true">›</span><button type="button" data-more-library aria-current="page">Library</button></div><h1>My Library</h1><p class="more-lead">Pick up where you left off or explore your saved titles.</p><div class="library-tools"><label class="library-search">⌕ <input id="library-search" type="search" placeholder="Search library..."></label><div class="library-filter" role="group" aria-label="Filter library"><button class="active" data-library-filter="all" aria-label="All titles"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 4.5v19M11 4.5v19M17 4.5l5 19"/></svg></button><button data-library-filter="movies" aria-label="Movies"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20" rx="2"/><path d="M4 10h20M4 17h20M10 4v20M18 4v20"/></svg></button><button data-library-filter="series" aria-label="Series"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="7" width="22" height="16" rx="2.5"/><path d="m10 3 4 4 4-4M14 11v8"/></svg></button></div></div><div class="more-divider"></div><h2>Your Lists</h2><div class="library-list-links"><button class="library-link" data-library-list="watchlist"><span class="library-icon">♧</span><span><b>Watchlist</b><small>Titles you want to watch</small></span><span id="count-watchlist" class="library-count"></span></button><button class="library-link" data-library-list="favorites"><span class="library-icon">♡</span><span><b>Favorites</b><small>Your favorite titles</small></span><span id="count-favorites" class="library-count"></span></button><button class="library-link" data-library-list="history"><span class="library-icon">◴</span><span><b>History</b><small>Recently watched</small></span><span id="count-history" class="library-count"></span></button><button class="library-link" data-create-custom-list><span class="library-icon">＋</span><span><b>Create list</b><small>Make your own collection</small></span></button></div><div class="library-results hide" id="library-results"><div class="library-results-head"><button id="library-back">‹ Back</button><h2 id="library-list-title"></h2></div><div class="grid" id="library-grid"></div></div><div class="library-results hide" id="library-search-results"><h2>Search results</h2><div class="grid" id="library-search-grid"></div></div><div id="library-custom-wrap"></div></section>
+<section class="more-panel hide" id="more-settings"><div class="more-crumb" aria-label="Breadcrumb"><button type="button" data-more-home>Home</button><span aria-hidden="true">›</span><button type="button" data-more-settings aria-current="page">Settings</button></div><h1>Settings</h1><p class="more-lead">Customize your watching experience.</p>
+<div class="settings-group settings-library-shortcuts"><h2>My Library</h2><p>Quick access to your saved titles and collections.</p><div class="library-list-links"><button type="button" class="library-link" data-library-list="watchlist"><span class="library-icon">♧</span><span><b>Watchlist</b><small>Titles you want to watch</small></span><span class="library-count" data-count-for="watchlist"></span></button><button type="button" class="library-link" data-library-list="favorites"><span class="library-icon">♡</span><span><b>Favorites</b><small>Your favorite titles</small></span><span class="library-count" data-count-for="favorites"></span></button><button type="button" class="library-link" data-library-list="history"><span class="library-icon">◴</span><span><b>History</b><small>Recently watched</small></span><span class="library-count" data-count-for="history"></span></button><button type="button" class="library-link" data-create-custom-list><span class="library-icon">＋</span><span><b>Create list</b><small>Make your own collection</small></span></button></div></div>
+<div class="settings-group"><h2>General</h2><p>Customize your site preferences.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">文</span><span class="settings-copy"><b>Language</b><small>Choose your preferred site language</small></span><select id="setting-language" aria-label="Site language"><option value="English">English</option><option value="Filipino">Filipino</option><option value="Cebuano / Bisaya">Cebuano / Bisaya</option><option value="Ilocano">Ilocano</option><option value="Kapampangan">Kapampangan</option><option value="Hiligaynon / Ilonggo">Hiligaynon / Ilonggo</option><option value="Waray">Waray</option><option value="Bikol Central">Bikol Central</option><option value="Pangasinan">Pangasinan</option><option value="Chavacano">Chavacano</option><option value="Japanese">日本語 (Japanese)</option><option value="Spanish">Español (Spanish)</option></select></div></div></div>
 <div class="settings-group"><h2>Playback</h2><p>Control how videos behave when you watch.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">▷</span><span class="settings-copy"><b>Autoplay</b><small>Automatically start playing videos</small></span><label class="switch"><input id="setting-autoplay" type="checkbox"><i></i></label></div><div class="settings-row"><span class="settings-icon">›</span><span class="settings-copy"><b>Next episode</b><small>Automatically play the next episode</small></span><label class="switch"><input id="setting-next" type="checkbox"><i></i></label></div><div class="settings-row"><span class="settings-icon">◖))</span><span class="settings-copy"><b>Default volume</b><small>Volume used when starting a video</small></span><select id="setting-volume"><option>100</option><option>75</option><option>50</option><option>25</option><option>0</option></select></div></div></div>
-<div class="settings-group"><h2>Subtitles</h2><p>Choose your preferred subtitle settings.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">▤</span><span class="settings-copy"><b>Default language</b><small>Preferred subtitle language</small></span><select id="setting-subtitle-language"><option>English</option><option>Filipino</option><option>Spanish</option><option>Japanese</option></select></div><div class="settings-row"><span class="settings-icon">▤</span><span class="settings-copy"><b>Auto subtitles</b><small>Automatically enable subtitles when available</small></span><label class="switch"><input id="setting-subtitles" type="checkbox"><i></i></label></div></div></div>
+<div class="settings-group"><h2>Subtitles</h2><p>Choose your preferred subtitle settings.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">▤</span><span class="settings-copy"><b>Default language</b><small>Preferred subtitle language</small></span><select id="setting-subtitle-language" aria-label="Preferred subtitle language"><option value="English">English</option><option value="Filipino">Filipino</option><option value="Cebuano / Bisaya">Cebuano / Bisaya</option><option value="Ilocano">Ilocano</option><option value="Kapampangan">Kapampangan</option><option value="Hiligaynon / Ilonggo">Hiligaynon / Ilonggo</option><option value="Waray">Waray</option><option value="Bikol Central">Bikol</option><option value="Pangasinan">Pangasinan</option><option value="Chavacano">Chavacano</option><option value="Aklanon">Aklanon</option><option value="Kinaray-a">Kinaray-a</option><option value="Ivatan">Ivatan</option><option value="Tausug">Tausug</option><option value="Maranao">Maranao</option><option value="Maguindanaon">Maguindanaon</option><option value="Yakan">Yakan</option><option value="Surigaonon">Surigaonon</option><option value="Masbatenyo">Masbatenyo</option><option value="Romblomanon">Romblomanon</option><option value="Japanese">日本語 (Japanese)</option><option value="Spanish">Español</option><option value="French">Français</option><option value="German">Deutsch</option><option value="Italian">Italiano</option><option value="Portuguese">Português</option><option value="Brazilian Portuguese">Português (Brasil)</option><option value="Chinese Simplified">简体中文</option><option value="Chinese Traditional">繁體中文</option><option value="Korean">한국어</option><option value="Arabic">العربية</option><option value="Hindi">हिन्दी</option><option value="Bengali">বাংলা</option><option value="Urdu">اردو</option><option value="Indonesian">Bahasa Indonesia</option><option value="Malay">Bahasa Melayu</option><option value="Thai">ไทย</option><option value="Vietnamese">Tiếng Việt</option><option value="Russian">Русский</option><option value="Ukrainian">Українська</option><option value="Dutch">Nederlands</option><option value="Swahili">Kiswahili</option><option value="Turkish">Türkçe</option><option value="Greek">Ελληνικά</option><option value="Polish">Polski</option><option value="Persian">فارسی</option><option value="Hebrew">עברית</option><option value="Tamil">தமிழ்</option><option value="Telugu">తెలుగు</option><option value="Nepali">नेपाली</option><option value="Punjabi">ਪੰਜਾਬੀ</option><option value="Sinhala">සිංහල</option><option value="Khmer">ខ្មែរ</option><option value="Lao">ລາວ</option><option value="Burmese">မြန်မာ</option><option value="Romanian">Română</option><option value="Swedish">Svenska</option><option value="Norwegian">Norsk</option><option value="Danish">Dansk</option><option value="Finnish">Suomi</option><option value="Czech">Čeština</option><option value="Hungarian">Magyar</option><option value="Serbian">Српски</option><option value="Croatian">Hrvatski</option><option value="Bulgarian">Български</option><option value="Amharic">አማርኛ</option><option value="Afrikaans">Afrikaans</option></select></div><div class="settings-row"><span class="settings-icon">▤</span><span class="settings-copy"><b>Auto subtitles</b><small>Automatically enable subtitles when available</small></span><label class="switch"><input id="setting-subtitles" type="checkbox"><i></i></label></div></div></div>
 <div class="settings-group"><h2>Appearance</h2><p>Customize how the site looks.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">☾</span><span class="settings-copy"><b>Theme</b><small>Choose your preferred appearance</small></span><select id="setting-theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></div><div class="settings-row"><span class="settings-icon">◉</span><span class="settings-copy"><b>Accent color</b><small>Choose your preferred accent color</small></span><select id="setting-accent"><option value="red">Red</option><option value="orange">Orange</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="green">Green</option><option value="pink">Pink</option><option value="teal">Teal</option><option value="yellow">Yellow</option></select></div></div></div>
 <div class="settings-group"><h2>Data</h2><p>Manage your saved viewing data.</p><div class="settings-card"><button class="settings-row settings-danger" id="clear-watch-progress"><span class="settings-icon clear-progress-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1Z"/><path d="M6 7l1 13a1.5 1.5 0 0 0 1.5 1.4h7A1.5 1.5 0 0 0 17 20L18 7"/><path d="M10 11v6M14 11v6"/></svg></span><span class="settings-copy"><b>Clear watch progress</b><small>Remove all saved playback progress</small></span><span>›</span></button></div></div></section>
-<section class="more-panel hide" id="more-install"><h1>Install StarStream</h1><p class="more-lead">Add the website to your home screen for a faster, app-like experience.</p><div class="install-card"><div class="install-app-icon">▶</div><h2>StarStream</h2><p>Stream your favorite movies and series from your home screen.</p><button class="more-primary" id="install-app-button">Install app</button><p id="install-help">On iPhone: tap Share in Safari, then choose “Add to Home Screen”.</p><p class="install-android-help">On Android: Install the app for quick access from your device.</p></div></section></div></section>
+<section class="more-panel hide" id="more-install"><h1>Install StarStream</h1><p class="more-lead">Add the website to your home screen for a faster, app-like experience.</p><div class="install-card"><div class="install-app-icon">▶</div><h2>StarStream</h2><p>Stream your favorite movies and series from your home screen.</p><div class="install-action-group apple-install-group"><button class="more-primary apple-share-button" id="share-add-home-button" type="button" disabled aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg><span>Share</span></button><p class="install-action-description apple-install-help">On Apple devices: Add StarStream to your Home Screen for quick, app-like access.</p><p class="install-action-status">Available Soon</p></div><div class="install-action-group android-install-group"><button class="more-primary" id="install-app-button" type="button">Install app</button><p class="install-action-description install-android-help">On Android: Install the app for quick access from your device.</p></div><p id="install-action-status" role="status" aria-live="polite" style="margin:10px auto 0;font-size:12px;color:var(--more-muted)"></p></div></section></div></section>
 </main>
 <div class="bottom-wrap">
 <button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌃ SCROLL TO TOP</button>
@@ -1645,7 +1798,7 @@ body[data-more-theme="dark"] #view-more .more-tab.active{background:#38383d}
 <div aria-label="Video player" aria-modal="true" class="modal" id="player-modal" role="dialog">
 <div class="modal-box">
 <div class="modal-head"><b class="modal-title" id="player-title">Now Playing</b><button class="close" id="player-close">✕ Close</button></div>
-<video class="player hide" controls="" id="video-player" playsinline="" preload="metadata"></video>
+<video class="player hide" controls="" id="video-player" playsinline="" preload="metadata" x-webkit-airplay="allow"></video>
 <iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="" class="player hide" id="iframe-player" referrerpolicy="strict-origin-when-cross-origin" title="Video player"></iframe>
 <p class="player-note" id="player-description"></p>
 </div>
@@ -2102,7 +2255,18 @@ async function openPlayer(v) {
   if (isHls || isMp4) {
     video.classList.remove('hide');
     if (isHls && !video.canPlayType('application/vnd.apple.mpegurl') && window.Hls && Hls.isSupported()) {
-      hlsInstance = new Hls();
+      hlsInstance = new Hls({
+        enableWorker: true,
+        lowLatencyMode: false,
+        capLevelToPlayerSize: true,
+        startLevel: -1,
+        maxBufferLength: 30,
+        maxMaxBufferLength: 60,
+        backBufferLength: 30,
+        abrEwmaDefaultEstimate: 500000,
+        abrBandWidthFactor: 0.85,
+        abrBandWidthUpFactor: 0.7
+      });
       hlsInstance.loadSource(stream);
       hlsInstance.attachMedia(video);
       hlsInstance.on(Hls.Events.ERROR, (_,data) => {
@@ -2719,28 +2883,292 @@ document.addEventListener('visibilitychange',()=>{
 setupProviderCards();
 init();
 const MORE_SETTINGS_KEY='StarStream_more_settings_v1',MORE_FAVORITES_KEY='StarStream_favorites_v1';
+const CUSTOM_LISTS_KEY='StarStream_custom_lists_v1';
 function moreRead(k,f){try{const v=JSON.parse(localStorage.getItem(k)||'null');return Array.isArray(f)?(Array.isArray(v)?v:f):(v&&typeof v==='object'?v:f)}catch{return f}}
-function showMoreTab(t){document.querySelectorAll('.more-tab').forEach(b=>b.classList.toggle('active',b.dataset.moreTab===t));['library','settings','install'].forEach(x=>document.getElementById('more-'+x).classList.toggle('hide',x!==t));if(t==='library')refreshLibraryCounts()}
-function refreshLibraryCounts(){const f=moreRead(MORE_FAVORITES_KEY,[]),h=moreRead('starstream_ss3_history',[]),w=moreRead('starstream_ss3_watchlist',[]);[['watchlist',Math.max(w.length,(savedVideos()||[]).length)],['favorites',f.length],['history',h.length]].forEach(([k,n])=>{const e=document.getElementById('count-'+k);if(e)e.textContent=n||''})}
-function moreTitles(){return [...(allVideos||[]),...moreRead('starstream_ss3_watchlist',[]),...moreRead('starstream_ss3_history',[])].filter((v,i,a)=>v&&getVideoId(v)&&a.findIndex(x=>getVideoId(x)===getVideoId(v))===i)}
-function openMoreList(k){const f=moreRead(MORE_FAVORITES_KEY,[]);let a=k==='watchlist'?[...(savedVideos()||[]),...moreRead('starstream_ss3_watchlist',[])]:k==='favorites'?moreTitles().filter(v=>f.includes(String(getVideoId(v)))):moreRead('starstream_ss3_history',[]);a=a.filter((v,i)=>v&&a.findIndex(x=>getVideoId(x)===getVideoId(v))===i);document.getElementById('library-results').classList.remove('hide');document.getElementById('library-search-results').classList.add('hide');document.getElementById('library-list-title').textContent=k[0].toUpperCase()+k.slice(1);document.getElementById('library-grid').innerHTML=a.length?a.map(v=>makeCard(v)).join(''):'<p class="empty">No titles here yet. Save titles while browsing to build your library.</p>'}
-document.querySelectorAll('.more-tab').forEach(b=>b.addEventListener('click',()=>showMoreTab(b.dataset.moreTab)));document.querySelectorAll('[data-library-list]').forEach(b=>b.addEventListener('click',()=>openMoreList(b.dataset.libraryList)));document.getElementById('library-back')?.addEventListener('click',()=>document.getElementById('library-results').classList.add('hide'));
-document.getElementById('create-custom-list')?.addEventListener('click',()=>{const n=prompt('Name your new list:');if(!n||!n.trim())return;const a=moreRead('StarStream_custom_lists_v1',[]);a.push({name:n.trim().slice(0,40),items:[]});localStorage.setItem('StarStream_custom_lists_v1',JSON.stringify(a));document.getElementById('library-custom-wrap').innerHTML=a.map(x=>'<div class="custom-list-chip">'+escapeHTML(x.name)+'</div>').join('')});
-let libFilter='all';document.querySelectorAll('[data-library-filter]').forEach(b=>b.addEventListener('click',()=>{libFilter=b.dataset.libraryFilter;document.querySelectorAll('[data-library-filter]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('library-search').dispatchEvent(new Event('input'))}));document.getElementById('library-search')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),box=document.getElementById('library-search-results');if(!q){box.classList.add('hide');return}box.classList.remove('hide');document.getElementById('library-results').classList.add('hide');const a=moreTitles().filter(v=>String(v.title||'').toLowerCase().includes(q)&&(libFilter==='all'||(libFilter==='movies'?!v.is_series:/tv|series/i.test(v.type||'')||v.is_series)));document.getElementById('library-search-grid').innerHTML=a.length?a.map(v=>makeCard(v)).join(''):'<p class="empty">No matching titles found.</p>'});
+function moreWrite(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(err){console.warn('StarStream data could not be saved',err);return false}}
+function showMoreTab(t){if(!['library','settings','install'].includes(t))t='library';document.querySelectorAll('.more-tab').forEach(b=>{const active=b.dataset.moreTab===t;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});['library','settings','install'].forEach(x=>{const panel=document.getElementById('more-'+x);if(panel)panel.classList.toggle('hide',x!==t)});if(t==='library'||t==='settings')refreshLibraryCounts();}
+function tmdbKey(v){return v&&v.id!=null&&v.type?`${v.type}:${v.id}`:''}
+function dedupeTitles(items){const seen=new Set();return (items||[]).filter(v=>{if(!v)return false;const key=tmdbKey(v)||getVideoId(v);if(!key||seen.has(key))return false;seen.add(key);return true})}
+function libraryData(k){const fav=moreRead(MORE_FAVORITES_KEY,[]).map(String);const history=moreRead('starstream_ss3_history',[]);const watch=moreRead('starstream_ss3_watchlist',[]);if(k==='watchlist')return dedupeTitles([...(savedVideos()||[]),...watch]);if(k==='favorites')return dedupeTitles([...(allVideos||[]),...watch,...history]).filter(v=>fav.includes(String(getVideoId(v)))||fav.includes(tmdbKey(v))||fav.includes(String(v.id??'')));if(k==='history')return dedupeTitles([...history,...moreRead('starstream_watch_progress',[])]);return []}
+function refreshLibraryCounts(){['watchlist','favorites','history'].forEach(k=>{const n=libraryData(k).length;document.querySelectorAll(`#count-${k},[data-count-for="${k}"]`).forEach(e=>e.textContent=n||'')});renderCustomLists()}
+function moreTitles(){return dedupeTitles([...(allVideos||[]),...libraryData('watchlist'),...libraryData('history')])}
+async function renderLibraryItems(items,target,customItemIndexes=null){const el=document.getElementById(target);if(!el)return;el.innerHTML='<p class="empty">Loading your titles…</p>';const cards=[];for(let i=0;i<items.length;i++){const v=items[i];let card;if(v&&v.id!=null&&v.type&&!v.title){try{const d=await tmdbFetch(`/${v.type==='tv'?'tv':'movie'}/${v.id}`);card=tmdbCard(d,v.type);}catch(e){card=`<p class="empty">A saved title could not be loaded (ID ${escapeHTML(v.id)}).</p>`;}}else card=makeCard(v);if(customItemIndexes){const originalIndex=customItemIndexes[i];cards.push(`<div class="custom-title-item">${card}<button type="button" class="custom-title-delete" data-delete-collection-item="${originalIndex}" aria-label="Remove this title from collection" title="Remove from collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button></div>`);}else cards.push(card);}el.innerHTML=cards.length?cards.join(''):'<p class="empty">No titles here yet. Save titles while browsing to build your library.</p>'; }
+async function openMoreList(k){const custom=moreRead(CUSTOM_LISTS_KEY,[]);let items,title,customIndexes=null,customListIndex=null;if(k.startsWith('custom:')){customListIndex=Number(k.split(':')[1]);const list=custom[customListIndex];if(!list)return;const all=moreTitles();const resolved=(list.items||[]).map((id,index)=>{const str=String(id);const video=all.find(v=>getVideoId(v)===str||tmdbKey(v)===str||String(v.id??'')===str);return video?{video,index}:null;}).filter(Boolean);items=resolved.map(x=>x.video);customIndexes=resolved.map(x=>x.index);title=list.name;}else{items=libraryData(k);title=k==='watchlist'?'Watchlist':k==='favorites'?'Favorites':'History';}
+ document.getElementById('library-results').classList.remove('hide');document.getElementById('library-search-results').classList.add('hide');document.getElementById('library-list-title').textContent=title;await renderLibraryItems(items,'library-grid',customIndexes);} 
+function renderCustomLists(){
+ const wrap=document.getElementById('library-custom-wrap');if(!wrap)return;
+ const lists=moreRead(CUSTOM_LISTS_KEY,[]);
+ wrap.innerHTML=lists.length?'<h2 class="custom-list-heading">Your Collections</h2><div class="library-list-links">'+lists.map((x,i)=>`
+  <div class="library-link custom-collection-row">
+   <button type="button" class="custom-collection-open" data-custom-list="${i}" aria-label="Open ${escapeHTML(x.name)}">
+    <span class="library-icon">▤</span>
+    <span class="custom-collection-copy"><b>${escapeHTML(x.name)}</b><small>${(x.items||[]).length} saved titles · Tap to open</small></span>
+    <span class="library-count">›</span>
+   </button>
+   <button type="button" class="custom-collection-delete" data-delete-custom-list="${i}" aria-label="Delete ${escapeHTML(x.name)}" title="Delete collection">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>
+   </button>
+  </div>`).join('')+'</div>':'';
+ wrap.querySelectorAll('[data-custom-list]').forEach(b=>b.addEventListener('click',()=>openMoreList('custom:'+b.dataset.customList)));
+ wrap.querySelectorAll('[data-delete-custom-list]').forEach(b=>b.addEventListener('click',e=>{
+  e.preventDefault();e.stopPropagation();
+  const index=Number(b.dataset.deleteCustomList), current=moreRead(CUSTOM_LISTS_KEY,[]), item=current[index];
+  if(!item)return;
+  const ok=confirm(`Delete the collection “${item.name}”? This will remove the collection and its saved titles from this list. This action cannot be undone.`);
+  if(!ok)return;
+  current.splice(index,1);
+  if(!moreWrite(CUSTOM_LISTS_KEY,current)){alert('Could not delete this collection. Check browser storage.');return;}
+  renderCustomLists();
+ }));
+}
+function createCustomList(){const n=prompt('Name your new list:');if(!n||!n.trim())return;const lists=moreRead(CUSTOM_LISTS_KEY,[]);if(lists.some(x=>String(x.name).toLowerCase()===n.trim().toLowerCase())){alert('A list with that name already exists.');return;}lists.push({name:n.trim().slice(0,40),items:[]});if(!moreWrite(CUSTOM_LISTS_KEY,lists)){alert('Could not save your list. Check browser storage.');return;}renderCustomLists();alert(`“${n.trim()}” was created. Open it from Your Collections.`);}
+document.querySelectorAll('.more-tab').forEach(b=>b.addEventListener('click',()=>showMoreTab(b.dataset.moreTab)));
+// Delegate Library shortcuts from BOTH Library and Settings. Settings shortcuts
+// must switch panels first because the list-results container lives in Library.
+document.getElementById('view-more')?.addEventListener('click',async e=>{
+ const listButton=e.target.closest('[data-library-list]');
+ if(listButton){e.preventDefault();const key=listButton.dataset.libraryList;if(listButton.closest('#more-settings'))showMoreTab('library');await openMoreList(key);return;}
+ const createButton=e.target.closest('[data-create-custom-list]');
+ if(createButton){e.preventDefault();createCustomList();return;}
+ if(e.target.closest('[data-more-home]')){e.preventDefault();navigate('home');return;}
+ if(e.target.closest('[data-more-library]')){e.preventDefault();showMoreTab('library');return;}
+ if(e.target.closest('[data-more-settings]')){e.preventDefault();showMoreTab('settings');return;}
+});
+document.getElementById('library-back')?.addEventListener('click',()=>document.getElementById('library-results').classList.add('hide'));
+document.getElementById('library-grid')?.addEventListener('click',async e=>{const button=e.target.closest('[data-delete-collection-item]');if(!button)return;e.preventDefault();e.stopPropagation();const index=Number(button.dataset.deleteCollectionItem);const title=document.getElementById('library-list-title')?.textContent||'this collection';if(!Number.isInteger(index)||index<0)return;const lists=moreRead(CUSTOM_LISTS_KEY,[]);const list=lists.find(x=>String(x.name)===title);if(!list||!Array.isArray(list.items)||index>=list.items.length)return;const ok=confirm(`Remove this movie or video from “${list.name}”? The title will only be removed from this collection.`);if(!ok)return;list.items.splice(index,1);if(!moreWrite(CUSTOM_LISTS_KEY,lists)){alert('Could not update this collection. Check browser storage.');return;}renderCustomLists();await openMoreList(`custom:${lists.indexOf(list)}`);});
+let libFilter='all';document.querySelectorAll('[data-library-filter]').forEach(b=>b.addEventListener('click',()=>{libFilter=b.dataset.libraryFilter;document.querySelectorAll('[data-library-filter]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('library-search').dispatchEvent(new Event('input'))}));
+document.getElementById('library-search')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),box=document.getElementById('library-search-results');if(!q){box.classList.add('hide');return}box.classList.remove('hide');document.getElementById('library-results').classList.add('hide');const a=moreTitles().filter(v=>String(v.title||'').toLowerCase().includes(q)&&(libFilter==='all'||(libFilter==='movies'?!v.is_series&&!/tv|series/i.test(v.type||''):/tv|series/i.test(v.type||'')||v.is_series)));renderLibraryItems(a,'library-search-grid');});
+window.addEventListener('storage',e=>{if([MORE_FAVORITES_KEY,'starstream_ss3_watchlist','starstream_ss3_history',CUSTOM_LISTS_KEY].includes(e.key))refreshLibraryCounts()});
 
 const settingMap={'setting-language':'language','setting-autoplay':'autoplay','setting-next':'next','setting-volume':'volume','setting-subtitle-language':'subtitleLanguage','setting-subtitles':'subtitles','setting-theme':'theme','setting-accent':'accent'};
+const moreLanguageCopy={
+  English:{
+    general:'General',customize:'Customize your site preferences.',language:'Language',languageHelp:'Choose your preferred site language',
+    playback:'Playback',playbackHelp:'Control how videos behave when you watch.',autoplay:'Autoplay',autoplayHelp:'Automatically start playing videos',
+    next:'Next episode',nextHelp:'Automatically play the next episode',volume:'Default volume',volumeHelp:'Volume used when starting a video',
+    subtitles:'Subtitles',subtitlesHelp:'Choose your preferred subtitle settings.',subtitleLanguage:'Default language',subtitleLanguageHelp:'Preferred subtitle language',
+    autoSubtitles:'Auto subtitles',autoSubtitlesHelp:'Automatically enable subtitles when available',appearance:'Appearance',appearanceHelp:'Customize how the site looks.',
+    theme:'Theme',themeHelp:'Choose your preferred appearance',accent:'Accent color',accentHelp:'Choose your preferred accent color',
+    data:'Data',dataHelp:'Manage your saved viewing data.',clear:'Clear watch progress',clearHelp:'Remove all saved playback progress',
+    settings:'Settings',settingsLead:'Customize your watching experience.',library:'Library',install:'Install',home:'Home',search:'Search',movies:'Movies',
+    libraryTitle:'My Library',libraryLead:'Pick up where you left off or explore your saved titles.',searchLibrary:'Search library...',
+    yourLists:'Your Lists',watchlist:'Watchlist',watchlistHelp:'Titles you want to watch',favorites:'Favorites',favoritesHelp:'Your favorite titles',
+    history:'History',historyHelp:'Recently watched',createList:'Create list',createListHelp:'Make your own collection',
+    installTitle:'Install StarStream',installLead:'Add the website to your home screen for a faster, app-like experience.',
+    installDescription:'Stream your favorite movies and series from your home screen.',installButton:'Install app',
+    installHelp:'On iPhone: tap Share in Safari, then choose “Add to Home Screen”.'
+  },
+  Filipino:{
+    general:'Pangkalahatan',customize:'I-customize ang mga preference ng iyong site.',language:'Wika',languageHelp:'Piliin ang gusto mong wika',
+    playback:'Playback',playbackHelp:'Kontrolin kung paano gumagana ang mga video habang nanonood ka.',autoplay:'Awtomatikong pag-play',autoplayHelp:'Awtomatikong simulan ang video',
+    next:'Susunod na episode',nextHelp:'Awtomatikong i-play ang susunod na episode',volume:'Default na lakas ng tunog',volumeHelp:'Lakas ng tunog kapag nagsimula ang video',
+    subtitles:'Mga subtitle',subtitlesHelp:'Piliin ang gusto mong setting ng subtitle.',subtitleLanguage:'Default na wika',subtitleLanguageHelp:'Mas gustong wika ng subtitle',
+    autoSubtitles:'Awtomatikong subtitle',autoSubtitlesHelp:'Awtomatikong i-on ang subtitle kapag available',appearance:'Hitsura',appearanceHelp:'I-customize ang itsura ng site.',
+    theme:'Tema',themeHelp:'Piliin ang gusto mong itsura',accent:'Kulay ng accent',accentHelp:'Piliin ang gusto mong kulay ng accent',
+    data:'Data',dataHelp:'Pamahalaan ang naka-save mong viewing data.',clear:'Burahin ang watch progress',clearHelp:'Alisin ang lahat ng naka-save na playback progress',
+    settings:'Mga Setting',settingsLead:'I-customize ang iyong karanasan sa panonood.',library:'Library',install:'I-install',home:'Home',search:'Maghanap',movies:'Mga Pelikula',
+    libraryTitle:'Aking Library',libraryLead:'Ituloy ang panonood o tingnan ang mga naka-save mong title.',searchLibrary:'Maghanap sa library...',
+    yourLists:'Iyong mga Listahan',watchlist:'Watchlist',watchlistHelp:'Mga title na gusto mong panoorin',favorites:'Mga Paborito',favoritesHelp:'Mga paborito mong title',
+    history:'History',historyHelp:'Mga kamakailang pinanood',createList:'Gumawa ng listahan',createListHelp:'Gumawa ng sarili mong koleksyon',
+    installTitle:'I-install ang StarStream',installLead:'Idagdag ang website sa home screen para mas mabilis itong buksan na parang app.',
+    installDescription:'Panoorin ang mga paborito mong pelikula at series mula sa home screen.',installButton:'I-install ang app',
+    installHelp:'Sa iPhone: i-tap ang Share sa Safari, pagkatapos piliin ang “Add to Home Screen”.'
+  },
+  '日本語':{
+    general:'一般',customize:'サイトの設定をカスタマイズします。',language:'言語',languageHelp:'使用する言語を選択',
+    playback:'再生',playbackHelp:'動画の再生動作を設定します。',autoplay:'自動再生',autoplayHelp:'動画を自動的に再生',
+    next:'次のエピソード',nextHelp:'次のエピソードを自動再生',volume:'既定の音量',volumeHelp:'再生開始時の音量',
+    subtitles:'字幕',subtitlesHelp:'字幕の設定を選択します。',subtitleLanguage:'既定の言語',subtitleLanguageHelp:'優先する字幕言語',
+    autoSubtitles:'字幕の自動設定',autoSubtitlesHelp:'利用可能な場合に字幕を自動で有効化',appearance:'外観',appearanceHelp:'サイトの外観をカスタマイズします。',
+    theme:'テーマ',themeHelp:'表示テーマを選択',accent:'アクセントカラー',accentHelp:'アクセントカラーを選択',
+    data:'データ',dataHelp:'保存した視聴データを管理します。',clear:'視聴履歴を消去',clearHelp:'保存された再生位置をすべて削除',
+    settings:'設定',settingsLead:'視聴体験をカスタマイズします。',library:'ライブラリ',install:'インストール',home:'ホーム',search:'検索',movies:'映画',
+    libraryTitle:'マイライブラリ',libraryLead:'続きから再生、または保存した作品を確認できます。',searchLibrary:'ライブラリを検索...',
+    yourLists:'マイリスト',watchlist:'ウォッチリスト',watchlistHelp:'視聴したい作品',favorites:'お気に入り',favoritesHelp:'お気に入りの作品',
+    history:'履歴',historyHelp:'最近視聴した作品',createList:'リストを作成',createListHelp:'自分だけのコレクションを作成',
+    installTitle:'StarStreamをインストール',installLead:'ホーム画面に追加して、アプリのようにすばやくアクセスできます。',
+    installDescription:'ホーム画面からお気に入りの映画やシリーズを視聴できます。',installButton:'アプリをインストール',
+    installHelp:'iPhoneの場合：Safariの共有をタップし、「ホーム画面に追加」を選択します。'
+  },
+  'Español':{
+    general:'General',customize:'Personaliza las preferencias del sitio.',language:'Idioma',languageHelp:'Elige tu idioma preferido',
+    playback:'Reproducción',playbackHelp:'Controla cómo se reproducen los videos.',autoplay:'Reproducción automática',autoplayHelp:'Iniciar videos automáticamente',
+    next:'Siguiente episodio',nextHelp:'Reproducir automáticamente el siguiente episodio',volume:'Volumen predeterminado',volumeHelp:'Volumen al iniciar un video',
+    subtitles:'Subtítulos',subtitlesHelp:'Elige tus preferencias de subtítulos.',subtitleLanguage:'Idioma predeterminado',subtitleLanguageHelp:'Idioma preferido de los subtítulos',
+    autoSubtitles:'Subtítulos automáticos',autoSubtitlesHelp:'Activar subtítulos automáticamente cuando estén disponibles',appearance:'Apariencia',appearanceHelp:'Personaliza el aspecto del sitio.',
+    theme:'Tema',themeHelp:'Elige tu apariencia preferida',accent:'Color de acento',accentHelp:'Elige tu color de acento preferido',
+    data:'Datos',dataHelp:'Administra tus datos de reproducción guardados.',clear:'Borrar progreso de reproducción',clearHelp:'Eliminar todo el progreso guardado',
+    settings:'Ajustes',settingsLead:'Personaliza tu experiencia de visualización.',library:'Biblioteca',install:'Instalar',home:'Inicio',search:'Buscar',movies:'Películas',
+    libraryTitle:'Mi biblioteca',libraryLead:'Continúa donde lo dejaste o explora tus títulos guardados.',searchLibrary:'Buscar en la biblioteca...',
+    yourLists:'Tus listas',watchlist:'Lista para ver',watchlistHelp:'Títulos que quieres ver',favorites:'Favoritos',favoritesHelp:'Tus títulos favoritos',
+    history:'Historial',historyHelp:'Vistos recientemente',createList:'Crear lista',createListHelp:'Crea tu propia colección',
+    installTitle:'Instalar StarStream',installLead:'Añade el sitio a tu pantalla de inicio para acceder más rápido como una aplicación.',
+    installDescription:'Disfruta tus películas y series favoritas desde la pantalla de inicio.',installButton:'Instalar aplicación',
+    installHelp:'En iPhone: toca Compartir en Safari y selecciona “Añadir a pantalla de inicio”.'
+  }
+};
+
+const moreRegionalLanguagePacks={
+"Cebuano / Bisaya":{"general":"Kinatibuk-an","customize":"Ipasibo ang mga gusto sa imong site.","language":"Pinulongan","languageHelp":"Pagpili sa imong gustong pinulongan","playback":"Playback","playbackHelp":"Kontrola ang pagpatukar sa video.","autoplay":"Awtomatikong play","autoplayHelp":"Sugdi ang video awtomatiko","next":"Sunod nga episode","nextHelp":"Patukara ang sunod nga episode awtomatiko","volume":"Default nga volume","volumeHelp":"Volume sa pagsugod sa video","subtitles":"Mga subtitle","subtitlesHelp":"Pilia ang gusto nimong setting sa subtitle","subtitleLanguage":"Default nga pinulongan","subtitleLanguageHelp":"Gustong pinulongan sa subtitle","autoSubtitles":"Awtomatikong subtitle","autoSubtitlesHelp":"I-on ang subtitle kon anaa","appearance":"Panagway","appearanceHelp":"Ipasibo ang hitsura sa site","theme":"Tema","themeHelp":"Pilia ang hitsura sa site","accent":"Accent nga kolor","accentHelp":"Pilia ang accent nga kolor","data":"Datos","dataHelp":"Dumala sa imong natipig nga datos","clear":"Haw-asa ang watch progress","clearHelp":"Kuhaa ang tanang natipig nga playback progress","settings":"Mga Setting","settingsLead":"Ipasibo ang imong kasinatian sa pagtan-aw","library":"Librarya","install":"I-install","home":"Balay","search":"Pangita","movies":"Mga salida","libraryTitle":"Akong Librarya","libraryLead":"Padayona ang imong gitan-aw o tan-awa ang natipig nga mga titulo","searchLibrary":"Pangita sa librarya...","yourLists":"Imong mga listahan","watchlist":"Watchlist","watchlistHelp":"Mga titulo nga gusto nimong tan-awon","favorites":"Paborito","favoritesHelp":"Imong paboritong titulo","history":"Kasaysayan","historyHelp":"Bag-o lang gitan-aw","createList":"Paghimo og listahan","createListHelp":"Paghimo sa imong koleksyon","installTitle":"I-install ang StarStream","installLead":"Idugang sa home screen aron dali maablihan","installDescription":"Tan-awa ang imong paboritong salida ug serye","installButton":"I-install ang app"},
+"Ilocano":{"general":"Sapataan","customize":"Ibagam dagiti kayatmo iti sitio.","language":"Pagsasao","languageHelp":"Pilien ti kayatmo a pagsasao","playback":"Panag-play","playbackHelp":"Kontrolen no kasano a mapatugtog dagiti video.","autoplay":"Auto-play","autoplayHelp":"Pangrugi ti video a mismo","next":"Sumaruno nga episode","nextHelp":"Patugtugen ti sumaruno nga episode","volume":"Nakaituding a volume","volumeHelp":"Volume inton mangrugi ti video","subtitles":"Dagiti subtitle","subtitlesHelp":"Pilien dagiti kayatmo a setting ti subtitle","subtitleLanguage":"Nakaituding a pagsasao","subtitleLanguageHelp":"Kayat a pagsasao ti subtitle","autoSubtitles":"Auto subtitle","autoSubtitlesHelp":"I-enable ti subtitle no adda","appearance":"Panagparang","appearanceHelp":"Ibagam ti langa ti sitio","theme":"Tema","themeHelp":"Pilien ti kayatmo a langa","accent":"Accent a kolor","accentHelp":"Pilien ti kayatmo nga accent a kolor","data":"Datos","dataHelp":"Imanehar dagiti naidulin a datos","clear":"Punasen ti progreso ti panagbuya","clearHelp":"Ikkaten amin a naidulin a progreso","settings":"Setting","settingsLead":"Ibagam ti kapadasam iti panagbuya","library":"Library","install":"I-install","home":"Pagtaengan","search":"Agsapul","movies":"Pelikula","libraryTitle":"Libraryak","libraryLead":"Ituloy ti pinanbuyaam wenno kitaen dagiti naidulin a titulo","searchLibrary":"Agsapul iti library...","yourLists":"Dagiti Listam","watchlist":"Watchlist","watchlistHelp":"Dagiti titulo a kayatmo a buyaen","favorites":"Paborito","favoritesHelp":"Dagiti paboritom a titulo","history":"Pakasaritaan","historyHelp":"Dagiti nabiit a binuya","createList":"Mangaramid iti lista","createListHelp":"Mangaramid iti bukodmo a koleksiyon","installTitle":"I-install ti StarStream","installLead":"Iyunay iti home screen tapno napardas a maawatan","installDescription":"Buin ti paboritom a pelikula ken serye","installButton":"I-install ti app"},
+"Kapampangan":{"general":"Pangkalahatan","customize":"I-akma ing kekang kailangan ning site.","language":"Amanu","languageHelp":"Pilian ing kekang amanu","playback":"Playback","playbackHelp":"Kontrolan nung makananu mag-play deng video.","autoplay":"Awtomatikung play","autoplayHelp":"Pasibayu yang pasibayu ing video","next":"Sunud a episode","nextHelp":"I-play ya ing sunud a episode","volume":"Default a volume","volumeHelp":"Volume nung mag-umpisa ing video","subtitles":"Subtitle","subtitlesHelp":"Pilian deng kekang subtitle settings","subtitleLanguage":"Default a amanu","subtitleLanguageHelp":"Kekang amanu para keng subtitle","autoSubtitles":"Awtomatikung subtitle","autoSubtitlesHelp":"I-on ya ing subtitle nung atin","appearance":"Itsura","appearanceHelp":"I-akma ing itsura ning site","theme":"Tema","themeHelp":"Pilian ing kekang itsura","accent":"Accent a kulay","accentHelp":"Pilian ing kekang accent a kulay","data":"Data","dataHelp":"Asikasuan deng kekang na-save a data","clear":"Burian ing watch progress","clearHelp":"Burian la reng amin a na-save a playback progress","settings":"Settings","settingsLead":"I-akma ing kekang pamag-miran","library":"Library","install":"Install","home":"Bale","search":"Maghanap","movies":"Pelikula","libraryTitle":"Akung Library","libraryLead":"Ituluy ing pamag-miran o buri deng na-save a titulo","searchLibrary":"Maghanap king library...","yourLists":"Deng Listam","watchlist":"Watchlist","watchlistHelp":"Deng titulong buri mung miran","favorites":"Paborito","favoritesHelp":"Deng kekang paboritong titulo","history":"History","historyHelp":"Deng karelang miran","createList":"Gawan list","createListHelp":"Gawan sariling koleksyon","installTitle":"I-install ing StarStream","installLead":"Idagdag king home screen para mas mabilis a buksan","installDescription":"Miran deng kekang paboritong pelikula at serye","installButton":"I-install ing app"},
+"Hiligaynon / Ilonggo":{"general":"Kinatibuk-an","customize":"Ipasibo ang mga gusto mo sa site.","language":"Pinulungan","languageHelp":"Pilia ang gusto mo nga pinulungan","playback":"Playback","playbackHelp":"Kontrola kon paano magpatukar ang mga video.","autoplay":"Awtomatik nga playback","autoplayHelp":"Awtomatik nga sugdan ang video","next":"Masunod nga episode","nextHelp":"Awtomatik nga ipatukar ang masunod nga episode","volume":"Default nga volume","volumeHelp":"Volume kon magsugod ang video","subtitles":"Mga subtitle","subtitlesHelp":"Pilia ang gusto mo nga setting sang subtitle","subtitleLanguage":"Default nga pinulungan","subtitleLanguageHelp":"Gusto nga pinulungan sang subtitle","autoSubtitles":"Awtomatik nga subtitle","autoSubtitlesHelp":"Awtomatik nga i-on kon may ara","appearance":"Hitsura","appearanceHelp":"Ipasibo ang hitsura sang site","theme":"Tema","themeHelp":"Pilia ang gusto mo nga hitsura","accent":"Accent nga kolor","accentHelp":"Pilia ang gusto mo nga accent nga kolor","data":"Datos","dataHelp":"Dumalahon ang natipigan nga datos","clear":"Kagubaon ang watch progress","clearHelp":"Kuhaa ang tanan nga natipigan nga playback progress","settings":"Mga Setting","settingsLead":"Ipasibo ang imo eksperyensya sa pagtan-aw","library":"Library","install":"I-install","home":"Balay","search":"Pangita","movies":"Mga pelikula","libraryTitle":"Akon Library","libraryLead":"Padayuna ang imo ginatan-aw ukon tan-awa ang natipigan nga mga titulo","searchLibrary":"Pangita sa library...","yourLists":"Imo nga mga listahan","watchlist":"Watchlist","watchlistHelp":"Mga titulo nga gusto mo tan-awon","favorites":"Paborito","favoritesHelp":"Imo nga mga paborito nga titulo","history":"Kasaysayan","historyHelp":"Bag-o lang nga ginkita","createList":"Maghimo listahan","createListHelp":"Maghimo sang imo kaugalingon nga koleksyon","installTitle":"I-install ang StarStream","installLead":"Idugang sa home screen para mas mahapos buksan","installDescription":"Tan-awa ang imo paborito nga pelikula kag serye","installButton":"I-install ang app"},
+"Waray":{"general":"Kinatibuk-an","customize":"Ipasibo an imo mga karuyag ha site.","language":"Yinaknan","languageHelp":"Pilia an imo karuyag nga yinaknan","playback":"Playback","playbackHelp":"Kontrola kon paonan-o nagtitikang an video.","autoplay":"Awtomatiko nga play","autoplayHelp":"Awtomatiko nga pagtikang han video","next":"Sunod nga episode","nextHelp":"Awtomatiko nga ipatukar an sunod nga episode","volume":"Default nga volume","volumeHelp":"Volume kon nagtitikang an video","subtitles":"Mga subtitle","subtitlesHelp":"Pilia an imo karuyag nga subtitle settings","subtitleLanguage":"Default nga yinaknan","subtitleLanguageHelp":"Karuyag nga yinaknan han subtitle","autoSubtitles":"Awtomatiko nga subtitle","autoSubtitlesHelp":"Awtomatiko nga i-on kon may-ada","appearance":"Hitsura","appearanceHelp":"Ipasibo an hitsura han site","theme":"Tema","themeHelp":"Pilia an imo karuyag nga hitsura","accent":"Accent nga kolor","accentHelp":"Pilia an imo karuyag nga accent nga kolor","data":"Datos","dataHelp":"Pagdumara han imo natipig nga datos","clear":"Papas-a an watch progress","clearHelp":"Kuhaa an ngatanan nga natipig nga playback progress","settings":"Mga Setting","settingsLead":"Ipasibo an imo eksperyensya ha pagtan-aw","library":"Library","install":"I-install","home":"Balay","search":"Pamiling","movies":"Mga salida","libraryTitle":"Akon Library","libraryLead":"Padayon ha pagtan-aw o kitaa an imo natipig nga mga titulo","searchLibrary":"Pamiling ha library...","yourLists":"Imo mga lista","watchlist":"Watchlist","watchlistHelp":"Mga titulo nga karuyag mo kitaon","favorites":"Paborito","favoritesHelp":"Imo paborito nga mga titulo","history":"Kasaysayan","historyHelp":"Bag-o la nga ginkita","createList":"Paghimo hin lista","createListHelp":"Paghimo han imo kalugaringon nga koleksyon","installTitle":"I-install an StarStream","installLead":"Idugang ha home screen basi mas madagmit abrihan","installDescription":"Kitaa an imo paborito nga mga salida ngan serye","installButton":"I-install an app"},
+"Bikol Central":{"general":"Kabilugan","customize":"I-akma an mga gusto mo sa site.","language":"Tataramon","languageHelp":"Pili-a an gusto mong tataramon","playback":"Playback","playbackHelp":"Kontrolon kun paano mag-play an mga video.","autoplay":"Awtomatikong play","autoplayHelp":"Awtomatikong i-start an video","next":"Sunod na episode","nextHelp":"Awtomatikong i-play an sunod na episode","volume":"Default na volume","volumeHelp":"Volume kun mag-start an video","subtitles":"Mga subtitle","subtitlesHelp":"Pili-a an gusto mong subtitle settings","subtitleLanguage":"Default na tataramon","subtitleLanguageHelp":"Gustong tataramon kan subtitle","autoSubtitles":"Awtomatikong subtitle","autoSubtitlesHelp":"Awtomatikong i-on kun available","appearance":"Hitsura","appearanceHelp":"I-akma an hitsura kan site","theme":"Tema","themeHelp":"Pili-a an gusto mong hitsura","accent":"Accent na kolor","accentHelp":"Pili-a an gusto mong accent na kolor","data":"Datos","dataHelp":"I-manage an naka-save mong data","clear":"Burahon an watch progress","clearHelp":"Alpason an gabos na naka-save na playback progress","settings":"Mga Setting","settingsLead":"I-akma an experience mo sa panonood","library":"Library","install":"I-install","home":"Harong","search":"Maghanap","movies":"Mga Pelikula","libraryTitle":"Akong Library","libraryLead":"Ituloy an pinapanood o usisahon an mga naka-save na titulo","searchLibrary":"Maghanap sa library...","yourLists":"Mga Listahan Mo","watchlist":"Watchlist","watchlistHelp":"Mga titulong gusto mong panooron","favorites":"Paborito","favoritesHelp":"Mga paborito mong titulo","history":"History","historyHelp":"Mga bagong pinanood","createList":"Gumibo nin listahan","createListHelp":"Gumibo nin saimong koleksyon","installTitle":"I-install an StarStream","installLead":"Idagdag sa home screen tanganing mas madaling buksan","installDescription":"Panooron an paborito mong pelikula asin serye","installButton":"I-install an app"},
+"Pangasinan":{"general":"Pangkaganaan","customize":"I-akma so kayarin ya gusto ed site.","language":"Salita","languageHelp":"Pilian so kayarin ya salita","playback":"Playback","playbackHelp":"Kontrolen no panon mag-play so video.","autoplay":"Awtomatik ya play","autoplayHelp":"Awtomatik ya umpisaen so video","next":"Sumaruno ya episode","nextHelp":"Awtomatik ya ipatukar so sumaruno ya episode","volume":"Default ya volume","volumeHelp":"Volume no umpisa so video","subtitles":"Subtitle","subtitlesHelp":"Pilian so kayarin ya subtitle settings","subtitleLanguage":"Default ya salita","subtitleLanguageHelp":"Kayarin ya salita na subtitle","autoSubtitles":"Awtomatik ya subtitle","autoSubtitlesHelp":"Awtomatik ya on no wala","appearance":"Itsura","appearanceHelp":"I-akma so itsura na site","theme":"Tema","themeHelp":"Pilian so kayarin ya itsura","accent":"Accent ya kulay","accentHelp":"Pilian so kayarin ya accent ya kulay","data":"Datos","dataHelp":"Asikasoen so na-save ya datos","clear":"Punasan so watch progress","clearHelp":"I-delete amin so na-save ya playback progress","settings":"Settings","settingsLead":"I-akma so eksperyensya ed pananengneng","library":"Library","install":"I-install","home":"Abung","search":"Mananap","movies":"Pelikula","libraryTitle":"Akon Library","libraryLead":"Ituloy so pinanengneng o nengnengen so na-save ya titulo","searchLibrary":"Mananap ed library...","yourLists":"Saray Listam","watchlist":"Watchlist","watchlistHelp":"Saray titulo ya labay mong nengnengen","favorites":"Paborito","favoritesHelp":"Saray paborito mong titulo","history":"History","historyHelp":"Saray kababayag ya pinanengneng","createList":"Mangiparaan na lista","createListHelp":"Mangiparaan na bukod mong koleksyon","installTitle":"I-install so StarStream","installLead":"Idugang ed home screen pian mas napardas ya abri","installDescription":"Nengnengen so paborito mong pelikula tan serye","installButton":"I-install so app"},
+"Chavacano":{"general":"General","customize":"Personaliza el mga preferencia del sitio.","language":"Idioma","languageHelp":"Escoge tu preferido idioma","playback":"Playback","playbackHelp":"Controlá el modo de reproduce el video.","autoplay":"Auto-play","autoplayHelp":"Automaticamente inicia el video","next":"Siguiente episodio","nextHelp":"Automaticamente reproduce el siguiente episodio","volume":"Volumen default","volumeHelp":"Volumen cuando inicia el video","subtitles":"Subtitulos","subtitlesHelp":"Escoge tu preferencia de subtitulos","subtitleLanguage":"Idioma default","subtitleLanguageHelp":"Preferido idioma del subtitulo","autoSubtitles":"Auto subtitulos","autoSubtitlesHelp":"Automaticamente activa el subtitulo si disponible","appearance":"Aparencia","appearanceHelp":"Personaliza el aparencia del sitio","theme":"Tema","themeHelp":"Escoge tu preferido aparencia","accent":"Color de accent","accentHelp":"Escoge tu preferido color de accent","data":"Datos","dataHelp":"Administra el mga guardado datos","clear":"Limpia el watch progress","clearHelp":"Quita todo el guardado playback progress","settings":"Settings","settingsLead":"Personaliza tu experiencia de mira","library":"Library","install":"Instala","home":"Casa","search":"Busca","movies":"Mga Pelicula","libraryTitle":"Mi Library","libraryLead":"Continua mira o explora el mga guardado titulo","searchLibrary":"Busca na library...","yourLists":"Tu mga lista","watchlist":"Watchlist","watchlistHelp":"Mga titulo que quiere mira","favorites":"Favorito","favoritesHelp":"Tu mga favorito titulo","history":"Historia","historyHelp":"Recientemente mira","createList":"Crea lista","createListHelp":"Crea tu propio coleccion","installTitle":"Instala StarStream","installLead":"Añadi na home screen para mas rapido abri","installDescription":"Mira tu favorito pelicula y serie","installButton":"Instala app"},
+};
+Object.entries(moreRegionalLanguagePacks).forEach(([name,pack])=>{moreLanguageCopy[name]={...moreLanguageCopy.English,...pack}});
+moreLanguageCopy.Japanese=moreLanguageCopy['日本語'];
+moreLanguageCopy.Spanish=moreLanguageCopy['Español'];
+// Keep every catalog option visible; missing bundled packs use online translation.
+const moreLanguageCodes={"English": "en", "Filipino": "fil", "Cebuano / Bisaya": "ceb", "Ilocano": "ilo", "Kapampangan": "pam", "Hiligaynon / Ilonggo": "hil", "Waray": "war", "Bikol Central": "bcl", "Pangasinan": "pag", "Chavacano": "cbk", "Aklanon": "akl", "Kinaray-a": "krj", "Ivatan": "ivv", "Tausug": "tsg", "Maranao": "mrw", "Maguindanaon": "mdh", "Yakan": "yka", "Surigaonon": "sul", "Masbatenyo": "msb", "Romblomanon": "rol", "Japanese": "ja", "Spanish": "es", "French": "fr", "German": "de", "Italian": "it", "Portuguese": "pt", "Brazilian Portuguese": "pt-BR", "Chinese Simplified": "zh-CN", "Chinese Traditional": "zh-TW", "Korean": "ko", "Arabic": "ar", "Hindi": "hi", "Bengali": "bn", "Urdu": "ur", "Indonesian": "id", "Malay": "ms", "Thai": "th", "Vietnamese": "vi", "Russian": "ru", "Ukrainian": "uk", "Dutch": "nl", "Swahili": "sw", "Turkish": "tr", "Greek": "el", "Polish": "pl", "Persian": "fa", "Hebrew": "he", "Tamil": "ta", "Telugu": "te", "Nepali": "ne", "Punjabi": "pa", "Sinhala": "si", "Khmer": "km", "Lao": "lo", "Burmese": "my", "Romanian": "ro", "Swedish": "sv", "Norwegian": "no", "Danish": "da", "Finnish": "fi", "Czech": "cs", "Hungarian": "hu", "Serbian": "sr", "Croatian": "hr", "Bulgarian": "bg", "Amharic": "am", "Afrikaans": "af", "Catalan": "ca", "Basque": "eu", "Galician": "gl", "Icelandic": "is", "Irish": "ga", "Welsh": "cy", "Maltese": "mt", "Slovak": "sk", "Slovenian": "sl", "Lithuanian": "lt", "Latvian": "lv", "Estonian": "et", "Albanian": "sq", "Macedonian": "mk", "Bosnian": "bs", "Belarusian": "be", "Armenian": "hy", "Georgian": "ka", "Azerbaijani": "az", "Kazakh": "kk", "Uzbek": "uz", "Kyrgyz": "ky", "Mongolian": "mn", "Pashto": "ps", "Kurdish": "ku", "Hausa": "ha", "Yoruba": "yo", "Igbo": "ig", "Zulu": "zu", "Xhosa": "xh", "Sesotho": "st", "Somali": "so", "Malagasy": "mg", "Maori": "mi", "Samoan": "sm", "Tongan": "to", "Fijian": "fj", "Haitian Creole": "ht", "Javanese": "jw", "Sundanese": "su", "Luxembourgish": "lb", "Esperanto": "eo", "Latin": "la", "Scottish Gaelic": "gd", "Hmong": "hmn", "Uyghur": "ug", "Tajik": "tg", "Turkmen": "tk", "Tatar": "tt", "Cantonese": "yue"};
+function normalizeMoreLanguage(choice){
+  const aliases={'日本語':'Japanese','日本語 (Japanese)':'Japanese','Español':'Spanish','Filipino / Tagalog':'Filipino','Bisaya':'Cebuano / Bisaya','Cebuano':'Cebuano / Bisaya'};
+  const normalized=aliases[choice]||choice;
+  const selector=document.getElementById('setting-language');
+  if(selector && [...selector.options].some(option=>option.value===normalized)) selector.value=normalized;
+  return Object.prototype.hasOwnProperty.call(moreLanguageCodes,normalized)?normalized:'English';
+}
+
+const STARSTREAM_LANGUAGE_CODES={"English": "en", "Filipino": "fil", "Cebuano / Bisaya": "ceb", "Ilocano": "ilo", "Kapampangan": "pam", "Hiligaynon / Ilonggo": "hil", "Waray": "war", "Bikol Central": "bcl", "Pangasinan": "pag", "Chavacano": "cbk", "Aklanon": "akl", "Kinaray-a": "krj", "Ivatan": "ivv", "Tausug": "tsg", "Maranao": "mrw", "Maguindanaon": "mdh", "Yakan": "yka", "Surigaonon": "sul", "Masbatenyo": "msb", "Romblomanon": "rol", "Japanese": "ja", "Spanish": "es", "French": "fr", "German": "de", "Italian": "it", "Portuguese": "pt", "Brazilian Portuguese": "pt-BR", "Chinese Simplified": "zh-CN", "Chinese Traditional": "zh-TW", "Korean": "ko", "Arabic": "ar", "Hindi": "hi", "Bengali": "bn", "Urdu": "ur", "Indonesian": "id", "Malay": "ms", "Thai": "th", "Vietnamese": "vi", "Russian": "ru", "Ukrainian": "uk", "Dutch": "nl", "Swahili": "sw", "Turkish": "tr", "Greek": "el", "Polish": "pl", "Persian": "fa", "Hebrew": "he", "Tamil": "ta", "Telugu": "te", "Nepali": "ne", "Punjabi": "pa", "Sinhala": "si", "Khmer": "km", "Lao": "lo", "Burmese": "my", "Romanian": "ro", "Swedish": "sv", "Norwegian": "no", "Danish": "da", "Finnish": "fi", "Czech": "cs", "Hungarian": "hu", "Serbian": "sr", "Croatian": "hr", "Bulgarian": "bg", "Amharic": "am", "Afrikaans": "af", "Catalan": "ca", "Basque": "eu", "Galician": "gl", "Icelandic": "is", "Irish": "ga", "Welsh": "cy", "Maltese": "mt", "Slovak": "sk", "Slovenian": "sl", "Lithuanian": "lt", "Latvian": "lv", "Estonian": "et", "Albanian": "sq", "Macedonian": "mk", "Bosnian": "bs", "Belarusian": "be", "Armenian": "hy", "Georgian": "ka", "Azerbaijani": "az", "Kazakh": "kk", "Uzbek": "uz", "Kyrgyz": "ky", "Mongolian": "mn", "Pashto": "ps", "Kurdish": "ku", "Hausa": "ha", "Yoruba": "yo", "Igbo": "ig", "Zulu": "zu", "Xhosa": "xh", "Sesotho": "st", "Somali": "so", "Malagasy": "mg", "Maori": "mi", "Samoan": "sm", "Tongan": "to", "Fijian": "fj", "Haitian Creole": "ht", "Javanese": "jw", "Sundanese": "su", "Luxembourgish": "lb", "Esperanto": "eo", "Latin": "la", "Scottish Gaelic": "gd", "Hmong": "hmn", "Uyghur": "ug", "Tajik": "tg", "Turkmen": "tk", "Tatar": "tt", "Cantonese": "yue"};
+const STARSTREAM_TRANSLATION_CACHE='starstream_translation_cache_v2';
+let starstreamTranslationRun=0;
+function starstreamReadTranslationCache(){try{return JSON.parse(localStorage.getItem(STARSTREAM_TRANSLATION_CACHE)||'{}')}catch{return {}}}
+async function starstreamTranslateMoreUI(language){
+ const code=STARSTREAM_LANGUAGE_CODES[language]; if(!code||code==='en')return;
+ const run=++starstreamTranslationRun, root=document.getElementById('view-more'); if(!root)return;
+ // Snapshot English source strings so switching languages never translates a previous translation.
+ const nodes=[]; const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){const n=walker.currentNode,v=(n.nodeValue||'').trim(),p=n.parentElement;if(!v||!p||p.closest('script,style,select,option,input,textarea,svg,[data-no-translate]'))continue;nodes.push({node:n,raw:n.nodeValue,key:v});}
+ const attrs=[...root.querySelectorAll('input[placeholder],textarea[placeholder]')].map(el=>({el,raw:el.placeholder,key:el.placeholder,attr:'placeholder'}));
+ const cache=starstreamReadTranslationCache(), unique=[...new Set([...nodes,...attrs].map(x=>x.key))];
+ for(let i=0;i<unique.length;i+=4){if(run!==starstreamTranslationRun)return;await Promise.all(unique.slice(i,i+4).map(async key=>{const ck=code+'|'+key;if(cache[ck])return;try{const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl='+encodeURIComponent(code)+'&dt=t&q='+encodeURIComponent(key);const r=await fetch(url);if(!r.ok)throw Error('Translation request failed');const j=await r.json();const t=Array.isArray(j[0])?j[0].map(x=>x[0]||'').join(''):'';if(t)cache[ck]=t;}catch(e){console.warn('StarStream translation unavailable for',language,key,e);}}));}
+ if(run!==starstreamTranslationRun)return;try{localStorage.setItem(STARSTREAM_TRANSLATION_CACHE,JSON.stringify(cache))}catch{}
+ nodes.forEach(x=>{const t=cache[code+'|'+x.key];if(t)x.node.nodeValue=x.raw.replace(x.key,t)});attrs.forEach(x=>{const t=cache[code+'|'+x.key];if(t)x.el[x.attr]=t});document.documentElement.lang=code;
+}
+
+
+// StarStream global UI localization: translate navigation, search, forms, dialogs,
+// settings and dynamically-rendered interface text across the entire website.
+const STARSTREAM_GLOBAL_UI_CACHE_KEY='starstream_global_ui_translation_v1';
+let starstreamGlobalUiRun=0, starstreamGlobalUiObserver=null, starstreamGlobalUiTimer=null;
+const starstreamGlobalOriginalText=new WeakMap(), starstreamGlobalOriginalAttrs=new WeakMap();
+function starstreamGlobalCode(language){return moreLanguageCodes[language]||'en';}
+function starstreamGlobalCacheRead(){try{return JSON.parse(localStorage.getItem(STARSTREAM_GLOBAL_UI_CACHE_KEY)||'{}')}catch{return {}}}
+function starstreamGlobalCacheWrite(cache){try{localStorage.setItem(STARSTREAM_GLOBAL_UI_CACHE_KEY,JSON.stringify(cache))}catch{}}
+function starstreamGlobalShouldSkip(el){
+ if(!el)return true;
+ return !!el.closest('script,style,noscript,svg,canvas,video,audio,select,option,input[type="checkbox"],input[type="radio"],input[type="range"],input[type="color"],.movie-card,.video-card,.content-card,.series-card,.poster-card,.movie-title,.movie-overview,.movie-description,.subtitle-track,.player-controls,[data-no-translate],#setting-subtitle-language');
+}
+function starstreamGlobalCollect(){
+ const nodes=[], attrs=[]; const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){
+  const n=walker.currentNode, el=n.parentElement, raw=starstreamGlobalOriginalText.get(n)??n.nodeValue;
+  if(!raw||!raw.trim()||starstreamGlobalShouldSkip(el))continue;
+  if(!starstreamGlobalOriginalText.has(n))starstreamGlobalOriginalText.set(n,raw);
+  nodes.push({node:n,raw:starstreamGlobalOriginalText.get(n),key:starstreamGlobalOriginalText.get(n).trim()});
+ }
+ document.body.querySelectorAll('input[placeholder],textarea[placeholder],input[aria-label],button[aria-label],[title]').forEach(el=>{
+  if(starstreamGlobalShouldSkip(el))return;
+  ['placeholder','aria-label','title'].forEach(attr=>{if(!el.hasAttribute(attr))return;let saved=starstreamGlobalOriginalAttrs.get(el);if(!saved){saved={};starstreamGlobalOriginalAttrs.set(el,saved)}if(saved[attr]===undefined)saved[attr]=el.getAttribute(attr);attrs.push({el,attr,raw:saved[attr],key:saved[attr]})});
+ });
+ return {nodes,attrs};
+}
+async function starstreamTranslateWholeWebsite(language){
+ const code=starstreamGlobalCode(language); const run=++starstreamGlobalUiRun;
+ const {nodes,attrs}=starstreamGlobalCollect();
+ if(code==='en'){
+  nodes.forEach(x=>{if(x.node.isConnected)x.node.nodeValue=x.raw});
+  attrs.forEach(x=>{if(x.el.isConnected)x.el.setAttribute(x.attr,x.raw)});
+  document.documentElement.lang='en';return;
+ }
+ const cache=starstreamGlobalCacheRead(), keys=[...new Set([...nodes,...attrs].map(x=>x.key).filter(Boolean))];
+ const missing=keys.filter(k=>!Object.prototype.hasOwnProperty.call(cache,code+'|'+k));
+ for(let i=0;i<missing.length;i+=6){
+  if(run!==starstreamGlobalUiRun)return;
+  await Promise.all(missing.slice(i,i+6).map(async key=>{
+   try{const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl='+encodeURIComponent(code)+'&dt=t&q='+encodeURIComponent(key);const response=await fetch(url,{mode:'cors'});if(!response.ok)throw Error('Translation service unavailable');const data=await response.json();const value=Array.isArray(data?.[0])?data[0].map(part=>part?.[0]||'').join(''):'';if(value)cache[code+'|'+key]=value;}catch(error){console.warn('StarStream UI translation unavailable:',language,key,error)}
+  }));
+ }
+ if(run!==starstreamGlobalUiRun)return;
+ starstreamGlobalCacheWrite(cache);
+ nodes.forEach(x=>{const translated=cache[code+'|'+x.key];if(x.node.isConnected)x.node.nodeValue=translated?x.raw.replace(x.key,translated):x.raw});
+ attrs.forEach(x=>{const translated=cache[code+'|'+x.key];if(x.el.isConnected)x.el.setAttribute(x.attr,translated||x.raw)});
+ document.documentElement.lang=code;
+}
+function starstreamObserveDynamicUi(){
+ if(starstreamGlobalUiObserver)starstreamGlobalUiObserver.disconnect();
+ starstreamGlobalUiObserver=new MutationObserver(records=>{
+  if(document.body.dataset.globalUiTranslating==='1')return;
+  clearTimeout(starstreamGlobalUiTimer);
+  starstreamGlobalUiTimer=setTimeout(()=>{const lang=document.getElementById('setting-language')?.value||'English';if(lang!=='English')starstreamTranslateWholeWebsite(lang)},180);
+ });
+ starstreamGlobalUiObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+}
+
+function applyMoreLanguage(choice){
+  const lang=normalizeMoreLanguage(choice);
+  const t={...moreLanguageCopy.English,...(moreLanguageCopy[lang]||{})};
+  const set=(selector,value)=>{const el=document.querySelector(selector);if(el&&value)el.textContent=value};
+  const setSmall=(selector,value)=>{const el=document.querySelector(selector);if(el&&value)el.textContent=value};
+  const groups=document.querySelectorAll('#more-settings .settings-group');
+  if(groups[0]){setWithin(groups[0],'h2',t.general);setWithin(groups[0],':scope > p',t.customize)}
+  if(groups[1]){setWithin(groups[1],'h2',t.playback);setWithin(groups[1],':scope > p',t.playbackHelp)}
+  if(groups[2]){setWithin(groups[2],'h2',t.subtitles);setWithin(groups[2],':scope > p',t.subtitlesHelp)}
+  if(groups[3]){setWithin(groups[3],'h2',t.appearance);setWithin(groups[3],':scope > p',t.appearanceHelp)}
+  if(groups[4]){setWithin(groups[4],'h2',t.data);setWithin(groups[4],':scope > p',t.dataHelp)}
+  const settingsRows=document.querySelectorAll('#more-settings .settings-group .settings-row');
+  const rowKeys=[['language','languageHelp'],['autoplay','autoplayHelp'],['next','nextHelp'],['volume','volumeHelp'],['subtitleLanguage','subtitleLanguageHelp'],['autoSubtitles','autoSubtitlesHelp'],['theme','themeHelp'],['accent','accentHelp'],['clear','clearHelp']];
+  settingsRows.forEach((row,i)=>{const k=rowKeys[i];if(!k)return;const b=row.querySelector('.settings-copy b'),sm=row.querySelector('.settings-copy small');if(b)b.textContent=t[k[0]];if(sm)sm.textContent=t[k[1]]});
+  set('#more-settings > h1',t.settings);set('#more-settings > .more-lead',t.settingsLead);
+  const tabs=document.querySelectorAll('#view-more .more-tab span');if(tabs[0])tabs[0].textContent=t.library;if(tabs[1])tabs[1].textContent=t.settings;if(tabs[2])tabs[2].textContent=t.install;
+  const crumbHome=lang==='Filipino'?'Home':lang==='Japanese'?'ホーム':lang==='Spanish'?'Inicio':t.home;
+  const crumbLibrary=lang==='Filipino'?'Library':lang==='Japanese'?'ライブラリ':lang==='Spanish'?'Biblioteca':t.library;
+  const crumbSettings=lang==='Filipino'?'Settings':lang==='Japanese'?'設定':lang==='Spanish'?'Ajustes':t.settings;
+  document.querySelectorAll('[data-more-home]').forEach(b=>b.textContent=crumbHome);
+  document.querySelectorAll('[data-more-library]').forEach(b=>b.textContent=crumbLibrary);
+  document.querySelectorAll('[data-more-settings]').forEach(b=>b.textContent=crumbSettings);
+  set('#more-library h1',t.libraryTitle);set('#more-library .more-lead',t.libraryLead);
+  const search=document.getElementById('library-search');if(search)search.placeholder=t.searchLibrary;
+  const listHead=document.querySelector('#more-library h2');if(listHead)listHead.textContent=t.yourLists;
+  const listRows=document.querySelectorAll('#more-library .library-link');
+  const listKeys=[['watchlist','watchlistHelp'],['favorites','favoritesHelp'],['history','historyHelp'],['createList','createListHelp']];
+  listRows.forEach((row,i)=>{const k=listKeys[i];if(!k)return;const b=row.querySelector('b'),sm=row.querySelector('small');if(b)b.textContent=t[k[0]];if(sm)sm.textContent=t[k[1]]});
+  set('#more-install h1',t.installTitle);set('#more-install .more-lead',t.installLead);
+  set('#more-install .install-card > p',t.installDescription);
+  const installButton=document.getElementById('install-app-button');if(installButton)installButton.textContent='Install app';
+  const appleHelp=document.querySelector('#more-install .apple-install-help');if(appleHelp)appleHelp.textContent='On Apple devices: Add StarStream to your Home Screen for quick, app-like access.';
+  const appleSoon=document.querySelector('#more-install .apple-install-group .install-action-status');if(appleSoon)appleSoon.textContent='Available Soon';
+  const androidHelp=document.querySelector('#more-install .install-android-help');if(androidHelp)androidHelp.textContent='On Android: Install the app for quick access from your device.';
+  const langIcon=document.getElementById('setting-language')?.closest('.settings-row')?.querySelector('.settings-icon');
+  if(langIcon){langIcon.textContent=lang==='Filipino'?'文':lang==='Japanese'?'あ':lang==='Cebuano / Bisaya'?'B':lang==='Ilocano'?'I':lang==='Kapampangan'?'K':lang==='Hiligaynon / Ilonggo'?'H':lang==='Waray'?'W':lang==='Chavacano'?'C':lang==='Spanish'?'Ñ':(lang[0]||'A');langIcon.setAttribute('aria-label',t.language)}
+  document.documentElement.lang=moreLanguageCodes[lang]||'en';
+  // All selectable General languages have bundled translations; no unsupported fallback.
+  document.body.dataset.moreLanguage=lang;
+  starstreamTranslateWholeWebsite(lang);
+  function setWithin(root,selector,value){const el=root.querySelector(selector);if(el&&value)el.textContent=value}
+}
 const moreAccentPalette={red:'#ff453a',orange:'#ff9500',blue:'#0a84ff',purple:'#af52de',green:'#30b158',pink:'#ff2d55',teal:'#00a6a6',yellow:'#c99500'};
 function applyMoreAccent(choice){
-  const color=moreAccentPalette[choice]||moreAccentPalette.red;
-  document.body.dataset.moreAccent=choice in moreAccentPalette?choice:'red';
+  const selected=Object.prototype.hasOwnProperty.call(moreAccentPalette,choice)?choice:'red';
+  const color=moreAccentPalette[selected];
+  document.body.dataset.moreAccent=selected;
+  document.documentElement.style.setProperty('--more-accent',color);
   const moreView=document.getElementById('view-more');
   if(moreView) moreView.style.setProperty('--more-accent',color);
   const accentIcon=document.getElementById('setting-accent')?.closest('.settings-row')?.querySelector('.settings-icon');
-  if(accentIcon){accentIcon.style.color=color;accentIcon.setAttribute('aria-label',(choice||'red')+' accent color');}
+  if(accentIcon){
+    accentIcon.innerHTML='<svg viewBox="0 0 32 32" width="27" height="27" aria-hidden="true"><circle cx="16" cy="16" r="12.2" fill="'+color+'" stroke="'+color+'" stroke-width="2"/><circle cx="16" cy="16" r="6.4" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.5"/></svg>';
+    accentIcon.style.color=color;
+    accentIcon.setAttribute('aria-label',selected+' accent color');
+    accentIcon.setAttribute('title',selected+' accent color');
+  }
 }
 const moreSystemScheme=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
 function resolvedMoreTheme(choice){
-  if(choice==='system'||!choice) return moreSystemScheme&&moreSystemScheme.matches?'dark':'light';
+  // StarStream always starts in dark mode unless the user explicitly chooses another theme.
+  if(!choice || choice==='system') return 'dark';
   return choice==='light'?'light':'dark';
 }
 function applyMoreTheme(choice){
@@ -2753,7 +3181,9 @@ function applyMoreTheme(choice){
   const themeRow=themeSelect?.closest('.settings-row');
   const themeIcon=themeRow?.querySelector('.settings-icon');
   if(themeIcon){
-    themeIcon.textContent=resolved==='dark'?'☾':'☀';
+    themeIcon.innerHTML=resolved==='dark'
+      ? '<svg viewBox="0 0 32 32" width="27" height="27" aria-hidden="true"><path d="M25.8 20.1A11.7 11.7 0 0 1 11.9 6.2 12.3 12.3 0 1 0 25.8 20.1Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></svg>'
+      : '<svg viewBox="0 0 32 32" width="27" height="27" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="currentColor"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 2.8v3.1M16 26.1v3.1M2.8 16h3.1M26.1 16h3.1M6.7 6.7l2.2 2.2M23.1 23.1l2.2 2.2M25.3 6.7l-2.2 2.2M8.9 23.1l-2.2 2.2"/></g></svg>';
     themeIcon.setAttribute('aria-label',resolved==='dark'?'Dark mode':'Light mode');
     themeIcon.setAttribute('title',resolved==='dark'?'Dark mode':'Light mode');
     themeIcon.classList.toggle('theme-mode-icon-dark',resolved==='dark');
@@ -2764,13 +3194,28 @@ function applyMoreTheme(choice){
   return resolved;
 }
 function loadMoreSettings(){
-  const d={language:'English',autoplay:true,next:true,volume:'100',subtitleLanguage:'English',subtitles:false,theme:'system',accent:'red',...moreRead(MORE_SETTINGS_KEY,{})};
-  Object.entries(settingMap).forEach(([id,k])=>{
+  const d={language:'English',autoplay:true,next:true,volume:'100',subtitleLanguage:'English',subtitles:false,theme:'dark',accent:'red',...moreRead(MORE_SETTINGS_KEY,{})};
+  if(!['English','Filipino','Cebuano / Bisaya','Ilocano','Kapampangan','Hiligaynon / Ilonggo','Waray','Bikol Central','Pangasinan','Chavacano','Japanese','Spanish'].includes(d.language)) d.language='English';
+  if(!Object.prototype.hasOwnProperty.call(moreLanguageCodes,d.language)) d.language='English';
+  const languageSelector=document.getElementById('setting-language');
+if(languageSelector){
+  languageSelector.addEventListener('change',()=>{
+    const selected=languageSelector.value;
+    const settings=moreRead(MORE_SETTINGS_KEY,{});
+    settings.language=selected;
+    moreWrite(MORE_SETTINGS_KEY,settings);
+    applyMoreLanguage(selected);
+    languageSelector.value=selected;
+  });
+}
+Object.entries(settingMap).forEach(([id,k])=>{
     const e=document.getElementById(id);
     if(e){if(e.type==='checkbox')e.checked=!!d[k];else e.value=d[k]}
   });
   applyMoreTheme(d.theme);
   applyMoreAccent(d.accent);
+  applyMoreLanguage(d.language);
+  const subtitleSelect=document.getElementById('setting-subtitle-language');if(subtitleSelect)subtitleSelect.dataset.languageCode=STARSTREAM_LANGUAGE_CODES[d.subtitleLanguage]||'';
 }
 Object.entries(settingMap).forEach(([id,k])=>{
   document.getElementById(id)?.addEventListener('change',e=>{
@@ -2779,6 +3224,8 @@ Object.entries(settingMap).forEach(([id,k])=>{
     moreWrite(MORE_SETTINGS_KEY,d);
     if(k==='theme') applyMoreTheme(d.theme);
     if(k==='accent') applyMoreAccent(d.accent||'red');
+    if(k==='language') applyMoreLanguage(d.language);
+    if(k==='subtitleLanguage'){const sub=document.getElementById('setting-subtitle-language');if(sub)sub.dataset.languageCode=STARSTREAM_LANGUAGE_CODES[d.subtitleLanguage]||'';}
   });
 });
 if(moreSystemScheme){
@@ -2790,7 +3237,110 @@ if(moreSystemScheme){
   else if(moreSystemScheme.addListener) moreSystemScheme.addListener(onSystemThemeChange);
 }
 
-document.getElementById('clear-watch-progress')?.addEventListener('click',()=>{if(!confirm('Clear saved watch progress on this device? This cannot be undone.'))return;['starstream_ss3_history','starstream_watch_progress','watchProgress','StarStream_watch_progress'].forEach(k=>localStorage.removeItem(k));refreshLibraryCounts();alert('Saved watch progress cleared.')});let moreInstallPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();moreInstallPrompt=e});document.getElementById('install-app-button')?.addEventListener('click',async()=>{if(moreInstallPrompt){moreInstallPrompt.prompt();await moreInstallPrompt.userChoice;moreInstallPrompt=null}else document.getElementById('install-help').textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?'In Safari, tap Share, then “Add to Home Screen”.':'Open your browser menu and choose “Install app” or “Add to Home Screen”.'});loadMoreSettings();
+document.getElementById('clear-watch-progress')?.addEventListener('click',()=>{if(!confirm('Clear saved watch progress on this device? This cannot be undone.'))return;['starstream_ss3_history','starstream_watch_progress','watchProgress','StarStream_watch_progress'].forEach(k=>localStorage.removeItem(k));refreshLibraryCounts();alert('Saved watch progress cleared.')});
+// STARSTREAM DOMAIN SETUP (leave this placeholder until your domain is ready).
+// After purchasing/hosting the site, replace ONLY the value below with its final HTTPS URL.
+// Example: const STARSTREAM_PUBLIC_URL = 'https://starstream.example.com/';
+const STARSTREAM_PUBLIC_URL = 'https://YOUR-DOMAIN-HERE.com/';
+function starstreamPublicSiteUrl(){
+  try{
+    const u=new URL(STARSTREAM_PUBLIC_URL);
+    if(u.protocol!=='https:' || /YOUR-DOMAIN-HERE|example\.com/i.test(u.hostname) || u.hostname==='localhost') return null;
+    return u.href;
+  }catch{return null;}
+}
+let moreInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();moreInstallPrompt=e});
+document.getElementById('install-app-button')?.addEventListener('click',async()=>{
+  const status=document.getElementById('install-action-status');
+  if(!starstreamPublicSiteUrl()){
+    if(status)status.textContent='Install will be available after StarStream has a public HTTPS domain.';
+    return;
+  }
+  if(moreInstallPrompt){
+    try{await moreInstallPrompt.prompt();const choice=await moreInstallPrompt.userChoice;if(status)status.textContent=choice?.outcome==='accepted'?'Installation confirmed.':'Installation cancelled.';moreInstallPrompt=null;return;}catch{}
+  }
+  if(status)status.textContent=starstreamDeviceInstallGuide();
+});
+// The Apple Share / Add to Home Screen action is intentionally marked Available Soon.
+// Apple requires the user to use Safari's own Share menu and confirm Add; webpages
+// cannot invoke that privileged installation action programmatically.
+loadMoreSettings();refreshLibraryCounts();
+window.addEventListener('storage',e=>{
+  if(e.key!==MORE_SETTINGS_KEY||!e.newValue)return;
+  try{const d=JSON.parse(e.newValue);if(d.theme)applyMoreTheme(d.theme);if(d.accent)applyMoreAccent(d.accent);if(d.language)applyMoreLanguage(d.language)}catch{}
+});
+
+// Start global UI localization and observe newly-rendered navigation/search results.
+document.addEventListener('DOMContentLoaded',()=>{starstreamObserveDynamicUi();const current=document.getElementById('setting-language')?.value||'English';if(current!=='English')starstreamTranslateWholeWebsite(current);});
 </script>
+
+<script>
+/* StarStream adaptive loading and image performance helpers. */
+(function () {
+  'use strict';
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var slowConnection = !!(navigator.connection &&
+    /^(slow-2g|2g)$/.test(navigator.connection.effectiveType || ''));
+
+  function tuneImage(img) {
+    if (!img || img.tagName !== 'IMG') return;
+    var inHero = !!img.closest('.tmdb-hero, .hero, [data-priority="high"]');
+    if (!inHero && !img.hasAttribute('loading')) img.loading = 'lazy';
+    if (!img.hasAttribute('decoding')) img.decoding = 'async';
+    if (saveData && !inHero && !img.hasAttribute('fetchpriority')) {
+      img.setAttribute('fetchpriority', 'low');
+    }
+  }
+
+  function scanImages(root) {
+    if (root.nodeType === 1 && root.matches && root.matches('img')) tuneImage(root);
+    if (root.querySelectorAll) root.querySelectorAll('img').forEach(tuneImage);
+  }
+
+  function init() {
+    scanImages(document);
+    if ('MutationObserver' in window) {
+      new MutationObserver(function (records) {
+        records.forEach(function (record) {
+          record.addedNodes.forEach(function (node) {
+            if (node.nodeType === 1) scanImages(node);
+          });
+        });
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    }
+
+    /* On constrained networks, defer nonessential background/ambient motion. */
+    if (saveData || slowConnection) {
+      document.documentElement.classList.add('ss-data-saving');
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+
+
+<script>
+/* Network awareness only: the browser/OS controls radio power and Wi-Fi scheduling. */
+(function () {
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  function updateNetworkHints() {
+    var root = document.documentElement;
+    if (!conn) return;
+    root.classList.toggle('ss-network-save-data', !!conn.saveData);
+    root.classList.toggle('ss-network-constrained',
+      !!conn.saveData || /^(slow-2g|2g)$/.test(conn.effectiveType || ''));
+    root.dataset.networkType = conn.effectiveType || 'unknown';
+  }
+  updateNetworkHints();
+  if (conn && conn.addEventListener) conn.addEventListener('change', updateNetworkHints);
+})();
+</script>
+
 </body>
 </html>
