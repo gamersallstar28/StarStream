@@ -336,19 +336,7 @@ header{
 .notice-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
 .notice-links a{min-height:58px;padding:10px 8px;border:1px solid #34343c;border-radius:12px;background:#111116;color:#eee;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px}
 .notice-social-icon{width:25px;height:25px;flex:0 0 25px;display:block}
-.notice-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:2px}.notice-check{display:flex;gap:9px;align-items:center;color:#aaa;font-size:12px;text-align:left;min-width:0}.notice-translate{flex:0 0 auto;border:1px solid #484851;border-radius:6px;padding:4px 8px;background:#24242a;color:#e8e8ed;font-size:9px;font-weight:650;line-height:1.2;letter-spacing:.1px;cursor:pointer;white-space:nowrap}.notice-translate:active{transform:scale(.97)}
-.notice-language-picker{margin-top:12px;padding:10px;background:#111116;border:1px solid #34343c;border-radius:11px;text-align:left}
-.notice-language-picker.hide{display:none!important}
-.notice-language-search{width:100%;height:36px;padding:7px 10px;border:1px solid #41414a;border-radius:7px;background:#202026;color:#fff;font-size:13px;outline:none}
-.notice-language-list{display:grid;grid-template-columns:1fr 1fr;gap:5px;max-height:190px;overflow:auto;margin-top:8px;overscroll-behavior:contain}
-.notice-language-option{min-width:0;padding:8px 7px;border:1px solid transparent;border-radius:7px;background:#222229;color:#e8e8ed;text-align:left;font-size:11px;line-height:1.25}
-.notice-language-option[aria-pressed="true"]{border-color:#f5c518;background:#343026;color:#fff}
-.notice-language-option:active{transform:scale(.98)}
-.notice-language-empty{grid-column:1/-1;color:#aaa;font-size:11px;padding:9px 4px}
-body[data-more-theme="light"] .notice-language-picker{background:#f5f5f7;border-color:#dedee3}
-body[data-more-theme="light"] .notice-language-search{background:#fff;color:#171719;border-color:#d4d4da}
-body[data-more-theme="light"] .notice-language-option{background:#fff;color:#171719}
-body[data-more-theme="light"] .notice-language-option[aria-pressed="true"]{background:#fff8df}
+.notice-check{display:flex;gap:9px;align-items:center;color:#aaa;font-size:12px;text-align:left}
 
 .tmdb-modal{position:fixed;inset:0;background:#000e;z-index:300;display:none;align-items:center;justify-content:center;padding:16px}
 .tmdb-modal.open{display:flex}
@@ -1681,6 +1669,9 @@ html { scroll-behavior: auto; }
 }
 img { image-rendering: auto; }
 
+
+/* Accessible compact translator control for the caution notice */
+.notice-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.notice-check{display:flex;align-items:center;gap:8px;min-width:0}.notice-check input{flex:0 0 auto;margin:0;accent-color:var(--more-accent,#e50914)}#notice-dont-show-label{font-size:12px;color:#aaa}.notice-translate{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 11px;border:1px solid #484852;border-radius:9px;background:linear-gradient(180deg,#303039,#222229);color:#f7f7fa;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}.notice-translate:disabled{opacity:.55;cursor:wait}.notice-language-panel{margin-top:10px;padding:11px;border:1px solid #383841;border-radius:10px;background:#141419;text-align:left}.notice-language-panel.hide{display:none!important}.notice-language-panel label{display:block;margin-bottom:6px;font-size:11px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.04em}.notice-language-panel select{width:100%;min-height:42px;padding:8px 10px;border:1px solid #4a4a55;border-radius:8px;background:#25252d;color:#fff;font-size:16px!important}.notice-language-panel p{margin:7px 0 0;color:#999;font-size:11px;line-height:1.4}.notice-language-panel select:disabled{opacity:.65}@media(max-width:380px){.notice-footer{gap:7px}.notice-translate{padding:7px 8px}}
 </style>
 </head>
 <body>
@@ -1849,8 +1840,8 @@ img { image-rendering: auto; }
 <span>Facebook ↗</span>
 </a>
 </div>
-<div class="notice-footer"><label class="notice-check"><input id="notice-dont-show" type="checkbox"/> Don't show this again</label><button class="notice-translate" id="notice-auto-translate" type="button" aria-label="Translate this notice into the selected language">Translate</button></div>
-<div class="notice-language-picker hide" id="notice-language-picker" aria-label="Choose website language"><input class="notice-language-search" id="notice-language-search" type="search" placeholder="Search languages…" autocomplete="off" aria-label="Search languages"><div class="notice-language-list" id="notice-language-list" role="listbox" aria-label="Available languages"></div></div>
+<div class="notice-footer"><label class="notice-check"><input id="notice-dont-show" type="checkbox"/><span id="notice-dont-show-label">Don't show this again</span></label><button class="notice-translate" id="notice-translate-toggle" type="button" aria-expanded="false" aria-controls="notice-language-panel"><span aria-hidden="true">文</span><span id="notice-translate-label">Translate</span><span aria-hidden="true">⌄</span></button></div>
+<div class="notice-language-panel hide" id="notice-language-panel"><label for="notice-language-select" id="notice-language-label">Notice language</label><select id="notice-language-select"><option value="English">English</option></select></div>
 </div>
 </div>
 <script>
@@ -1881,7 +1872,7 @@ let hlsInstance = null;
 let currentVideo = null;
 
 const STORAGE_KEY = 'starstream_my_list_v2';
-const NOTICE_KEY = 'starstream_notice_v3';
+const NOTICE_KEY = 'starstream_notice_v4';
 
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -2307,30 +2298,10 @@ function closePlayer() {
 }
 
 function tmdbConfigured(){return TMDB_API_KEY && !TMDB_API_KEY.includes('PASTE_YOUR_');}
-// TMDB content language follows General > Language only. Subtitle preferences
-// remain independent and are never read or changed by this movie-title setting.
-const STARSTREAM_TMDB_LOCALES={
-  English:'en-US', Filipino:'tl-PH', 'Cebuano / Bisaya':'en-US', Ilocano:'en-US',
-  Kapampangan:'en-US', 'Hiligaynon / Ilonggo':'en-US', Waray:'en-US',
-  'Bikol Central':'en-US', Pangasinan:'en-US', Chavacano:'es-ES',
-  Japanese:'ja-JP', Spanish:'es-ES', French:'fr-FR', German:'de-DE', Italian:'it-IT',
-  Portuguese:'pt-PT', 'Brazilian Portuguese':'pt-BR', 'Chinese Simplified':'zh-CN',
-  'Chinese Traditional':'zh-TW', Korean:'ko-KR', Arabic:'ar-SA', Hindi:'hi-IN',
-  Bengali:'bn-BD', Urdu:'ur-PK', Indonesian:'id-ID', Malay:'ms-MY', Thai:'th-TH',
-  Vietnamese:'vi-VN', Russian:'ru-RU', Ukrainian:'uk-UA', Dutch:'nl-NL',
-  Turkish:'tr-TR', Greek:'el-GR', Polish:'pl-PL', Persian:'fa-IR', Hebrew:'he-IL',
-  Tamil:'ta-IN', Telugu:'te-IN', Romanian:'ro-RO', Swedish:'sv-SE', Norwegian:'no-NO',
-  Danish:'da-DK', Finnish:'fi-FI', Czech:'cs-CZ', Hungarian:'hu-HU', Serbian:'sr-RS',
-  Croatian:'hr-HR', Bulgarian:'bg-BG', Afrikaans:'af-ZA'
-};
-function starstreamTmdbLocale(){
-  const selected=document.getElementById('setting-language')?.value||'English';
-  return STARSTREAM_TMDB_LOCALES[selected]||'en-US';
-}
 async function tmdbFetch(path){
   const url=new URL(TMDB_BASE+path);
   url.searchParams.set('api_key',TMDB_API_KEY);
-  url.searchParams.set('language',starstreamTmdbLocale());
+  url.searchParams.set('language','en-US');
   const response=await fetch(url.toString());
   if(!response.ok) throw new Error('TMDB request failed ('+response.status+'). Check your API key and TMDB access.');
   return response.json();
@@ -2705,29 +2676,6 @@ async function loadTmdbCatalog(){
   ]);
   await loadAllDiscoveryShelves();
 }
-let tmdbLanguageRefreshRun=0;
-async function refreshTmdbTitlesForLanguage(){
-  if(!tmdbConfigured())return;
-  const run=++tmdbLanguageRefreshRun;
-  // Re-fetch TMDB metadata so movie and series names update immediately.
-  await Promise.all([
-    loadTmdbHero(),
-    loadTop10Movies(top10CurrentType),
-    loadTmdbRow('/trending/all/week','tmdb-trending-row','all'),
-    loadTmdbRow('/movie/now_playing','tmdb-movies-row','movie',true),
-    loadTmdbRow('/tv/popular','tmdb-tv-row','tv')
-  ]);
-  if(run!==tmdbLanguageRefreshRun)return;
-  await loadAllDiscoveryShelves();
-  const searchHost=document.getElementById('search-movie-groups');
-  if(searchHost?.dataset.rendered==='1'){
-    searchHost.dataset.loaded='0';
-    await loadSearchMovieShelves();
-  }
-  // Refresh currently open search results using the same query and new TMDB locale.
-  const searchInput=document.getElementById('search-input');
-  if(searchInput?.value.trim())searchInput.dispatchEvent(new Event('input',{bubbles:true}));
-}
 let ss3CurrentDetail=null;
 async function openTmdbDetails(id,type){
   ss3CurrentDetail={id:Number(id),type:type==='tv'?'tv':'movie'};
@@ -2922,67 +2870,27 @@ document.getElementById('player-close').addEventListener('click',closePlayer);
 document.getElementById('player-modal').addEventListener('click',e=>{if(e.target.id==='player-modal')closePlayer();});
 
 (function setupNotice(){
-  const notice=document.getElementById('notice');
-  const checkbox=document.getElementById('notice-dont-show');
-  const translateButton=document.getElementById('notice-auto-translate');
-  const picker=document.getElementById('notice-language-picker');
-  const search=document.getElementById('notice-language-search');
-  const list=document.getElementById('notice-language-list');
-  function close(){
-    if(checkbox?.checked){try{localStorage.setItem(NOTICE_KEY,'1');}catch(error){console.warn('StarStream notice preference could not be saved:',error);}}
-    notice?.classList.add('hide');
-  }
-  document.getElementById('notice-close').addEventListener('click',close);
-  function languageNames(){
-    const native={Japanese:'日本語',Spanish:'Español',French:'Français',German:'Deutsch',Italian:'Italiano',Portuguese:'Português','Brazilian Portuguese':'Português (Brasil)','Chinese Simplified':'简体中文','Chinese Traditional':'繁體中文',Korean:'한국어',Arabic:'العربية',Hindi:'हिन्दी',Bengali:'বাংলা',Urdu:'اردو',Indonesian:'Bahasa Indonesia',Malay:'Bahasa Melayu',Thai:'ไทย',Vietnamese:'Tiếng Việt',Russian:'Русский',Ukrainian:'Українська',Dutch:'Nederlands',Turkish:'Türkçe',Greek:'Ελληνικά',Polish:'Polski',Persian:'فارسی',Hebrew:'עברית',Tamil:'தமிழ்',Telugu:'తెలుగు',Nepali:'नेपाली',Punjabi:'ਪੰਜਾਬੀ',Sinhala:'සිංහල',Khmer:'ខ្មែរ',Lao:'ລາວ',Burmese:'မြန်မာ',Swedish:'Svenska',Norwegian:'Norsk',Danish:'Dansk',Finnish:'Suomi',Czech:'Čeština',Hungarian:'Magyar',Serbian:'Српски',Croatian:'Hrvatski',Bulgarian:'Български',Afrikaans:'Afrikaans',Catalan:'Català',Irish:'Gaeilge',Welsh:'Cymraeg',Maori:'Te Reo Māori',Filipino:'Filipino', 'Cebuano / Bisaya':'Cebuano / Bisaya'};
-    return Object.keys(moreLanguageCodes).sort((a,b)=>a.localeCompare(b)).map(name=>({name,label:native[name]?name+' · '+native[name]:name}));
-  }
-  function renderLanguages(filter=''){
-    if(!list||typeof moreLanguageCodes==='undefined')return;
-    const current=document.getElementById('setting-language')?.value||'English';
-    const q=filter.trim().toLocaleLowerCase();
-    const items=languageNames().filter(x=>x.name.toLocaleLowerCase().includes(q)||x.label.toLocaleLowerCase().includes(q));
-    list.innerHTML=items.length?items.map(x=>`<button class="notice-language-option" type="button" role="option" data-language="${escapeHTML(x.name)}" aria-pressed="${x.name===current?'true':'false'}">${escapeHTML(x.label)}</button>`).join(''):'<div class="notice-language-empty">No matching language found.</div>';
-  }
-  translateButton?.addEventListener('click',e=>{
-    e.preventDefault();e.stopPropagation();
-    picker?.classList.toggle('hide');
-    if(!picker?.classList.contains('hide')){renderLanguages(search?.value||'');search?.focus();}
-    translateButton.setAttribute('aria-expanded',String(!picker?.classList.contains('hide')));
-  });
-  search?.addEventListener('input',()=>renderLanguages(search.value));
-  list?.addEventListener('click',async e=>{
-    const option=e.target.closest('[data-language]');if(!option)return;
-    const language=option.dataset.language;
-    const selector=document.getElementById('setting-language');
-    if(!selector)return;
-    if(![...selector.options].some(o=>o.value===language))selector.add(new Option(language,language));
-    selector.value=language;
-    selector.dispatchEvent(new Event('change',{bubbles:true}));
-    picker.classList.add('hide');
-    translateButton.disabled=true;translateButton.setAttribute('aria-busy','true');
-    translateButton.textContent='Translating…';
-    try{
-      const result=await starstreamTranslateWholeWebsite(language);
-      if(result===false)throw new Error('Some text could not be translated.');
-      translateButton.textContent=language==='English'?'English ✓':'Translated ✓';
-      translateButton.setAttribute('aria-label','Website language: '+language);
-    }catch(error){
-      console.warn('StarStream language selection translation failed:',error);
-      translateButton.textContent='Try again';
-      translateButton.setAttribute('aria-label','Translation failed. Select a language to try again.');
-    }finally{
-      translateButton.disabled=false;translateButton.removeAttribute('aria-busy');
-      clearTimeout(translateButton._resetTimer);
-      translateButton._resetTimer=setTimeout(()=>{translateButton.textContent='Translate';translateButton.setAttribute('aria-label','Choose a language and translate the website');},2600);
-    }
-  });
-  notice.addEventListener('click',e=>{if(e.target===notice)close();});
-  // Always reveal the notice for this updated version unless the user has
-  // explicitly selected 'Don't show this again' on this version.
-  notice?.classList.remove('hide');
-  try{if(localStorage.getItem(NOTICE_KEY)==='1')notice?.classList.add('hide');}
-  catch(error){console.warn('StarStream notice preference could not be read:',error);}
+ const notice=document.getElementById('notice');if(!notice)return;
+ const checkbox=document.getElementById('notice-dont-show'),close=document.getElementById('notice-close');
+ const toggle=document.getElementById('notice-translate-toggle'),panel=document.getElementById('notice-language-panel'),select=document.getElementById('notice-language-select');
+ function closeNotice(){try{if(checkbox?.checked)localStorage.setItem(NOTICE_KEY,'1')}catch{}notice.classList.add('hide')}
+ close?.addEventListener('click',closeNotice);notice.addEventListener('click',e=>{if(e.target===notice)closeNotice()});
+ try{if(localStorage.getItem(NOTICE_KEY)==='1')notice.classList.add('hide');else notice.classList.remove('hide')}catch{notice.classList.remove('hide')}
+ toggle?.addEventListener('click',()=>{const open=panel.classList.contains('hide');panel.classList.toggle('hide',!open);toggle.setAttribute('aria-expanded',String(open));if(open&&select.options.length===1){Object.keys(moreLanguageCodes).sort((a,b)=>a.localeCompare(b)).forEach(name=>{if(name!=='English')select.add(new Option(name,name))});}});
+ select?.addEventListener('change',async()=>{
+  const language=select.value||'English';
+  const code=moreLanguageCodes[language]||'en';
+  toggle.disabled=true;select.disabled=true;
+  try{
+   // Translate only the notice. Do not change the site's General Language or Subtitle Language.
+   const cache=starstreamGlobalCacheRead();
+   const run=++starstreamGlobalUiRun;
+   const result=await starstreamTranslateNotice(language,code,cache,run);
+   if(run!==starstreamGlobalUiRun)return;
+  }catch(error){
+   console.error('StarStream notice translation error:',error);
+  }finally{toggle.disabled=false;select.disabled=false;}
+ });
 })();
 
 document.addEventListener('visibilitychange',()=>{
@@ -3130,7 +3038,7 @@ Object.entries(moreRegionalLanguagePacks).forEach(([name,pack])=>{moreLanguageCo
 moreLanguageCopy.Japanese=moreLanguageCopy['日本語'];
 moreLanguageCopy.Spanish=moreLanguageCopy['Español'];
 // Keep every catalog option visible; missing bundled packs use online translation.
-const moreLanguageCodes={"English": "en", "Filipino": "tl", "Cebuano / Bisaya": "ceb", "Ilocano": "ilo", "Kapampangan": "pam", "Hiligaynon / Ilonggo": "hil", "Waray": "war", "Bikol Central": "bcl", "Pangasinan": "pag", "Chavacano": "cbk", "Aklanon": "akl", "Kinaray-a": "krj", "Ivatan": "ivv", "Tausug": "tsg", "Maranao": "mrw", "Maguindanaon": "mdh", "Yakan": "yka", "Surigaonon": "sul", "Masbatenyo": "msb", "Romblomanon": "rol", "Japanese": "ja", "Spanish": "es", "French": "fr", "German": "de", "Italian": "it", "Portuguese": "pt", "Brazilian Portuguese": "pt-BR", "Chinese Simplified": "zh-CN", "Chinese Traditional": "zh-TW", "Korean": "ko", "Arabic": "ar", "Hindi": "hi", "Bengali": "bn", "Urdu": "ur", "Indonesian": "id", "Malay": "ms", "Thai": "th", "Vietnamese": "vi", "Russian": "ru", "Ukrainian": "uk", "Dutch": "nl", "Swahili": "sw", "Turkish": "tr", "Greek": "el", "Polish": "pl", "Persian": "fa", "Hebrew": "he", "Tamil": "ta", "Telugu": "te", "Nepali": "ne", "Punjabi": "pa", "Sinhala": "si", "Khmer": "km", "Lao": "lo", "Burmese": "my", "Romanian": "ro", "Swedish": "sv", "Norwegian": "no", "Danish": "da", "Finnish": "fi", "Czech": "cs", "Hungarian": "hu", "Serbian": "sr", "Croatian": "hr", "Bulgarian": "bg", "Amharic": "am", "Afrikaans": "af", "Catalan": "ca", "Basque": "eu", "Galician": "gl", "Icelandic": "is", "Irish": "ga", "Welsh": "cy", "Maltese": "mt", "Slovak": "sk", "Slovenian": "sl", "Lithuanian": "lt", "Latvian": "lv", "Estonian": "et", "Albanian": "sq", "Macedonian": "mk", "Bosnian": "bs", "Belarusian": "be", "Armenian": "hy", "Georgian": "ka", "Azerbaijani": "az", "Kazakh": "kk", "Uzbek": "uz", "Kyrgyz": "ky", "Mongolian": "mn", "Pashto": "ps", "Kurdish": "ku", "Hausa": "ha", "Yoruba": "yo", "Igbo": "ig", "Zulu": "zu", "Xhosa": "xh", "Sesotho": "st", "Somali": "so", "Malagasy": "mg", "Maori": "mi", "Samoan": "sm", "Tongan": "to", "Fijian": "fj", "Haitian Creole": "ht", "Javanese": "jw", "Sundanese": "su", "Luxembourgish": "lb", "Esperanto": "eo", "Latin": "la", "Scottish Gaelic": "gd", "Hmong": "hmn", "Uyghur": "ug", "Tajik": "tg", "Turkmen": "tk", "Tatar": "tt", "Cantonese": "yue"};
+const moreLanguageCodes={"English": "en", "Filipino (Tagalog)": "tl", "Tagalog": "tl", "Cebuano / Bisaya": "ceb", "Hiligaynon / Ilonggo": "hil", "Waray-Waray": "war", "Ilocano": "ilo", "Kapampangan": "pam", "Bikol (Central)": "bcl", "Pangasinan": "pag", "Chavacano": "cbk", "Aklanon": "akl", "Kinaray-a": "krj", "Ivatan": "ivv", "Tausug": "tsg", "Maranao": "mrw", "Maguindanaon": "mdh", "Yakan": "yka", "Surigaonon": "sul", "Masbatenyo": "msb", "Romblomanon": "rol", "Japanese": "ja", "Spanish": "es", "French": "fr", "German": "de", "Italian": "it", "Portuguese": "pt", "Brazilian Portuguese": "pt-BR", "Chinese Simplified": "zh-CN", "Chinese Traditional": "zh-TW", "Korean": "ko", "Arabic": "ar", "Hindi": "hi", "Bengali": "bn", "Urdu": "ur", "Indonesian": "id", "Malay": "ms", "Thai": "th", "Vietnamese": "vi", "Russian": "ru", "Ukrainian": "uk", "Dutch": "nl", "Swahili": "sw", "Turkish": "tr", "Greek": "el", "Polish": "pl", "Persian": "fa", "Hebrew": "he", "Tamil": "ta", "Telugu": "te", "Nepali": "ne", "Punjabi": "pa", "Sinhala": "si", "Khmer": "km", "Lao": "lo", "Burmese": "my", "Romanian": "ro", "Swedish": "sv", "Norwegian": "no", "Danish": "da", "Finnish": "fi", "Czech": "cs", "Hungarian": "hu", "Serbian": "sr", "Croatian": "hr", "Bulgarian": "bg", "Amharic": "am", "Afrikaans": "af", "Catalan": "ca", "Basque": "eu", "Galician": "gl", "Icelandic": "is", "Irish": "ga", "Welsh": "cy", "Maltese": "mt", "Slovak": "sk", "Slovenian": "sl", "Lithuanian": "lt", "Latvian": "lv", "Estonian": "et", "Albanian": "sq", "Macedonian": "mk", "Bosnian": "bs", "Belarusian": "be", "Armenian": "hy", "Georgian": "ka", "Azerbaijani": "az", "Kazakh": "kk", "Uzbek": "uz", "Kyrgyz": "ky", "Mongolian": "mn", "Pashto": "ps", "Kurdish": "ku", "Hausa": "ha", "Yoruba": "yo", "Igbo": "ig", "Zulu": "zu", "Xhosa": "xh", "Sesotho": "st", "Somali": "so", "Malagasy": "mg", "Maori": "mi", "Samoan": "sm", "Tongan": "to", "Fijian": "fj", "Haitian Creole": "ht", "Javanese": "jw", "Sundanese": "su", "Luxembourgish": "lb", "Esperanto": "eo", "Latin": "la", "Scottish Gaelic": "gd", "Hmong": "hmn", "Uyghur": "ug", "Tajik": "tg", "Turkmen": "tk", "Tatar": "tt", "Cantonese": "yue"};
 function normalizeMoreLanguage(choice){
   const aliases={'日本語':'Japanese','日本語 (Japanese)':'Japanese','Español':'Spanish','Filipino / Tagalog':'Filipino','Bisaya':'Cebuano / Bisaya','Cebuano':'Cebuano / Bisaya'};
   const normalized=aliases[choice]||choice;
@@ -3140,13 +3048,6 @@ function normalizeMoreLanguage(choice){
 }
 
 const STARSTREAM_LANGUAGE_CODES={"English": "en", "Filipino": "fil", "Cebuano / Bisaya": "ceb", "Ilocano": "ilo", "Kapampangan": "pam", "Hiligaynon / Ilonggo": "hil", "Waray": "war", "Bikol Central": "bcl", "Pangasinan": "pag", "Chavacano": "cbk", "Aklanon": "akl", "Kinaray-a": "krj", "Ivatan": "ivv", "Tausug": "tsg", "Maranao": "mrw", "Maguindanaon": "mdh", "Yakan": "yka", "Surigaonon": "sul", "Masbatenyo": "msb", "Romblomanon": "rol", "Japanese": "ja", "Spanish": "es", "French": "fr", "German": "de", "Italian": "it", "Portuguese": "pt", "Brazilian Portuguese": "pt-BR", "Chinese Simplified": "zh-CN", "Chinese Traditional": "zh-TW", "Korean": "ko", "Arabic": "ar", "Hindi": "hi", "Bengali": "bn", "Urdu": "ur", "Indonesian": "id", "Malay": "ms", "Thai": "th", "Vietnamese": "vi", "Russian": "ru", "Ukrainian": "uk", "Dutch": "nl", "Swahili": "sw", "Turkish": "tr", "Greek": "el", "Polish": "pl", "Persian": "fa", "Hebrew": "he", "Tamil": "ta", "Telugu": "te", "Nepali": "ne", "Punjabi": "pa", "Sinhala": "si", "Khmer": "km", "Lao": "lo", "Burmese": "my", "Romanian": "ro", "Swedish": "sv", "Norwegian": "no", "Danish": "da", "Finnish": "fi", "Czech": "cs", "Hungarian": "hu", "Serbian": "sr", "Croatian": "hr", "Bulgarian": "bg", "Amharic": "am", "Afrikaans": "af", "Catalan": "ca", "Basque": "eu", "Galician": "gl", "Icelandic": "is", "Irish": "ga", "Welsh": "cy", "Maltese": "mt", "Slovak": "sk", "Slovenian": "sl", "Lithuanian": "lt", "Latvian": "lv", "Estonian": "et", "Albanian": "sq", "Macedonian": "mk", "Bosnian": "bs", "Belarusian": "be", "Armenian": "hy", "Georgian": "ka", "Azerbaijani": "az", "Kazakh": "kk", "Uzbek": "uz", "Kyrgyz": "ky", "Mongolian": "mn", "Pashto": "ps", "Kurdish": "ku", "Hausa": "ha", "Yoruba": "yo", "Igbo": "ig", "Zulu": "zu", "Xhosa": "xh", "Sesotho": "st", "Somali": "so", "Malagasy": "mg", "Maori": "mi", "Samoan": "sm", "Tongan": "to", "Fijian": "fj", "Haitian Creole": "ht", "Javanese": "jw", "Sundanese": "su", "Luxembourgish": "lb", "Esperanto": "eo", "Latin": "la", "Scottish Gaelic": "gd", "Hmong": "hmn", "Uyghur": "ug", "Tajik": "tg", "Turkmen": "tk", "Tatar": "tt", "Cantonese": "yue"};
-// Populate the General Language selector from the complete supported language catalogue.
-(function populateGeneralLanguageOptions(){
- const selector=document.getElementById('setting-language');if(!selector||typeof moreLanguageCodes==='undefined')return;
- const existing=new Set([...selector.options].map(o=>o.value));
- Object.keys(moreLanguageCodes).forEach(language=>{if(!existing.has(language))selector.add(new Option(language,language));});
-})();
-
 const STARSTREAM_TRANSLATION_CACHE='starstream_translation_cache_v2';
 let starstreamTranslationRun=0;
 function starstreamReadTranslationCache(){try{return JSON.parse(localStorage.getItem(STARSTREAM_TRANSLATION_CACHE)||'{}')}catch{return {}}}
@@ -3174,7 +3075,7 @@ function starstreamGlobalCacheRead(){try{return JSON.parse(localStorage.getItem(
 function starstreamGlobalCacheWrite(cache){try{localStorage.setItem(STARSTREAM_GLOBAL_UI_CACHE_KEY,JSON.stringify(cache))}catch{}}
 function starstreamGlobalShouldSkip(el){
  if(!el)return true;
- return !!el.closest('script,style,noscript,svg,canvas,video,audio,select,option,input[type="checkbox"],input[type="radio"],input[type="range"],input[type="color"],.movie-card,.video-card,.content-card,.series-card,.poster-card,.movie-title,.movie-overview,.movie-description,.subtitle-track,.player-controls,[data-no-translate],#setting-subtitle-language');
+ return !!el.closest('#notice,script,style,noscript,svg,canvas,video,audio,select,option,input[type="checkbox"],input[type="radio"],input[type="range"],input[type="color"],.movie-card,.video-card,.content-card,.series-card,.poster-card,.movie-title,.movie-overview,.movie-description,.subtitle-track,.player-controls,[data-no-translate],#setting-subtitle-language');
 }
 function starstreamGlobalCollect(){
  const nodes=[], attrs=[]; const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -3190,21 +3091,78 @@ function starstreamGlobalCollect(){
  });
  return {nodes,attrs};
 }
+async function starstreamTranslateNotice(language, code, cache, run){
+ const notice=document.getElementById('notice');
+ if(!notice)return {ok:false,failed:['Notice element not found']};
+ const originals=[...notice.querySelectorAll('.notice-box h2,.notice-box > p,.notice-links a span,#notice-dont-show-label,#notice-translate-label,#notice-language-label')];
+ originals.forEach(el=>{if(el.dataset.ssOriginalText===undefined)el.dataset.ssOriginalText=el.textContent.trim()});
+ const attrs=[...notice.querySelectorAll('.notice-close,.notice-links a')].map(el=>({el,attr:'aria-label',raw:el.dataset.ssOriginalAria??el.getAttribute('aria-label')})).filter(x=>x.raw);
+ attrs.forEach(x=>{if(x.el.dataset.ssOriginalAria===undefined)x.el.dataset.ssOriginalAria=x.raw});
+ const all=originals.map(el=>({el,raw:el.dataset.ssOriginalText})).concat(attrs);
+ const restore=()=>{all.forEach(x=>{if(!x.el.isConnected)return;if(x.attr)x.el.setAttribute(x.attr,x.raw);else x.el.textContent=x.raw});notice.setAttribute('lang','en')};
+ if(code==='en'){restore();return {ok:true,failed:[]};}
+ const failed=[];
+ async function request(url){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+  try{const response=await fetch(url,{mode:'cors',cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);return await response.json();}
+  finally{clearTimeout(timer)}
+ }
+ async function translate(raw){
+  const key=code+'|'+raw, cached=cache[key];
+  if(typeof cached==='string'&&cached.trim()&&cached.trim().toLowerCase()!==raw.trim().toLowerCase())return cached;
+  let lastError;
+  for(let attempt=0;attempt<3;attempt++){
+   if(run!==starstreamGlobalUiRun)throw Error('Translation cancelled');
+   try{
+    const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='+encodeURIComponent(code)+'&dt=t&q='+encodeURIComponent(raw);
+    const data=await request(url);
+    const value=Array.isArray(data?.[0])?data[0].map(part=>part?.[0]||'').join('').trim():'';
+    if(value&&value.toLowerCase()!==raw.trim().toLowerCase()){cache[key]=value;return value;}
+    throw Error('Primary translator returned no translated text');
+   }catch(error){lastError=error;}
+  }
+  // Independent fallback provider for networks where the primary endpoint is blocked.
+  try{
+   const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(raw)+'&langpair=en|'+encodeURIComponent(code);
+   const data=await request(url);
+   const value=String(data?.responseData?.translatedText||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#39;/g,"'").replace(/&quot;/g,'"').trim();
+   if(value&&value.toLowerCase()!==raw.trim().toLowerCase()&&Number(data?.responseStatus||200)<400){cache[key]=value;return value;}
+   throw Error(data?.responseDetails||'Fallback translator returned no translated text');
+  }catch(error){throw error||lastError;}
+ }
+ // Translate all notice strings before changing the DOM, so a failed request never
+ // leaves a half-translated notice and never hides/removes the notice itself.
+ const translated=await Promise.all(all.map(async item=>{
+  try{return {item,value:await translate(item.raw)}}
+  catch(error){failed.push(item.raw);console.warn('StarStream Notice translation failed:',language,item.raw,error);return {item,value:null}}
+ }));
+ if(run!==starstreamGlobalUiRun)return {ok:false,failed:['A newer language selection replaced this request']};
+ translated.forEach(({item,value})=>{
+  if(!value||!item.el.isConnected)return;
+  if(item.attr)item.el.setAttribute(item.attr,value);else item.el.textContent=value;
+ });
+ starstreamGlobalCacheWrite(cache);
+ notice.setAttribute('lang',code);
+ return {ok:failed.length===0,failed};
+}
 async function starstreamTranslateWholeWebsite(language){
  const code=starstreamGlobalCode(language); const run=++starstreamGlobalUiRun;
  const {nodes,attrs}=starstreamGlobalCollect();
+ const cache=starstreamGlobalCacheRead();
+ await starstreamTranslateNotice(language,code,cache,run);
+ if(run!==starstreamGlobalUiRun)return;
  if(code==='en'){
   nodes.forEach(x=>{if(x.node.isConnected)x.node.nodeValue=x.raw});
   attrs.forEach(x=>{if(x.el.isConnected)x.el.setAttribute(x.attr,x.raw)});
   document.documentElement.lang='en';return;
  }
- const cache=starstreamGlobalCacheRead(), keys=[...new Set([...nodes,...attrs].map(x=>x.key).filter(Boolean))];
+ if(run!==starstreamGlobalUiRun)return;
+ const keys=[...new Set([...nodes,...attrs].map(x=>x.key).filter(Boolean))];
  const missing=keys.filter(k=>!Object.prototype.hasOwnProperty.call(cache,code+'|'+k));
- let failedRequests=0;
  for(let i=0;i<missing.length;i+=6){
   if(run!==starstreamGlobalUiRun)return;
   await Promise.all(missing.slice(i,i+6).map(async key=>{
-   try{const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl='+encodeURIComponent(code)+'&dt=t&q='+encodeURIComponent(key);const response=await fetch(url,{mode:'cors'});if(!response.ok)throw Error('Translation service unavailable');const data=await response.json();const value=Array.isArray(data?.[0])?data[0].map(part=>part?.[0]||'').join(''):'';if(value)cache[code+'|'+key]=value;}catch(error){failedRequests++;console.warn('StarStream UI translation unavailable:',language,key,error)}
+   try{const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl='+encodeURIComponent(code)+'&dt=t&q='+encodeURIComponent(key);const response=await fetch(url,{mode:'cors'});if(!response.ok)throw Error('Translation service unavailable');const data=await response.json();const value=Array.isArray(data?.[0])?data[0].map(part=>part?.[0]||'').join(''):'';if(value)cache[code+'|'+key]=value;}catch(error){console.warn('StarStream UI translation unavailable:',language,key,error)}
   }));
  }
  if(run!==starstreamGlobalUiRun)return;
@@ -3212,7 +3170,6 @@ async function starstreamTranslateWholeWebsite(language){
  nodes.forEach(x=>{const translated=cache[code+'|'+x.key];if(x.node.isConnected)x.node.nodeValue=translated?x.raw.replace(x.key,translated):x.raw});
  attrs.forEach(x=>{const translated=cache[code+'|'+x.key];if(x.el.isConnected)x.el.setAttribute(x.attr,translated||x.raw)});
  document.documentElement.lang=code;
- return failedRequests===0;
 }
 function starstreamObserveDynamicUi(){
  if(starstreamGlobalUiObserver)starstreamGlobalUiObserver.disconnect();
@@ -3258,15 +3215,12 @@ function applyMoreLanguage(choice){
   const appleHelp=document.querySelector('#more-install .apple-install-help');if(appleHelp)appleHelp.textContent='On Apple devices: Add StarStream to your Home Screen for quick, app-like access.';
   const appleSoon=document.querySelector('#more-install .apple-install-group .install-action-status');if(appleSoon)appleSoon.textContent='Available Soon';
   const androidHelp=document.querySelector('#more-install .install-android-help');if(androidHelp)androidHelp.textContent='On Android: Install the app for quick access from your device.';
-  // Keep these as stable English source strings; the global UI translator below
-  // translates Apple instructions, Android instructions, and the availability label
-  // using the selected General Language only (never the Subtitle Language setting).
   const langIcon=document.getElementById('setting-language')?.closest('.settings-row')?.querySelector('.settings-icon');
   if(langIcon){langIcon.textContent=lang==='Filipino'?'文':lang==='Japanese'?'あ':lang==='Cebuano / Bisaya'?'B':lang==='Ilocano'?'I':lang==='Kapampangan'?'K':lang==='Hiligaynon / Ilonggo'?'H':lang==='Waray'?'W':lang==='Chavacano'?'C':lang==='Spanish'?'Ñ':(lang[0]||'A');langIcon.setAttribute('aria-label',t.language)}
   document.documentElement.lang=moreLanguageCodes[lang]||'en';
   // All selectable General languages have bundled translations; no unsupported fallback.
   document.body.dataset.moreLanguage=lang;
-  starstreamTranslateWholeWebsite(lang);
+  return starstreamTranslateWholeWebsite(lang);
   function setWithin(root,selector,value){const el=root.querySelector(selector);if(el&&value)el.textContent=value}
 }
 const moreAccentPalette={red:'#ff453a',orange:'#ff9500',blue:'#0a84ff',purple:'#af52de',green:'#30b158',pink:'#ff2d55',teal:'#00a6a6',yellow:'#c99500'};
@@ -3326,7 +3280,6 @@ if(languageSelector){
     moreWrite(MORE_SETTINGS_KEY,settings);
     applyMoreLanguage(selected);
     languageSelector.value=selected;
-    refreshTmdbTitlesForLanguage();
   });
 }
 Object.entries(settingMap).forEach(([id,k])=>{
