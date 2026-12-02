@@ -34,66 +34,56 @@ button,input{font:inherit}
 button{cursor:pointer}
 .hide{display:none!important}
 
-/* StarStream high-refresh display support: 90Hz–480Hz capable (browser/device permitting) */
-html, body { -webkit-tap-highlight-color: transparent; }
-html { scroll-behavior: smooth; }
-body { overscroll-behavior-y: contain; }
-.row { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
-button, a, .card, .provider, .poster, .tmdb-card, .arrow, .tmdb-hero-dot {
+/* Smooth, refresh-rate-agnostic interaction polish.
+   The browser controls actual display refresh; CSS does not force a Hz value. */
+html, body, button, a, .card, .provider, .poster, .tmdb-card, .arrow, .tmdb-hero-dot {
   -webkit-tap-highlight-color: transparent;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  overscroll-behavior-y: contain;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.row {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
 }
 .poster, .tmdb-card .poster, .arrow, .btn, .provider-box, .tmdb-hero-next, .tmdb-hero-dot {
   backface-visibility: hidden;
 }
 .poster, .tmdb-card .poster {
-  transition: transform 220ms cubic-bezier(.2,.75,.25,1);
+  transition: transform 180ms cubic-bezier(.2,.75,.25,1);
 }
 .btn, .arrow, .tmdb-hero-next, .tmdb-hero-dot {
-  transition: transform 180ms cubic-bezier(.2,.75,.25,1), opacity 180ms ease, background-color 180ms ease;
+  transition: transform 150ms cubic-bezier(.2,.75,.25,1), opacity 150ms ease, background-color 150ms ease;
 }
 @media (hover:hover) and (pointer:fine) {
-  .btn:hover, .arrow:hover, .tmdb-hero-next:hover { transform: translateZ(0) scale(1.035); }
+  .btn:hover, .arrow:hover, .tmdb-hero-next:hover { transform: scale(1.035); }
 }
-
-/* Refresh-rate-agnostic rendering for 90Hz–480Hz displays.
-   CSS transitions/animations follow the browser compositor's refresh cadence;
-   the page never hard-caps rendering to 60/120Hz. */
-:root {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-html {
-  scroll-padding-top: env(safe-area-inset-top, 0px);
-}
-body {
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-/* Prefer compositor-friendly properties for frequently animated UI. */
-.tmdb-hero-bg, .tmdb-hero-info, .poster, .tmdb-card .poster,
-.btn, .arrow, .tmdb-hero-next, .tmdb-hero-dot {
-  transform: translateZ(0);
-}
+/* 'update' describes input-device update capability, not the screen's Hz. */
 @media (update: fast) {
-  /* High-refresh capable displays: keep interaction transitions responsive. */
-  .poster, .tmdb-card .poster {
-    transition-duration: 160ms;
-  }
-  .btn, .arrow, .tmdb-hero-next, .tmdb-hero-dot {
-    transition-duration: 130ms;
-  }
+  .poster, .tmdb-card .poster { transition-duration: 150ms; }
+  .btn, .arrow, .tmdb-hero-next, .tmdb-hero-dot { transition-duration: 125ms; }
 }
 @media (update: slow) {
-  /* Preserve a lightweight experience on slow-update / power-limited screens. */
   .poster, .tmdb-card .poster, .btn, .arrow,
-  .tmdb-hero-next, .tmdb-hero-dot {
-    transition-duration: 180ms;
-  }
+  .tmdb-hero-next, .tmdb-hero-dot { transition-duration: 180ms; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   html, .row { scroll-behavior: auto !important; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
 
 
@@ -111,17 +101,18 @@ header{
 .tmdb-hero{height:clamp(500px,65vh,680px);min-height:500px;border-radius:0;position:relative;overflow:hidden;background:#18181b;border:0;display:flex;align-items:flex-end;padding:0 30px 58px}
 /* Touch-friendly horizontal exploration for the featured hero */
 .tmdb-hero{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
-.tmdb-hero{touch-action:pan-y pinch-zoom;will-change:transform}
-.tmdb-hero-bg,.tmdb-hero-info{will-change:opacity,transform;backface-visibility:hidden}
+.tmdb-hero{touch-action:pan-y pinch-zoom}
+.tmdb-hero-bg,.tmdb-hero-info{backface-visibility:hidden}
 .tmdb-hero.is-dragging{cursor:grabbing}
 .tmdb-hero.is-dragging .tmdb-hero-bg{transition:opacity 120ms linear,transform 120ms linear}
 .tmdb-hero-bg{pointer-events:none}
 @media(hover:hover) and (pointer:fine){.tmdb-hero{cursor:grab}.tmdb-hero.is-dragging{cursor:grabbing}}
 
-.tmdb-hero-bg{position:absolute;inset:0;z-index:0;background:#18181b center/cover no-repeat;opacity:1;transform:scale(1.015);transition:opacity 1.8s cubic-bezier(.22,.61,.36,1),transform 7s linear;will-change:opacity,transform}
+.tmdb-hero-bg{position:absolute;inset:0;z-index:0;background:#18181b center/cover no-repeat;opacity:1;transform:scale(1.015);transition:opacity 1.8s cubic-bezier(.22,.61,.36,1),transform 7s linear}
 .tmdb-hero-bg.is-changing{opacity:0;transform:scale(1.035)}
 .tmdb-hero-info{transition:opacity 1.35s cubic-bezier(.22,.61,.36,1),transform 1.5s cubic-bezier(.22,.61,.36,1)}
 .tmdb-hero-info.is-changing{opacity:0;transform:translateY(10px)}
+.tmdb-hero-bg.is-changing,.tmdb-hero-info.is-changing{will-change:opacity,transform}
 .tmdb-hero-actions .btn{height:42px;min-width:0;padding:9px 14px;font-size:13px;line-height:1.1;border-radius:8px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .tmdb-hero-actions #tmdb-hero-play{background:#fff!important;color:#09090b!important;border:1px solid #fff!important}
 .tmdb-hero-actions #tmdb-hero-save{background:rgba(18,18,22,.62)!important;color:#fff!important;border:1px solid rgba(255,255,255,.48)!important}
@@ -350,7 +341,15 @@ header{
 .tmdb-detail-meta{font-size:12px;color:#f5c518;margin-bottom:13px}
 .tmdb-detail-content p{font-size:13px;line-height:1.65;color:#d4d4d8;margin:0 0 13px}
 .tmdb-detail-cast{color:#a1a1aa!important}
+.tmdb-trailer-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#050505;overflow:hidden}
+.tmdb-trailer-player{display:block;width:100%;height:100%;border:0;max-height:100%;}
+/* Keep the trailer embedded in the details card; never force fullscreen. */
+.tmdb-modal-box{max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
+.tmdb-trailer-wrap{flex:none;max-height: min(42vw, 360px)}
+.tmdb-trailer-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:13px;background:#08080a}
+.tmdb-trailer-loading.hide{display:none}
 .tmdb-trailer-btn{display:inline-block;padding:11px 15px;border-radius:8px;background:#fff;color:#09090b;text-decoration:none;font-size:12px;font-weight:850}
+@media(max-width:600px){.tmdb-modal{padding:8px;align-items:flex-start;overflow-y:auto}.tmdb-modal-box{max-height:calc(100dvh - 16px);width:100%;margin:auto 0}.tmdb-detail-backdrop{height:clamp(105px,30vw,150px)}.tmdb-trailer-wrap{height:auto;aspect-ratio:16/9;max-height:220px;border-radius:10px 10px 0 0}.tmdb-detail-content{padding:0 16px 22px;margin-top:-12px}.tmdb-detail-content h2{font-size:21px}.tmdb-detail-content p{font-size:13px;line-height:1.55}}
 .tmdb-credit{padding:20px;text-align:center;color:#888;font-size:10px;line-height:1.5}
 .tmdb-credit img{width:90px;vertical-align:middle;margin:0 5px}
 
@@ -488,12 +487,12 @@ header{
  .top10-head .section-title{font-size:21px}
  .top10-tabs{padding:3px}
  .top10-tab{font-size:12px;padding:6px 8px;min-width:42px}
- .top10-row{gap:0}
- /* Two complete Top 10 cards fit across a phone screen. */
- .top10-row .top-card{display:flex;flex:0 0 calc((100vw - 56px)/2 - 20px);width:calc((100vw - 56px)/2 - 20px);min-width:0}
- .top10-row .tmdb-card{width:calc((100vw - 56px)/2 - 76px);flex:0 0 calc((100vw - 56px)/2 - 76px);min-width:0}
- .top10-row .rank{position:relative;left:auto;bottom:auto;font-size:clamp(76px, 22vw, 92px);line-height:.76;font-weight:850;width:40px;flex:0 0 40px;margin:0 9px 58px 0;letter-spacing:-5px;-webkit-text-stroke:5px #77777e}
- .top10-row .top-card:first-child .rank{margin-left:0}
+ .top10-row{gap:0;overflow-x:auto;flex-wrap:nowrap}
+ /* Keep Top 10 cards fixed-width and expose a clearly visible slice of card 3. */
+ .top10-row .top-card{display:flex;flex:0 0 calc((100vw - 56px)/2.6);width:calc((100vw - 56px)/2.6);min-width:0}
+ .top10-row .tmdb-card{width:calc((100vw - 56px)/2.6 - 32px);flex:0 0 calc((100vw - 56px)/2.6 - 32px);min-width:0}
+ .top10-row .rank{position:relative;left:auto;bottom:auto;transform:translateX(-4px);font-size:clamp(70px, 19vw, 82px);line-height:.76;font-weight:850;width:25px;flex:0 0 25px;margin:0 7px 58px 0;letter-spacing:-5px;-webkit-text-stroke:4px #77777e}
+ .top10-row .top-card:first-child .rank{margin-left:0;transform:translateX(-2px)}
  .top10-row .poster-wrap{margin-bottom:8px;border-radius:8px}
  .top10-row .card-title{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .top10-row .card-meta{font-size:13px;margin-top:3px;white-space:nowrap}
@@ -2049,6 +2048,36 @@ input[type=checkbox],input[type=radio]{accent-color:#30d158}
 .ss-apple-dialog-actions button:active{transform:scale(.97);filter:brightness(.92)}
 @media(prefers-reduced-motion:reduce){.ss-apple-dialog-backdrop,.ss-apple-dialog{transition:none}}
 body.ss-apple-dialog-active{overflow:hidden}
+
+/* Fast electric text effect on the Install STAR[STREAM]? heading only. */
+#view-more #more-install h1,
+#more-install h1 {
+  position:relative !important;
+  display:inline-block !important;
+  color:#dff8ff !important;
+  background-image:linear-gradient(105deg,#eafaff 0%,#55cfff 18%,#fff 30%,#7b7bff 43%,#eafaff 56%,#35c7ff 72%,#fff 84%,#b7eaff 100%) !important;
+  background-size:300% 100% !important;
+  background-position:100% 50%;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+  text-shadow:0 0 3px rgba(65,205,255,.55),0 0 8px rgba(55,155,255,.35) !important;
+  filter:drop-shadow(0 0 2px rgba(50,190,255,.45)) !important;
+  animation:ssElectricFlow .7s linear infinite,ssElectricPulse .85s ease-in-out infinite !important;
+  isolation:isolate;
+}
+#more-install .ss-electric-word {
+  position:relative !important;
+  display:inline-block !important;
+}
+@keyframes ssElectricFlow {
+  0% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+@keyframes ssElectricPulse {
+  0%,100% { filter:drop-shadow(0 0 2px rgba(50,190,255,.4)); }
+  50% { filter:drop-shadow(0 0 5px rgba(75,210,255,.9)); }
+}
 </style>
 
 </head>
@@ -2164,7 +2193,7 @@ body.ss-apple-dialog-active{overflow:hidden}
 <div class="settings-group"><h2>Subtitles</h2><p>Choose your preferred subtitle settings.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">▤</span><span class="settings-copy"><b>Default language</b><small>Preferred subtitle language</small></span><select id="setting-subtitle-language" aria-label="Preferred subtitle language"><option value="English">English</option><option value="Filipino">Filipino</option><option value="Cebuano / Bisaya">Cebuano / Bisaya</option><option value="Ilocano">Ilocano</option><option value="Kapampangan">Kapampangan</option><option value="Hiligaynon / Ilonggo">Hiligaynon / Ilonggo</option><option value="Waray">Waray</option><option value="Bikol Central">Bikol</option><option value="Pangasinan">Pangasinan</option><option value="Chavacano">Chavacano</option><option value="Aklanon">Aklanon</option><option value="Kinaray-a">Kinaray-a</option><option value="Ivatan">Ivatan</option><option value="Tausug">Tausug</option><option value="Maranao">Maranao</option><option value="Maguindanaon">Maguindanaon</option><option value="Yakan">Yakan</option><option value="Surigaonon">Surigaonon</option><option value="Masbatenyo">Masbatenyo</option><option value="Romblomanon">Romblomanon</option><option value="Japanese">日本語 (Japanese)</option><option value="Spanish">Español</option><option value="French">Français</option><option value="German">Deutsch</option><option value="Italian">Italiano</option><option value="Portuguese">Português</option><option value="Brazilian Portuguese">Português (Brasil)</option><option value="Chinese Simplified">简体中文</option><option value="Chinese Traditional">繁體中文</option><option value="Korean">한국어</option><option value="Arabic">العربية</option><option value="Hindi">हिन्दी</option><option value="Bengali">বাংলা</option><option value="Urdu">اردو</option><option value="Indonesian">Bahasa Indonesia</option><option value="Malay">Bahasa Melayu</option><option value="Thai">ไทย</option><option value="Vietnamese">Tiếng Việt</option><option value="Russian">Русский</option><option value="Ukrainian">Українська</option><option value="Dutch">Nederlands</option><option value="Swahili">Kiswahili</option><option value="Turkish">Türkçe</option><option value="Greek">Ελληνικά</option><option value="Polish">Polski</option><option value="Persian">فارسی</option><option value="Hebrew">עברית</option><option value="Tamil">தமிழ்</option><option value="Telugu">తెలుగు</option><option value="Nepali">नेपाली</option><option value="Punjabi">ਪੰਜਾਬੀ</option><option value="Sinhala">සිංහල</option><option value="Khmer">ខ្មែរ</option><option value="Lao">ລາວ</option><option value="Burmese">မြန်မာ</option><option value="Romanian">Română</option><option value="Swedish">Svenska</option><option value="Norwegian">Norsk</option><option value="Danish">Dansk</option><option value="Finnish">Suomi</option><option value="Czech">Čeština</option><option value="Hungarian">Magyar</option><option value="Serbian">Српски</option><option value="Croatian">Hrvatski</option><option value="Bulgarian">Български</option><option value="Amharic">አማርኛ</option><option value="Afrikaans">Afrikaans</option></select></div><div class="settings-row"><span class="settings-icon">▤</span><span class="settings-copy"><b>Auto subtitles</b><small>Automatically enable subtitles when available</small></span><label class="switch"><input id="setting-subtitles" type="checkbox"><i></i></label></div></div></div>
 <div class="settings-group"><h2>Appearance</h2><p>Customize how the site looks.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">☾</span><span class="settings-copy"><b>Theme</b><small>Choose your preferred appearance</small></span><select id="setting-theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></div><div class="settings-row"><span class="settings-icon">◉</span><span class="settings-copy"><b>Accent color</b><small>Choose your preferred accent color</small></span><select id="setting-accent"><option value="red">Red</option><option value="orange">Orange</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="green">Green</option><option value="pink">Pink</option><option value="teal">Teal</option><option value="yellow">Yellow</option></select></div></div></div>
 <div class="settings-group"><h2>Data</h2><p>Manage your saved viewing data.</p><div class="settings-card"><button class="settings-row settings-danger" id="clear-watch-progress"><span class="settings-icon clear-progress-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1Z"/><path d="M6 7l1 13a1.5 1.5 0 0 0 1.5 1.4h7A1.5 1.5 0 0 0 17 20L18 7"/><path d="M10 11v6M14 11v6"/></svg></span><span class="settings-copy"><b>Clear watch progress</b><small>Remove all saved playback progress</small></span><span>›</span></button></div></div></section>
-<section class="more-panel hide" id="more-install"><h1>Install StarStream</h1><p class="more-lead">Add the website to your home screen for a faster, app-like experience.</p><div class="install-card"><div class="install-app-icon">▶</div><h2>StarStream</h2><p>Stream your favorite movies and series from your home screen.</p><div class="install-action-group apple-install-group"><button class="more-primary apple-share-button" id="share-add-home-button" type="button" disabled aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg><span>Share</span></button><p class="install-action-description apple-install-help">On Apple devices: Add StarStream to your Home Screen for quick, app-like access.</p><p class="install-action-status">Available Soon</p></div><div class="install-action-group android-install-group"><button class="more-primary" id="install-app-button" type="button">Install app</button><p class="install-action-description install-android-help">On Android: Install the app for quick access from your device.</p></div><p id="install-action-status" role="status" aria-live="polite" style="margin:10px auto 0;font-size:12px;color:var(--more-muted)"></p></div></section></div></section>
+<section class="more-panel hide" id="more-install"><h1>Install STAR<span class="ss-electric-word">[STREAM]</span>?</h1><p class="more-lead">Add the website to your home screen for a faster, app-like experience.</p><div class="install-card"><div class="install-app-icon">▶</div><h2>STAR<span class="ss-electric-word">[STREAM]</span></h2><p>Stream your favorite movies and series from your home screen.</p><div class="install-action-group apple-install-group"><button class="more-primary apple-share-button" id="share-add-home-button" type="button" disabled aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg><span>Share</span></button><p class="install-action-description apple-install-help">On Apple devices: Add StarStream to your Home Screen for quick, app-like access.</p><p class="install-action-status">Available Soon</p></div><div class="install-action-group android-install-group"><button class="more-primary" id="install-app-button" type="button">Install app</button><p class="install-action-description install-android-help">On Android: Install the app for quick access from your device.</p></div><p id="install-action-status" role="status" aria-live="polite" style="margin:10px auto 0;font-size:12px;color:var(--more-muted)"></p></div></section></div></section>
 </main>
 <div class="bottom-wrap">
 <button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌃ SCROLL TO TOP</button>
@@ -2188,12 +2217,17 @@ body.ss-apple-dialog-active{overflow:hidden}
 <div class="tmdb-modal-box">
 <button aria-label="Close details" class="tmdb-modal-close" id="tmdb-modal-close">×</button>
 <div class="tmdb-detail-backdrop" id="tmdb-detail-backdrop"></div>
+<div class="tmdb-trailer-wrap" id="tmdb-trailer-wrap">
+  <div class="tmdb-trailer-loading" id="tmdb-trailer-loading">Loading official trailer…</div>
+  <iframe class="tmdb-trailer-player hide" id="tmdb-trailer-player"
+    title="Movie trailer" allow="autoplay; encrypted-media; picture-in-picture" webkit-playsinline playsinline loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
 <div class="tmdb-detail-content">
 <h2 id="tmdb-detail-title">Title</h2>
 <div class="tmdb-detail-meta" id="tmdb-detail-meta"></div>
 <p id="tmdb-detail-overview"></p>
 <p class="tmdb-detail-cast" id="tmdb-detail-cast"></p>
-<a class="tmdb-trailer-btn hide" id="tmdb-trailer-btn" rel="noopener noreferrer" target="_blank">▶ Watch Trailer on YouTube</a>
+
 </div>
 </div>
 </div>
@@ -2201,7 +2235,7 @@ body.ss-apple-dialog-active{overflow:hidden}
 <div class="notice-box">
 <button aria-label="Close notice" class="notice-close" id="notice-close">×</button>
 <h2>Stay Connected</h2>
-<p>This site may be taken down at any time. Follow us to stay updated with new links and alternative access &amp; Don’t forget Handsome Creator: BENJAMIN TECSON [Soon to Launch🚀]</p>
+<p>This site may be taken down at any time. Follow us to stay updated with new links and alternative access &amp; Don’t forget Handsome Creator: Ryan Tukmol [Soon to Launch🚀]</p>
 <div class="notice-links">
 <a aria-label="Telegram" href="https://t.me/" rel="noopener noreferrer" target="_blank">
 <svg aria-hidden="true" class="notice-social-icon" viewbox="0 0 24 24">
@@ -2723,8 +2757,22 @@ async function tmdbFetch(path){
 }
 function tmdbTitle(item,type){return type==='tv'?(item.name||item.original_name):(item.title||item.original_title);}
 function tmdbYear(item,type){const date=type==='tv'?item.first_air_date:item.release_date;return date?date.slice(0,4):'—';}
+// Fetch trailer keys while cards are being rendered, before the viewer taps.
+// This lets the tap handler assign the iframe URL synchronously during the
+// user's click gesture, which is important for mobile autoplay permissions.
+const tmdbTrailerPreloadCache=new Map();
+function preloadTmdbTrailer(id,type){
+  const key=(type==='tv'?'tv':'movie')+':'+Number(id);
+  if(tmdbTrailerPreloadCache.has(key)||!tmdbConfigured())return;
+  const entry={ready:false,clip:null,promise:null};
+  entry.promise=tmdbFetch('/'+(type==='tv'?'tv':'movie')+'/'+Number(id)+'?append_to_response=videos')
+    .then(data=>{entry.clip=selectTmdbTrailer(data.videos?.results);entry.ready=true;return entry.clip;})
+    .catch(error=>{entry.ready=true;entry.error=error;return null;});
+  tmdbTrailerPreloadCache.set(key,entry);
+}
 function tmdbCard(item,type,recentlyAdded=false,rank=null){
   if(type==='all') type=item.media_type==='tv'?'tv':'movie';
+  preloadTmdbTrailer(item.id,type);
   const title=escapeHTML(tmdbTitle(item,type)||'Untitled');
   const poster=item.poster_path?TMDB_IMAGE+'w342'+item.poster_path:'https://placehold.co/400x600/19191f/ffffff?text=No+Poster';
   const rating=Number(item.vote_average||0).toFixed(1);
@@ -3098,8 +3146,60 @@ async function loadTmdbCatalog(){
   await loadAllDiscoveryShelves();
 }
 let ss3CurrentDetail=null;
+let tmdbDetailRequestToken=0;
+function selectTmdbTrailer(videos){
+  const clips=(videos||[]).filter(v=>v.site==='YouTube'&&v.key);
+  return clips.find(v=>v.type==='Trailer'&&v.official) ||
+    clips.find(v=>v.type==='Trailer') ||
+    clips.find(v=>v.type==='Teaser') || clips[0] || null;
+}
+function setTmdbDetailTrailer(clip,title){
+  const frame=document.getElementById('tmdb-trailer-player');
+  const loading=document.getElementById('tmdb-trailer-loading');
+  // Cancel pending playback commands from a previously selected title.
+  frame.onload=null;
+  if(!clip){
+    frame.src='about:blank';
+    frame.classList.add('hide');
+    loading.textContent='Walang available na trailer para sa title na ito.';
+    loading.classList.remove('hide');
+    return;
+  }
+  frame.title=(title||'Movie')+' trailer';
+  frame.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; web-share');
+  frame.removeAttribute('allowfullscreen');
+  frame.setAttribute('loading','eager');
+  frame.setAttribute('webkit-playsinline','');
+  frame.setAttribute('playsinline','');
+  frame.classList.remove('hide');
+  loading.classList.add('hide');
+
+  // Use YouTube's IFrame Player API commands as well as autoplay=1.
+  // Some embedded browsers ignore the URL autoplay flag unless playVideo()
+  // is explicitly sent after the player has initialized.
+  const origin=(location.origin && location.origin!=='null')?('&origin='+encodeURIComponent(location.origin)):'';
+  const playerUrl='https://www.youtube.com/embed/'+encodeURIComponent(clip.key)+
+    '?autoplay=1&mute=1&playsinline=1&controls=1&fs=0&rel=0&enablejsapi=1&widget_referrer='+encodeURIComponent(location.href)+origin;
+  let attempts=0;
+  const requestPlayback=()=>{
+    if(!frame.isConnected || frame.src==='about:blank' || frame.classList.contains('hide')) return;
+    try{
+      frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'mute',args:[]}), '*');
+      frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*');
+    }catch(e){}
+    attempts++;
+    if(attempts<5) setTimeout(requestPlayback,350);
+  };
+  frame.onload=()=>{attempts=0;requestPlayback();};
+  frame.src=playerUrl;
+  // A few delayed commands cover WebViews where the iframe load event fires
+  // before the YouTube player is ready to receive API messages.
+  setTimeout(requestPlayback,500);
+}
 async function openTmdbDetails(id,type,initialVideo=null){
-  ss3CurrentDetail={id:Number(id),type:type==='tv'?'tv':'movie'};
+  const normalizedType=type==='tv'?'tv':'movie';
+  const requestToken=++tmdbDetailRequestToken;
+  ss3CurrentDetail={id:Number(id),type:normalizedType};
   try{const key='starstream_ss3_history';const h=JSON.parse(localStorage.getItem(key)||'[]');localStorage.setItem(key,JSON.stringify([{...ss3CurrentDetail,at:Date.now()},...h.filter(x=>!(x.id===ss3CurrentDetail.id&&x.type===ss3CurrentDetail.type))].slice(0,40)));}catch(e){}
   const modal=document.getElementById('tmdb-modal');
   const titleEl=document.getElementById('tmdb-detail-title');
@@ -3107,13 +3207,12 @@ async function openTmdbDetails(id,type,initialVideo=null){
   const overviewEl=document.getElementById('tmdb-detail-overview');
   const castEl=document.getElementById('tmdb-detail-cast');
   const backdropEl=document.getElementById('tmdb-detail-backdrop');
-  const trailer=document.getElementById('tmdb-trailer-btn');
+  const trailerFrame=document.getElementById('tmdb-trailer-player');
+  const trailerLoading=document.getElementById('tmdb-trailer-loading');
 
-  // Show the details immediately from the TMDB item already loaded in the hero.
-  // The full TMDB request below only enriches the panel with cast and trailer data.
   if(initialVideo){
     titleEl.textContent=initialVideo.title||'Untitled';
-    metaEl.textContent=`★ ${Number(initialVideo.rating||0).toFixed(1)}/10  •  ${initialVideo.release_year||''}  •  ${type==='tv'?'TV Series':'Movie'}`;
+    metaEl.textContent=`★ ${Number(initialVideo.rating||0).toFixed(1)}/10  •  ${initialVideo.release_year||''}  •  ${normalizedType==='tv'?'TV Series':'Movie'}`;
     overviewEl.textContent=initialVideo.description||'No description available.';
     castEl.textContent='';
     const artwork=initialVideo.tmdb_backdrop_url||initialVideo.tmdb_poster_url||'';
@@ -3122,32 +3221,75 @@ async function openTmdbDetails(id,type,initialVideo=null){
     titleEl.textContent='';metaEl.textContent='';overviewEl.textContent='';castEl.textContent='';
     backdropEl.style.backgroundImage='none';
   }
-  trailer.classList.add('hide');
-  trailer.removeAttribute('href');
+  trailerFrame.src='about:blank';
+  trailerFrame.classList.add('hide');
+  trailerLoading.textContent='Loading official trailer…';
+  trailerLoading.classList.remove('hide');
   modal.classList.add('open');
 
+  // If the trailer was preloaded, start it immediately in the click handler
+  // before awaiting any network request (preserves browser user activation).
+  const preloadEntry=tmdbTrailerPreloadCache.get(normalizedType+':'+Number(id));
+  let trailerStarted=false;
+  if(preloadEntry?.ready&&preloadEntry.clip){
+    setTmdbDetailTrailer(preloadEntry.clip,initialVideo?.title||'Movie');
+    trailerStarted=true;
+  } else if(preloadEntry?.promise){
+    // The trailer lookup began while the cards were rendered. Do not wait for
+    // the separate details/credits request before starting the player.
+    preloadEntry.promise.then(clip=>{
+      if(requestToken!==tmdbDetailRequestToken || !modal.classList.contains('open')) return;
+      if(clip && !trailerStarted){
+        setTmdbDetailTrailer(clip,titleEl.textContent||initialVideo?.title||'Movie');
+        trailerStarted=true;
+      }
+    });
+  } else {
+    // A card may have been inserted by another UI path; start its trailer
+    // lookup immediately rather than relying only on the details response.
+    preloadTmdbTrailer(id,normalizedType);
+    const lateEntry=tmdbTrailerPreloadCache.get(normalizedType+':'+Number(id));
+    lateEntry?.promise?.then(clip=>{
+      if(requestToken!==tmdbDetailRequestToken || !modal.classList.contains('open')) return;
+      if(clip && !trailerStarted){setTmdbDetailTrailer(clip,titleEl.textContent||initialVideo?.title||'Movie');trailerStarted=true;}
+    });
+  }
+
   try{
-    const path=type==='tv'?`/tv/${id}`:`/movie/${id}`;
+    const path=normalizedType==='tv'?`/tv/${Number(id)}`:`/movie/${Number(id)}`;
     const data=await tmdbFetch(path+'?append_to_response=videos,credits');
-    // Do not overwrite a newer title if the user opened another card meanwhile.
-    if(!ss3CurrentDetail||ss3CurrentDetail.id!==Number(id)||ss3CurrentDetail.type!==(type==='tv'?'tv':'movie'))return;
-    const title=tmdbTitle(data,type)||initialVideo?.title||'Untitled';
+    if(requestToken!==tmdbDetailRequestToken)return;
+    const title=tmdbTitle(data,normalizedType)||initialVideo?.title||'Untitled';
     titleEl.textContent=title;
-    metaEl.textContent=`★ ${Number(data.vote_average||initialVideo?.rating||0).toFixed(1)}/10  •  ${tmdbYear(data,type)||initialVideo?.release_year||''}  •  ${type==='tv'?'TV Series':'Movie'}`;
+    metaEl.textContent=`★ ${Number(data.vote_average||initialVideo?.rating||0).toFixed(1)}/10  •  ${tmdbYear(data,normalizedType)||initialVideo?.release_year||''}  •  ${normalizedType==='tv'?'TV Series':'Movie'}`;
     overviewEl.textContent=data.overview||initialVideo?.description||'No description available.';
     castEl.textContent='Cast: '+((data.credits?.cast||[]).slice(0,5).map(x=>x.name).join(', ')||'Not available');
     const backdrop=data.backdrop_path?TMDB_IMAGE+'w1280'+data.backdrop_path:(data.poster_path?TMDB_IMAGE+'w500'+data.poster_path:(initialVideo?.tmdb_backdrop_url||initialVideo?.tmdb_poster_url||''));
     backdropEl.style.backgroundImage=backdrop?`url("${backdrop}")`:'none';
-    const videos=data.videos?.results||[];
-    const clip=videos.find(v=>v.site==='YouTube'&&v.type==='Trailer'&&v.official)||videos.find(v=>v.site==='YouTube'&&v.type==='Trailer')||videos.find(v=>v.site==='YouTube');
-    if(clip){trailer.href='https://www.youtube.com/watch?v='+encodeURIComponent(clip.key);trailer.classList.remove('hide');}
+    const detailClip=selectTmdbTrailer(data.videos?.results);
+    const currentClip=preloadEntry?.clip;
+    if(detailClip && !trailerStarted){
+      setTmdbDetailTrailer(detailClip,title);
+      trailerStarted=true;
+    }else if(!detailClip && !currentClip && !trailerStarted){
+      setTmdbDetailTrailer(null,title);
+    }
   }catch(error){
-    // Keep the instantly displayed TMDB summary visible if the enrichment request fails.
+    if(requestToken!==tmdbDetailRequestToken)return;
     if(!initialVideo){titleEl.textContent='Unable to load details';overviewEl.textContent=error.message||'Please try again.';}
     else if(!castEl.textContent)castEl.textContent='Cast information is temporarily unavailable.';
+    trailerLoading.textContent='Hindi ma-load ang trailer. Pakisubukan ulit.';
   }
 }
-function closeTmdbDetails(){document.getElementById('tmdb-modal').classList.remove('open');}
+function closeTmdbDetails(){
+  tmdbDetailRequestToken++;
+  const modal=document.getElementById('tmdb-modal');
+  modal.classList.remove('open');
+  const frame=document.getElementById('tmdb-trailer-player');
+  frame.src='about:blank'; // Stop trailer playback when the modal closes.
+  frame.classList.add('hide');
+  document.getElementById('tmdb-trailer-loading').classList.remove('hide');
+}
 document.getElementById('ss3-save-title')?.addEventListener('click',()=>{if(!ss3CurrentDetail)return;try{const k='starstream_ss3_watchlist',a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.some(x=>x.id===ss3CurrentDetail.id&&x.type===ss3CurrentDetail.type)){a.unshift({...ss3CurrentDetail,at:Date.now()});localStorage.setItem(k,JSON.stringify(a.slice(0,100)));}const b=document.getElementById('ss3-save-title');b.textContent='✓ Added to My Watchlist';}catch(e){alert('Browser storage is unavailable.');}});
 
 
@@ -3415,7 +3557,7 @@ const moreLanguageCopy={
     libraryTitle:'My Library',libraryLead:'Pick up where you left off or explore your saved titles.',searchLibrary:'Search library...',
     yourLists:'Your Lists',watchlist:'Watchlist',watchlistHelp:'Titles you want to watch',favorites:'Favorites',favoritesHelp:'Your favorite titles',
     history:'History',historyHelp:'Recently watched',createList:'Create list',createListHelp:'Make your own collection',
-    installTitle:'Install StarStream',installLead:'Add the website to your home screen for a faster, app-like experience.',
+    installTitle:'Install STAR[STREAM]?',installLead:'Add the website to your home screen for a faster, app-like experience.',
     installDescription:'Stream your favorite movies and series from your home screen.',installButton:'Install app',
     installHelp:'On iPhone: tap Share in Safari, then choose “Add to Home Screen”.'
   },
