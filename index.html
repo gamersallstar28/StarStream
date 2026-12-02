@@ -127,6 +127,7 @@ header{
 .tmdb-hero-actions #tmdb-hero-save{background:rgba(18,18,22,.62)!important;color:#fff!important;border:1px solid rgba(255,255,255,.48)!important}
 .tmdb-hero-actions #tmdb-hero-save svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-reduced-motion:reduce){.tmdb-hero-bg,.tmdb-hero-info{transition:none!important;transform:none!important}}
+.tmdb-hero{cursor:pointer}.tmdb-hero button{cursor:pointer}
 .tmdb-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.02) 0%,rgba(8,8,10,.08) 35%,rgba(8,8,10,.72) 72%,#08080a 100%),linear-gradient(90deg,rgba(8,8,10,.18) 0%,transparent 65%)}
 .tmdb-hero-info{position:relative;z-index:2;width:100%;max-width:660px}
 .tmdb-hero-title{font-size:clamp(36px,8vw,60px);font-weight:950;line-height:.9;text-transform:uppercase;margin-bottom:20px;letter-spacing:-2px;text-shadow:0 3px 18px #0009}
@@ -342,7 +343,7 @@ header{
 .tmdb-modal.open{display:flex}
 .tmdb-modal-box{position:relative;width:100%;max-width:760px;max-height:90vh;overflow:auto;border:1px solid #34343c;border-radius:15px;background:#17171b}
 .tmdb-modal-close{position:absolute;z-index:3;right:12px;top:12px;width:42px;height:42px;border:0;border-radius:50%;background:#09090bcc;color:#fff;font-size:30px}
-.tmdb-detail-backdrop{height:230px;background:#222 center/cover no-repeat;position:relative}
+.tmdb-detail-backdrop{height:clamp(230px,58vw,420px);background:#222 center/cover no-repeat;position:relative}
 .tmdb-detail-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17171b,transparent 75%)}
 .tmdb-detail-content{padding:0 22px 24px;margin-top:-25px;position:relative}
 .tmdb-detail-content h2{font-size:25px;margin-bottom:8px}
@@ -1692,7 +1693,305 @@ img { image-rendering: auto; }
   position:relative;
   z-index:2;
 }
+
+/* Netflix-inspired Movies > More options panel */
+#movie-more-menu{background:#141414!important;border:1px solid #303030!important;border-radius:13px!important;padding:17px!important;margin:10px 0 18px!important;color:#f5f5f1!important;box-shadow:0 14px 34px rgba(0,0,0,.38)!important}
+#movie-more-menu .ss3-head{border:0!important;padding:0 0 15px!important;gap:5px!important}
+#movie-more-menu .ss3-head b{font-size:17px!important;letter-spacing:1.1px!important;color:#e50914!important}
+#movie-more-menu .ss3-head small{font-size:12px!important;color:#aaa!important}
+#movie-more-menu .ss3-feature-intro{background:transparent!important;border:0!important;border-bottom:1px solid #333!important;border-radius:0!important;margin:0!important;padding:0 0 13px!important}
+#movie-more-menu .ss3-feature-intro>b{font-size:18px!important;color:#fff!important}
+#movie-more-menu .ss3-help{font-size:12px!important;color:#aaa!important;line-height:1.45!important}
+#movie-more-menu .ss3-section{padding:14px 0!important;border-bottom:1px solid #333!important}
+#movie-more-menu .ss3-section> b{font-size:14px!important;color:#fff!important;margin-bottom:8px!important}
+#movie-more-menu .ss3-chips{display:grid!important;grid-template-columns:1fr!important;gap:0!important}
+#movie-more-menu .ss3-chips button{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:43px!important;padding:10px 3px!important;border:0!important;border-bottom:1px solid #292929!important;border-radius:0!important;background:transparent!important;color:#eee!important;text-align:left!important;font-size:13px!important}
+#movie-more-menu .ss3-chips button:last-child{border-bottom:0!important}
+#movie-more-menu .ss3-chips button span{font-size:22px!important;color:#888!important}
+#movie-more-menu .ss3-grid{gap:9px!important}
+#movie-more-menu .ss3-grid label{font-size:11px!important;color:#bbb!important}
+#movie-more-menu .ss3-grid select{background:#242424!important;border:1px solid #484848!important;border-radius:6px!important;color:#fff!important;min-height:39px!important;font-size:12px!important}
+#movie-more-menu .ss3-primary{background:#e50914!important;color:#fff!important;border-radius:6px!important;min-height:42px!important;font-size:13px!important;font-weight:700!important}
+#movie-more-menu .ss3-foot{font-size:10px!important;color:#888!important;padding-top:12px!important}
+#movie-more-menu .ss3-close{background:#252525!important;border:1px solid #444!important;border-radius:6px!important;min-height:39px!important;color:#eee!important;font-size:12px!important}
+@media(max-width:480px){#movie-more-menu{padding:14px!important}#movie-more-menu .ss3-head b{font-size:15px!important}#movie-more-menu .ss3-section{padding:12px 0!important}#movie-more-menu .ss3-chips button{min-height:40px!important;font-size:12px!important}}
+
+
+
+/* Apple-inspired Movies > More panel: calm typography, soft surfaces, iOS blue */
+#movie-more-menu{
+  background:rgba(28,28,30,.96)!important;
+  border:1px solid rgba(255,255,255,.11)!important;
+  border-radius:22px!important;
+  padding:19px!important;
+  margin:12px 0 20px!important;
+  color:#f5f5f7!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.045)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+}
+#movie-more-menu .ss3-head{border:0!important;padding:1px 2px 16px!important;gap:5px!important}
+#movie-more-menu .ss3-head b{font-size:11px!important;letter-spacing:1.25px!important;font-weight:700!important;color:#0a84ff!important}
+#movie-more-menu .ss3-head small{font-size:13px!important;color:#98989f!important}
+#movie-more-menu .ss3-feature-intro{background:transparent!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.10)!important;border-radius:0!important;margin:0!important;padding:0 2px 16px!important}
+#movie-more-menu .ss3-feature-intro>b{font-size:22px!important;letter-spacing:-.55px!important;font-weight:700!important;color:#f5f5f7!important}
+#movie-more-menu .ss3-help{font-size:12px!important;color:#98989f!important;line-height:1.5!important}
+#movie-more-menu .ss3-section{padding:16px 0!important;border-bottom:1px solid rgba(255,255,255,.10)!important}
+#movie-more-menu .ss3-section> b{font-size:14px!important;color:#f5f5f7!important;font-weight:650!important;margin-bottom:7px!important}
+#movie-more-menu .ss3-chips{display:grid!important;grid-template-columns:1fr!important;gap:0!important}
+#movie-more-menu .ss3-chips button{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:48px!important;padding:11px 3px!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.075)!important;border-radius:0!important;background:transparent!important;color:#f5f5f7!important;text-align:left!important;font-size:14px!important;font-weight:450!important}
+#movie-more-menu .ss3-chips button:last-child{border-bottom:0!important}
+#movie-more-menu .ss3-chips button span{font-size:23px!important;font-weight:300!important;color:#8e8e93!important}
+#movie-more-menu .ss3-grid{gap:10px!important}
+#movie-more-menu .ss3-grid label{font-size:11px!important;color:#a1a1a6!important;font-weight:500!important}
+#movie-more-menu .ss3-grid select{appearance:none!important;-webkit-appearance:none!important;background:#3a3a3c!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:11px!important;color:#f5f5f7!important;min-height:42px!important;font-size:12px!important;padding:9px 11px!important}
+#movie-more-menu .ss3-primary{background:#0a84ff!important;color:#fff!important;border:0!important;border-radius:12px!important;min-height:44px!important;font-size:14px!important;font-weight:650!important;box-shadow:0 3px 10px rgba(10,132,255,.22)!important}
+#movie-more-menu .ss3-primary:active,#movie-more-menu .ss3-chips button:active{opacity:.68!important}
+#movie-more-menu .ss3-foot{font-size:11px!important;color:#8e8e93!important;padding-top:14px!important}
+#movie-more-menu .ss3-close{background:#3a3a3c!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:12px!important;min-height:42px!important;color:#f5f5f7!important;font-size:13px!important;font-weight:600!important}
+@media(max-width:480px){#movie-more-menu{padding:16px!important;border-radius:19px!important}#movie-more-menu .ss3-head b{font-size:10px!important}#movie-more-menu .ss3-section{padding:14px 0!important}#movie-more-menu .ss3-chips button{min-height:45px!important;font-size:13px!important}#movie-more-menu .ss3-feature-intro>b{font-size:20px!important}}
+body[data-more-theme="light"] #movie-more-menu{background:rgba(242,242,247,.97)!important;border-color:rgba(60,60,67,.16)!important;color:#1c1c1e!important;box-shadow:0 14px 38px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.8)!important}
+body[data-more-theme="light"] #movie-more-menu .ss3-feature-intro>b,body[data-more-theme="light"] #movie-more-menu .ss3-section>b,body[data-more-theme="light"] #movie-more-menu .ss3-chips button{color:#1c1c1e!important}
+body[data-more-theme="light"] #movie-more-menu .ss3-head small,body[data-more-theme="light"] #movie-more-menu .ss3-help,body[data-more-theme="light"] #movie-more-menu .ss3-grid label,body[data-more-theme="light"] #movie-more-menu .ss3-foot{color:#6e6e73!important}
+body[data-more-theme="light"] #movie-more-menu .ss3-section,body[data-more-theme="light"] #movie-more-menu .ss3-feature-intro{border-color:rgba(60,60,67,.16)!important}
+body[data-more-theme="light"] #movie-more-menu .ss3-chips button{border-bottom-color:rgba(60,60,67,.12)!important}
+body[data-more-theme="light"] #movie-more-menu .ss3-grid select{background:#fff!important;color:#1c1c1e!important;border-color:#d1d1d6!important}
+body[data-more-theme="light"] #movie-more-menu .ss3-close{background:#e5e5ea!important;color:#1c1c1e!important;border-color:#d1d1d6!important}
+
 </style>
+
+<style id="system-inspired-movies-more">
+/* System-inspired Movies > More: neutral native-app surfaces and adaptive colors. */
+#movie-more-menu{
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  background:Canvas!important;color:CanvasText!important;
+  border:1px solid color-mix(in srgb,CanvasText 16%,transparent)!important;
+  border-radius:14px!important;box-shadow:0 18px 48px rgba(0,0,0,.24)!important;
+  padding:20px!important;backdrop-filter:blur(18px)!important;
+}
+#movie-more-menu .ss3-head{padding:0 0 14px!important;border-bottom:1px solid color-mix(in srgb,CanvasText 16%,transparent)!important}
+#movie-more-menu .ss3-head b{font-size:12px!important;letter-spacing:.08em!important;font-weight:700!important;color:Highlight!important}
+#movie-more-menu .ss3-head small,#movie-more-menu .ss3-help,#movie-more-menu .ss3-foot{color:GrayText!important}
+#movie-more-menu .ss3-feature-intro{background:transparent!important;border:0!important;border-bottom:1px solid color-mix(in srgb,CanvasText 14%,transparent)!important;border-radius:0!important;padding:14px 0!important}
+#movie-more-menu .ss3-feature-intro>b{font-size:21px!important;font-weight:650!important;letter-spacing:-.35px!important;color:CanvasText!important}
+#movie-more-menu .ss3-section{padding:14px 0!important;border-bottom:1px solid color-mix(in srgb,CanvasText 13%,transparent)!important}
+#movie-more-menu .ss3-section>b{font-size:13px!important;font-weight:650!important;color:CanvasText!important}
+#movie-more-menu .ss3-chips{display:grid!important;grid-template-columns:1fr!important;gap:2px!important}
+#movie-more-menu .ss3-chips button{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:44px!important;padding:9px 10px!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:CanvasText!important;text-align:left!important;font-size:14px!important;font-weight:450!important}
+#movie-more-menu .ss3-chips button:hover{background:color-mix(in srgb,Highlight 10%,Canvas)!important;border-color:color-mix(in srgb,Highlight 20%,transparent)!important}
+#movie-more-menu .ss3-chips button span{font-size:20px!important;color:GrayText!important}
+#movie-more-menu .ss3-grid{gap:10px!important}
+#movie-more-menu .ss3-grid label{font-size:12px!important;color:GrayText!important}
+#movie-more-menu .ss3-grid select{appearance:auto!important;-webkit-appearance:auto!important;background:Field!important;color:FieldText!important;border:1px solid color-mix(in srgb,CanvasText 24%,transparent)!important;border-radius:7px!important;min-height:38px!important;padding:7px 9px!important;font:inherit!important}
+#movie-more-menu .ss3-primary{background:Highlight!important;color:HighlightText!important;border:1px solid Highlight!important;border-radius:8px!important;min-height:40px!important;font:600 13px system-ui,sans-serif!important;box-shadow:none!important}
+#movie-more-menu .ss3-close{background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonBorder!important;border-radius:8px!important;min-height:39px!important;font:600 13px system-ui,sans-serif!important}
+#movie-more-menu button:focus-visible,#movie-more-menu select:focus-visible{outline:2px solid Highlight!important;outline-offset:2px!important}
+@media(max-width:480px){#movie-more-menu{padding:15px!important;border-radius:12px!important}#movie-more-menu .ss3-feature-intro>b{font-size:19px!important}#movie-more-menu .ss3-chips button{min-height:43px!important;font-size:13px!important}}
+</style>
+
+
+<!-- StarStream unified mobile experience: identical CSS layout rules on iPhone and Android -->
+<style id="starstream-unified-mobile-ui">
+  :root {
+    --ss-mobile-gutter: 22px;
+    --ss-mobile-nav-gap: 10px;
+    --ss-mobile-safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html {
+    width: 100%;
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overscroll-behavior-x: none;
+  }
+
+  body {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Use viewport width—not operating-system detection—to select the same layout. */
+  @media (max-width: 700px) {
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding-bottom: calc(106px + var(--ss-mobile-safe-bottom));
+      overflow-x: clip;
+    }
+
+    @supports (min-height: 100dvh) {
+      body { min-height: 100dvh; }
+    }
+
+    .section,
+    .page {
+      padding-left: var(--ss-mobile-gutter);
+      padding-right: var(--ss-mobile-gutter);
+    }
+
+    .row,
+    .top10-row {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scroll-snap-stop: normal;
+      scrollbar-width: none;
+    }
+
+    .row::-webkit-scrollbar,
+    .top10-row::-webkit-scrollbar { display: none; }
+
+    .bottom-wrap {
+      left: 7px;
+      right: 7px;
+      bottom: max(10px, var(--ss-mobile-safe-bottom));
+      padding-bottom: 0;
+    }
+
+    .bottom-nav {
+      width: 100%;
+      max-width: 620px;
+      min-height: 62px;
+      padding: 9px 6px calc(8px + var(--ss-mobile-safe-bottom));
+      border-radius: 23px;
+      background: rgba(17, 17, 21, .90);
+      border: 1px solid rgba(255, 255, 255, .14);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      box-shadow: 0 8px 35px rgba(0, 0, 0, .45);
+    }
+
+    .bottom-nav .nav-item {
+      flex: 1 1 0;
+      width: 20%;
+      min-width: 0;
+      min-height: 44px;
+      gap: 5px;
+      font-size: 12px;
+      line-height: 1.15;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .bottom-nav .nav-item svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    .bottom-nav .nav-item .nav-movies-emoji {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 25px;
+      height: 25px;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .tmdb-hero {
+      height: clamp(420px, 62svh, 540px);
+      min-height: 420px;
+      padding: 0 22px 48px;
+    }
+
+    @supports (height: 62dvh) {
+      .tmdb-hero { height: clamp(420px, 62dvh, 540px); }
+    }
+
+    .tmdb-hero-title {
+      font-size: clamp(36px, 9vw, 52px);
+      line-height: .95;
+      letter-spacing: -1.8px;
+    }
+
+    .tmdb-hero-meta { font-size: 14px; }
+    .tmdb-hero-desc { font-size: 15px; line-height: 1.48; }
+
+    .section-title { font-size: clamp(20px, 5.4vw, 24px); }
+
+    /* Keep the same three-poster browsing density on all phone operating systems. */
+    .row { gap: 10px; }
+
+    .card,
+    .tmdb-card {
+      width: calc((100vw - 2 * var(--ss-mobile-gutter) - 20px) / 3);
+      flex: 0 0 calc((100vw - 2 * var(--ss-mobile-gutter) - 20px) / 3);
+      min-width: 0;
+    }
+
+    .card-title,
+    .tmdb-card .card-title {
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .card-meta,
+    .tmdb-card .card-meta {
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .provider {
+      width: calc((100vw - 2 * var(--ss-mobile-gutter) - 10px) / 1.75);
+      flex: 0 0 calc((100vw - 2 * var(--ss-mobile-gutter) - 10px) / 1.75);
+      min-width: 0;
+    }
+
+    .provider-box {
+      height: clamp(96px, 24vw, 108px);
+      border-radius: 12px;
+    }
+
+    .provider-name { font-size: 14px; }
+    .provider-sub { font-size: 12px; }
+
+    .page { padding-top: 24px; }
+
+    input, select, textarea {
+      font-size: 16px;
+      max-width: 100%;
+    }
+
+    button, a, [role="button"] {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .modal,
+    .notice,
+    .tmdb-modal {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding:
+        max(12px, env(safe-area-inset-top, 0px))
+        12px
+        max(12px, env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  @media (max-width: 380px) {
+    :root { --ss-mobile-gutter: 17px; }
+
+    .bottom-nav .nav-item { font-size: 11px; }
+    .bottom-nav .nav-item svg,
+    .bottom-nav .nav-item .nav-movies-emoji {
+      width: 23px;
+      height: 23px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .01ms !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+
 </head>
 <body>
 <header aria-hidden="true"></header>
@@ -1777,21 +2076,21 @@ img { image-rendering: auto; }
 <h1 class="page-title" id="all-title">Movies</h1>
 <p class="all-subtitle" id="all-subtitle">Explore movies, from new releases to timeless favorites.</p>
 <div class="genre-picker" id="movie-genre-picker" aria-label="Browse movies by genre"></div>
-<div class="movie-more-menu hide" id="movie-more-menu" aria-label="StarStream More 3.0 AI-inspired movie discovery">
-  <div class="ss3-head"><b>✦ STARSTREAM INTELLIGENCE</b><small>Your most useful movie tools, all in one place.</small></div>
-  <div class="ss3-section ss3-feature-intro"><b>🚀 Discovery Studio</b><small class="ss3-help">Pick a movie for tonight, browse what is popular, or open your saved movies.</small></div>
-  <div class="ss3-section"><b>🎯 Movie Night Match</b><small class="ss3-help">Set the vibe and get a fresh set of movie suggestions.</small>
+<div class="movie-more-menu hide" id="movie-more-menu" aria-label="Movie browsing options">
+  <div class="ss3-head"><b>MORE TO EXPLORE</b><small>Find something great to watch.</small></div>
+  <div class="ss3-section ss3-feature-intro"><b>Explore movies</b><small class="ss3-help">Browse collections, discover titles, and manage your list.</small></div>
+  <div class="ss3-section"><b>Find your next movie</b><small class="ss3-help">Choose your mood and preferences to get recommendations.</small>
     <div class="ss3-grid">
       <label>Tonight's vibe<select id="ss3-match-mood"><option value="28,12">Action-packed</option><option value="35,10749">Light and feel-good</option><option value="27,53">Scary and suspenseful</option><option value="878,14">Sci-fi and fantasy</option><option value="18,10749">Emotional and romantic</option><option value="16,10751">Family-friendly</option><option value="80,9648">Crime and mystery</option></select></label>
       <label>Time available<select id="ss3-match-runtime"><option value="">Any length</option><option value="90">Under 90 minutes</option><option value="120">Under 2 hours</option><option value="150">Under 2.5 hours</option></select></label>
       <label>Movie era<select id="ss3-match-era"><option value="">Any year</option><option value="2021">2021–now</option><option value="2010">2010–2020</option><option value="2000">2000–2009</option><option value="1900">Classics before 2000</option></select></label>
       <label>Quality bar<select id="ss3-match-rating"><option value="0">Surprise me</option><option value="6">At least 6/10</option><option value="7">At least 7/10</option><option value="8">At least 8/10</option></select></label>
     </div>
-    <button class="ss3-primary" id="ss3-match-go" type="button">🎬 Build my movie night</button>
+    <button class="ss3-primary" id="ss3-match-go" type="button">Show recommendations</button>
   </div>
-  <div class="ss3-section"><b>🔥 Quick picks</b><small class="ss3-help">Popular choices and movies coming soon.</small><div class="ss3-chips"><button data-ss3-endpoint="/trending/movie/day" data-ss3-label="Trending Today">🔥 Trending now</button><button data-ss3-endpoint="/movie/top_rated" data-ss3-label="Top Rated">⭐ Top rated</button><button data-ss3-endpoint="/movie/upcoming" data-ss3-label="Upcoming">🎬 Coming soon</button></div></div>
-  <div class="ss3-section"><b>❤️ Your movie lists</b><small class="ss3-help">Continue where you left off or discover something new.</small><div class="ss3-chips"><button id="ss3-watchlist">❤️ My watchlist</button><button id="ss3-history">🕘 Recently viewed</button><button id="ss3-for-you">✨ For you</button><button id="ss3-surprise">🎲 Surprise me</button></div></div>
-  <div class="ss3-foot">Your watchlist and viewing history stay saved in this browser on this device.</div>
+  <div class="ss3-section"><b>Browse collections</b><small class="ss3-help">Explore popular movie collections.</small><div class="ss3-chips"><button data-ss3-endpoint="/trending/movie/day" data-ss3-label="Trending Today">Trending now <span aria-hidden="true">›</span></button><button data-ss3-endpoint="/movie/top_rated" data-ss3-label="Top Rated">Top rated <span aria-hidden="true">›</span></button><button data-ss3-endpoint="/movie/upcoming" data-ss3-label="Upcoming">Coming soon <span aria-hidden="true">›</span></button></div></div>
+  <div class="ss3-section"><b>My movies</b><small class="ss3-help">Your saved titles and personal recommendations.</small><div class="ss3-chips"><button id="ss3-watchlist">My List <span aria-hidden="true">›</span></button><button id="ss3-history">Recently watched <span aria-hidden="true">›</span></button><button id="ss3-for-you">Recommended for you <span aria-hidden="true">›</span></button><button id="ss3-surprise">Surprise me <span aria-hidden="true">›</span></button></div></div>
+  <div class="ss3-foot">Your list and viewing history are saved on this device.</div>
   <button type="button" class="ss3-close" id="ss3-close-menu" aria-label="Close More menu">⌃ <span>Close More</span></button>
 </div>
 <div class="movie-results-head" id="movie-results-head"><span id="movie-results-label">Popular Movies</span><span>Total results: <b id="movie-results-count">—</b></span></div>
@@ -2317,6 +2616,43 @@ function closePlayer() {
   currentVideo=null;
 }
 
+// The large TMDB featured hero plays the official trailer returned by TMDB,
+// rather than trying to play a Supabase library stream.
+async function playTmdbTrailer(id,type='movie') {
+  if (!id || !tmdbConfigured()) return;
+  const modal=document.getElementById('player-modal');
+  const video=document.getElementById('video-player');
+  const frame=document.getElementById('iframe-player');
+  const title=document.getElementById('player-title');
+  const note=document.getElementById('player-description');
+  stopPlayback();
+  currentVideo=null;
+  modal.classList.add('open');
+  title.textContent='Loading trailer…';
+  note.textContent='Finding the official trailer from TMDB.';
+  try {
+    const endpoint=type==='tv'?`/tv/${Number(id)}`:`/movie/${Number(id)}`;
+    const data=await tmdbFetch(endpoint+'?append_to_response=videos');
+    const clips=(data.videos?.results||[]).filter(x=>x.site==='YouTube'&&x.key);
+    const trailer=clips.find(x=>x.type==='Trailer'&&x.official) ||
+      clips.find(x=>x.type==='Trailer') ||
+      clips.find(x=>x.type==='Teaser') || clips[0];
+    if (!trailer) {
+      title.textContent=tmdbTitle(data,type)||'Trailer unavailable';
+      note.textContent='Walang trailer na ibinigay ang TMDB para sa title na ito.';
+      return;
+    }
+    title.textContent=(tmdbTitle(data,type)||'')+' — Trailer';
+    note.textContent='Trailer provided by TMDB · YouTube';
+    frame.classList.remove('hide');
+    frame.title='TMDB trailer: '+(tmdbTitle(data,type)||'');
+    frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(trailer.key)+'?autoplay=1&playsinline=1&rel=0';
+  } catch(error) {
+    title.textContent='Unable to load trailer';
+    note.textContent=error.message||'Hindi ma-load ang trailer. Pakisubukan ulit.';
+  }
+}
+
 function tmdbConfigured(){return TMDB_API_KEY && !TMDB_API_KEY.includes('PASTE_YOUR_');}
 async function tmdbFetch(path){
   const url=new URL(TMDB_BASE+path);
@@ -2585,7 +2921,13 @@ function showTmdbHero(index=0){
   document.getElementById('tmdb-hero-year').textContent=video.release_year;
   document.getElementById('tmdb-hero-type').textContent=type==='tv'?'TV Series':'Movie';
   document.getElementById('tmdb-hero-desc').textContent=video.description;
-  document.getElementById('tmdb-hero-play').onclick=()=>openPlayer(video);
+  document.getElementById('tmdb-hero-play').onclick=()=>openTmdbDetails(video.tmdb_id,type,video);
+  // Tapping the featured artwork or information opens the same TMDB details panel.
+  const featuredHero=document.getElementById('tmdb-hero');
+  featuredHero.onclick=(event)=>{
+    if(event.target.closest('button,.tmdb-hero-actions,.tmdb-hero-dots'))return;
+    openTmdbDetails(video.tmdb_id,type,video);
+  };
   updateTmdbHeroSaveButton(video);
   document.getElementById('tmdb-hero-save').onclick=()=>{
     let cached=[];try{cached=JSON.parse(localStorage.getItem('starstream_tmdb_saved_v1')||'[]');if(!Array.isArray(cached))cached=[];}catch{}
@@ -2697,30 +3039,54 @@ async function loadTmdbCatalog(){
   await loadAllDiscoveryShelves();
 }
 let ss3CurrentDetail=null;
-async function openTmdbDetails(id,type){
+async function openTmdbDetails(id,type,initialVideo=null){
   ss3CurrentDetail={id:Number(id),type:type==='tv'?'tv':'movie'};
   try{const key='starstream_ss3_history';const h=JSON.parse(localStorage.getItem(key)||'[]');localStorage.setItem(key,JSON.stringify([{...ss3CurrentDetail,at:Date.now()},...h.filter(x=>!(x.id===ss3CurrentDetail.id&&x.type===ss3CurrentDetail.type))].slice(0,40)));}catch(e){}
   const modal=document.getElementById('tmdb-modal');
+  const titleEl=document.getElementById('tmdb-detail-title');
+  const metaEl=document.getElementById('tmdb-detail-meta');
+  const overviewEl=document.getElementById('tmdb-detail-overview');
+  const castEl=document.getElementById('tmdb-detail-cast');
+  const backdropEl=document.getElementById('tmdb-detail-backdrop');
+  const trailer=document.getElementById('tmdb-trailer-btn');
+
+  // Show the details immediately from the TMDB item already loaded in the hero.
+  // The full TMDB request below only enriches the panel with cast and trailer data.
+  if(initialVideo){
+    titleEl.textContent=initialVideo.title||'Untitled';
+    metaEl.textContent=`★ ${Number(initialVideo.rating||0).toFixed(1)}/10  •  ${initialVideo.release_year||''}  •  ${type==='tv'?'TV Series':'Movie'}`;
+    overviewEl.textContent=initialVideo.description||'No description available.';
+    castEl.textContent='';
+    const artwork=initialVideo.tmdb_backdrop_url||initialVideo.tmdb_poster_url||'';
+    backdropEl.style.backgroundImage=artwork?`url("${artwork}")`:'none';
+  }else{
+    titleEl.textContent='';metaEl.textContent='';overviewEl.textContent='';castEl.textContent='';
+    backdropEl.style.backgroundImage='none';
+  }
+  trailer.classList.add('hide');
+  trailer.removeAttribute('href');
   modal.classList.add('open');
-  document.getElementById('tmdb-detail-title').textContent='Loading…';
-  document.getElementById('tmdb-detail-meta').textContent='';
-  document.getElementById('tmdb-detail-overview').textContent='';
-  document.getElementById('tmdb-detail-cast').textContent='';
-  const trailer=document.getElementById('tmdb-trailer-btn');trailer.classList.add('hide');
+
   try{
     const path=type==='tv'?`/tv/${id}`:`/movie/${id}`;
     const data=await tmdbFetch(path+'?append_to_response=videos,credits');
-    const title=tmdbTitle(data,type)||'Untitled';
-    document.getElementById('tmdb-detail-title').textContent=title;
-    document.getElementById('tmdb-detail-meta').textContent=`★ ${Number(data.vote_average||0).toFixed(1)}/10  •  ${tmdbYear(data,type)}  •  ${type==='tv'?'TV Series':'Movie'}`;
-    document.getElementById('tmdb-detail-overview').textContent=data.overview||'No description available.';
-    document.getElementById('tmdb-detail-cast').textContent='Cast: '+((data.credits?.cast||[]).slice(0,5).map(x=>x.name).join(', ')||'Not available');
-    const backdrop=data.backdrop_path?TMDB_IMAGE+'w1280'+data.backdrop_path:(data.poster_path?TMDB_IMAGE+'w500'+data.poster_path:'');
-    document.getElementById('tmdb-detail-backdrop').style.backgroundImage=backdrop?`url("${backdrop}")`:'none';
+    // Do not overwrite a newer title if the user opened another card meanwhile.
+    if(!ss3CurrentDetail||ss3CurrentDetail.id!==Number(id)||ss3CurrentDetail.type!==(type==='tv'?'tv':'movie'))return;
+    const title=tmdbTitle(data,type)||initialVideo?.title||'Untitled';
+    titleEl.textContent=title;
+    metaEl.textContent=`★ ${Number(data.vote_average||initialVideo?.rating||0).toFixed(1)}/10  •  ${tmdbYear(data,type)||initialVideo?.release_year||''}  •  ${type==='tv'?'TV Series':'Movie'}`;
+    overviewEl.textContent=data.overview||initialVideo?.description||'No description available.';
+    castEl.textContent='Cast: '+((data.credits?.cast||[]).slice(0,5).map(x=>x.name).join(', ')||'Not available');
+    const backdrop=data.backdrop_path?TMDB_IMAGE+'w1280'+data.backdrop_path:(data.poster_path?TMDB_IMAGE+'w500'+data.poster_path:(initialVideo?.tmdb_backdrop_url||initialVideo?.tmdb_poster_url||''));
+    backdropEl.style.backgroundImage=backdrop?`url("${backdrop}")`:'none';
     const videos=data.videos?.results||[];
-    const clip=videos.find(v=>v.site==='YouTube'&&v.type==='Trailer')||videos.find(v=>v.site==='YouTube');
+    const clip=videos.find(v=>v.site==='YouTube'&&v.type==='Trailer'&&v.official)||videos.find(v=>v.site==='YouTube'&&v.type==='Trailer')||videos.find(v=>v.site==='YouTube');
     if(clip){trailer.href='https://www.youtube.com/watch?v='+encodeURIComponent(clip.key);trailer.classList.remove('hide');}
-  }catch(error){document.getElementById('tmdb-detail-title').textContent='Unable to load details';document.getElementById('tmdb-detail-overview').textContent=error.message;}
+  }catch(error){
+    // Keep the instantly displayed TMDB summary visible if the enrichment request fails.
+    if(!initialVideo){titleEl.textContent='Unable to load details';overviewEl.textContent=error.message||'Please try again.';}
+    else if(!castEl.textContent)castEl.textContent='Cast information is temporarily unavailable.';
+  }
 }
 function closeTmdbDetails(){document.getElementById('tmdb-modal').classList.remove('open');}
 document.getElementById('ss3-save-title')?.addEventListener('click',()=>{if(!ss3CurrentDetail)return;try{const k='starstream_ss3_watchlist',a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.some(x=>x.id===ss3CurrentDetail.id&&x.type===ss3CurrentDetail.type)){a.unshift({...ss3CurrentDetail,at:Date.now()});localStorage.setItem(k,JSON.stringify(a.slice(0,100)));}const b=document.getElementById('ss3-save-title');b.textContent='✓ Added to My Watchlist';}catch(e){alert('Browser storage is unavailable.');}});
