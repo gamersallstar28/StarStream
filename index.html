@@ -2096,27 +2096,298 @@ body.ss-apple-dialog-active{overflow:hidden}
   #tmdb-modal #tmdb-detail-backdrop{height:180px!important;max-height:180px!important}
   #tmdb-modal #tmdb-trailer-wrap{width:100%!important;aspect-ratio:16/9!important;max-height:none!important}
 }
-
-/* STARSTREAM MOBILE TRAILER HEIGHT MICRO-ADJUSTMENT */
-@media (max-width:600px){
-  #tmdb-modal #tmdb-trailer-wrap{
-    height:130px!important;
-    max-height:130px!important;
-    aspect-ratio:auto!important;
-  }
-  #tmdb-modal #tmdb-trailer-player{
-    height:130px!important;
-    max-height:130px!important;
-  }
-}
-
-/* STARSTREAM: trailer-only header; hide backdrop poster */
-#tmdb-modal #tmdb-detail-backdrop{display:none!important;height:0!important;min-height:0!important;max-height:0!important}
-#tmdb-modal #tmdb-trailer-wrap{display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;max-height:none!important;min-height:0!important;flex:none!important;margin:0!important;border-radius:14px 14px 0 0!important}
-#tmdb-modal #tmdb-trailer-player{display:block;width:100%!important;height:100%!important;max-height:none!important;border:0!important}
-#tmdb-modal .tmdb-detail-content{margin-top:0!important}
 </style>
 
+
+<style id="starstream-more-apple-usability">
+/* Apple-inspired, touch-friendly redesign of the Movies > More panel only. */
+#movie-more-menu{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  padding:20px!important;margin:12px 0 28px!important;
+  border-radius:22px!important;
+  background:rgba(28,28,30,.97)!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05)!important;
+  color:#f5f5f7!important;overflow:hidden;
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+}
+#movie-more-menu .ss3-head{padding:2px 2px 16px!important;gap:5px!important;border-bottom:1px solid rgba(255,255,255,.10)!important}
+#movie-more-menu .ss3-head b{font-size:12px!important;letter-spacing:1.35px!important;color:#0a84ff!important;font-weight:750!important}
+#movie-more-menu .ss3-head small{font-size:14px!important;line-height:1.45!important;color:#a1a1a6!important}
+#movie-more-menu .ss3-feature-intro{padding:17px 2px!important;margin:0!important;background:transparent!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.10)!important;border-radius:0!important}
+#movie-more-menu .ss3-feature-intro>b{display:block;font-size:24px!important;line-height:1.2!important;letter-spacing:-.6px!important;color:#f5f5f7!important;font-weight:720!important}
+#movie-more-menu .ss3-help{display:block;margin:6px 0 0!important;color:#a1a1a6!important;font-size:13px!important;line-height:1.5!important}
+#movie-more-menu .ss3-section{padding:18px 0!important;border-bottom:1px solid rgba(255,255,255,.10)!important}
+#movie-more-menu .ss3-section>b{display:block;margin:0 0 5px!important;color:#f5f5f7!important;font-size:16px!important;font-weight:680!important;letter-spacing:-.2px!important}
+#movie-more-menu .ss3-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;margin-top:14px!important}
+#movie-more-menu .ss3-grid label{display:flex!important;flex-direction:column!important;gap:7px!important;min-width:0!important;color:#b7b7bd!important;font-size:12px!important;font-weight:550!important}
+#movie-more-menu .ss3-grid select{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:48px!important;padding:0 13px!important;border-radius:13px!important;border:1px solid rgba(255,255,255,.13)!important;background:#2c2c2e!important;color:#f5f5f7!important;font:500 14px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif!important;white-space:nowrap!important;text-overflow:ellipsis!important;overflow:hidden!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important}
+#movie-more-menu .ss3-grid select:focus{outline:2px solid #0a84ff!important;outline-offset:2px!important}
+#movie-more-menu .ss3-primary{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:50px!important;margin-top:15px!important;padding:12px 16px!important;border:0!important;border-radius:14px!important;background:#0a84ff!important;color:#fff!important;font-size:15px!important;font-weight:680!important;letter-spacing:-.1px!important;box-shadow:0 5px 15px rgba(10,132,255,.22)!important}
+#movie-more-menu .ss3-primary:active{transform:scale(.985)!important;opacity:.82!important}
+#movie-more-menu .ss3-chips{display:flex!important;flex-direction:column!important;gap:0!important;margin-top:9px!important}
+#movie-more-menu .ss3-chips button{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-width:0!important;min-height:52px!important;padding:12px 5px!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.075)!important;border-radius:0!important;background:transparent!important;color:#f5f5f7!important;text-align:left!important;font-size:15px!important;font-weight:500!important}
+#movie-more-menu .ss3-chips button:last-child{border-bottom:0!important}
+#movie-more-menu .ss3-chips button span{flex:0 0 auto!important;color:#8e8e93!important;font-size:25px!important;font-weight:300!important}
+#movie-more-menu .ss3-chips button:active{opacity:.58!important}
+#movie-more-menu .ss3-foot{padding:15px 2px 3px!important;color:#8e8e93!important;font-size:11px!important;line-height:1.5!important}
+#movie-more-menu .ss3-close{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;min-height:46px!important;margin-top:15px!important;padding:10px 14px!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:14px!important;background:#3a3a3c!important;color:#f5f5f7!important;font-size:14px!important;font-weight:620!important}
+#movie-more-menu button:focus-visible{outline:2px solid #0a84ff!important;outline-offset:3px!important}
+body[data-more-theme="light"] #movie-more-menu{background:rgba(242,242,247,.98)!important;color:#1c1c1e!important;border-color:rgba(60,60,67,.16)!important}
+body[data-more-theme="light"] #movie-more-menu .ss3-feature-intro>b,body[data-more-theme="light"] #movie-more-menu .ss3-section>b,body[data-more-theme="light"] #movie-more-menu .ss3-chips button{color:#1c1c1e!important}
+body[data-more-theme="light"] #movie-more-menu .ss3-grid select{background:#fff!important;color:#1c1c1e!important;border-color:#d1d1d6!important}
+body[data-more-theme="light"] #movie-more-menu .ss3-close{background:#e5e5ea!important;color:#1c1c1e!important;border-color:#d1d1d6!important}
+@media(max-width:560px){
+  #movie-more-menu{padding:17px!important;border-radius:20px!important;margin-bottom:32px!important}
+  #movie-more-menu .ss3-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  #movie-more-menu .ss3-grid select{min-height:50px!important;font-size:15px!important}
+  #movie-more-menu .ss3-feature-intro>b{font-size:22px!important}
+  #movie-more-menu .ss3-section{padding:16px 0!important}
+}
+@media(prefers-reduced-motion:reduce){#movie-more-menu *{transition:none!important}}
+
+/* EXTRA MORE FEATURES — quick picks and recommendation reset */
+#movie-more-menu .ss3-quick-picks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:13px!important}
+#movie-more-menu .ss3-quick-picks button{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;min-height:54px!important;padding:11px 12px!important;border:1px solid rgba(255,255,255,.11)!important;border-radius:14px!important;background:rgba(120,120,128,.13)!important;color:#f5f5f7!important;text-align:left!important;font:600 13px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif!important}
+#movie-more-menu .ss3-quick-picks button span{display:grid!important;place-items:center!important;flex:0 0 28px!important;width:28px!important;height:28px!important;border-radius:9px!important;background:rgba(10,132,255,.16)!important;color:#64aaff!important;font-size:17px!important}
+#movie-more-menu .ss3-quick-picks button:active{transform:scale(.98)!important;background:rgba(120,120,128,.25)!important}
+#movie-more-menu .ss3-recommend-actions{display:flex!important;flex-direction:column!important;gap:8px!important}
+#movie-more-menu .ss3-recommend-actions .ss3-primary{margin-top:15px!important}
+#movie-more-menu .ss3-reset{min-height:38px!important;padding:8px 12px!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:11px!important;background:transparent!important;color:#a1a1a6!important;font-size:13px!important;font-weight:550!important}
+#movie-more-menu .ss3-reset:active{background:rgba(120,120,128,.15)!important}
+body[data-more-theme="light"] #movie-more-menu .ss3-quick-picks button{background:rgba(120,120,128,.08)!important;color:#1c1c1e!important;border-color:rgba(60,60,67,.16)!important}
+body[data-more-theme="light"] #movie-more-menu .ss3-reset{color:#6e6e73!important;border-color:#d1d1d6!important}
+@media(max-width:380px){#movie-more-menu .ss3-quick-picks{grid-template-columns:minmax(0,1fr)!important}}
+
+
+/* =========================================================
+   STARSTREAM — Apple-inspired Movies discovery refresh
+   Scoped to the Movies/Series browse page; functionality unchanged.
+   ========================================================= */
+#view-all{
+  --movies-accent:#f5f5f7;
+  --movies-muted:#a1a1aa;
+  --movies-line:rgba(255,255,255,.105);
+  --movies-glass:rgba(255,255,255,.045);
+  padding:clamp(30px,5vw,58px) clamp(20px,4vw,46px) 42px;
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(255,255,255,.075),transparent 48%),
+    transparent;
+}
+#view-all .page-title{
+  font-size:clamp(36px,7vw,54px);
+  line-height:1.04;
+  letter-spacing:-1.9px;
+  font-weight:760;
+  margin:0 0 10px;
+  color:#f5f5f7;
+}
+#view-all .all-subtitle{
+  color:#a1a1aa;
+  font-size:clamp(15px,2.3vw,18px);
+  line-height:1.55;
+  max-width:590px;
+  margin:0 0 28px;
+}
+#view-all .genre-picker{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:11px;
+  margin:22px 0 22px;
+}
+#view-all .genre-button,
+#view-all .genre-action{
+  position:relative;
+  min-height:68px;
+  padding:13px 12px;
+  gap:10px;
+  border:1px solid var(--movies-line);
+  border-radius:17px;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  color:#f5f5f7;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 8px 22px rgba(0,0,0,.13);
+  font-size:clamp(13px,1.8vw,16px);
+  font-weight:570;
+  letter-spacing:-.15px;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+#view-all .genre-button .genre-emoji{
+  font-size:20px;
+  filter:saturate(.82);
+}
+#view-all .genre-button:hover,
+#view-all .genre-action:hover{
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045));
+  border-color:rgba(255,255,255,.22);
+  transform:translateY(-2px);
+}
+#view-all .genre-button:focus-visible,
+#view-all .genre-action:focus-visible{
+  outline:2px solid #f5f5f7;
+  outline-offset:3px;
+}
+#view-all .genre-button.active{
+  color:#fff;
+  border-color:rgba(255,255,255,.72);
+  background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.075));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 8px 24px rgba(0,0,0,.2);
+}
+#view-all .genre-button.wide{grid-column:span 3}
+#view-all .genre-actions{
+  gap:11px;
+  margin-top:1px;
+}
+#view-all .genre-action{
+  min-height:58px;
+  border-radius:16px;
+  font-size:15px;
+  background:rgba(255,255,255,.045);
+}
+#view-all .genre-action svg{
+  width:18px;height:18px;opacity:.82;
+}
+#view-all .genre-action.more{
+  color:#fff;
+  border-color:rgba(255,255,255,.15);
+  background:linear-gradient(135deg,#333338,#202024);
+}
+#view-all .genre-action.more:hover{
+  background:linear-gradient(135deg,#414147,#29292f);
+  border-color:rgba(255,255,255,.25);
+}
+#view-all .movie-more-menu{
+  padding:18px;
+  margin:0 0 20px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(35,35,40,.96),rgba(19,19,23,.97));
+  box-shadow:0 18px 48px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);
+}
+#view-all .ss3-head b{color:#f5f5f7;letter-spacing:1.1px;font-size:12px}
+#view-all .ss3-head small,
+#view-all .ss3-help,
+#view-all .ss3-foot{color:#a1a1aa}
+#view-all .ss3-section{border-color:rgba(255,255,255,.09)}
+#view-all .ss3-feature-intro{
+  background:rgba(255,255,255,.055);
+  border-color:rgba(255,255,255,.11);
+  border-radius:13px;
+}
+#view-all .ss3-feature-intro>b{color:#fff!important}
+#view-all .ss3-chips button,
+#view-all .ss3-grid button,
+#view-all .ss3-inline button,
+#view-all .ss3-grid select,
+#view-all .ss3-grid input,
+#view-all .ss3-inline input{
+  background:rgba(255,255,255,.065);
+  border:1px solid rgba(255,255,255,.12);
+  color:#f5f5f7;
+  border-radius:10px;
+}
+#view-all .ss3-primary{
+  background:#f5f5f7;
+  color:#111114;
+  border-radius:11px;
+  font-weight:700;
+}
+#view-all .ss3-secondary,
+#view-all .ss3-save-title{
+  border-radius:10px;
+}
+#view-all .ss3-close{
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:11px;
+  background:rgba(255,255,255,.06);
+}
+#view-all .movie-results-head{
+  margin:28px 0 18px;
+  padding-top:19px;
+  border-top:1px solid rgba(255,255,255,.09);
+  color:#a1a1aa;
+  font-size:14px;
+}
+#view-all .movie-results-head b{
+  color:#f5f5f7;
+  font-size:23px;
+  font-weight:650;
+}
+#view-all #all-grid{gap:22px 15px}
+@media(max-width:600px){
+  #view-all{padding:30px 18px 34px}
+  #view-all .page-title{font-size:39px;letter-spacing:-1.45px}
+  #view-all .all-subtitle{font-size:15px;margin-bottom:22px}
+  #view-all .genre-picker{gap:8px;margin:18px 0 17px}
+  #view-all .genre-button{
+    min-height:62px;
+    padding:10px 6px;
+    gap:7px;
+    border-radius:15px;
+    font-size:12px;
+  }
+  #view-all .genre-button .genre-emoji{font-size:18px}
+  #view-all .genre-button.wide{grid-column:span 3}
+  #view-all .genre-actions{gap:8px}
+  #view-all .genre-action{min-height:55px;padding:10px 8px;font-size:14px;border-radius:14px}
+  #view-all .movie-more-menu{padding:14px;border-radius:17px}
+  #view-all .movie-results-head{margin-top:23px;padding-top:16px}
+}
+@media(max-width:360px){
+  #view-all{padding-left:14px;padding-right:14px}
+  #view-all .genre-picker{gap:6px}
+  #view-all .genre-button{font-size:11px;gap:5px;padding-left:4px;padding-right:4px}
+  #view-all .genre-button .genre-emoji{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  #view-all .genre-button,#view-all .genre-action{transition:none}
+}
+
+/* Compact Apple-style Movies panel: tighter spacing and smaller controls. */
+#view-all{padding:22px 22px 28px}
+#view-all .page-title{font-size:clamp(30px,5vw,42px);letter-spacing:-1.35px;margin-bottom:7px}
+#view-all .all-subtitle{font-size:14px;line-height:1.42;margin-bottom:15px;max-width:520px}
+#view-all .genre-picker{gap:7px;margin:13px 0 13px}
+#view-all .genre-button{
+  min-height:48px;padding:7px 7px;gap:7px;border-radius:12px;
+  font-size:12px;line-height:1.1
+}
+#view-all .genre-button .genre-emoji{font-size:16px}
+#view-all .genre-actions{gap:7px;margin-top:0}
+#view-all .genre-action{min-height:44px;padding:7px 8px;border-radius:12px;font-size:13px}
+#view-all .genre-action svg{width:16px;height:16px}
+#view-all .movie-more-menu{padding:13px;margin-bottom:14px;border-radius:15px}
+#view-all .movie-results-head{margin:18px 0 13px;padding-top:13px;font-size:13px}
+#view-all .movie-results-head b{font-size:20px}
+#view-all #all-grid{gap:16px 12px}
+@media(max-width:600px){
+  #view-all{padding:20px 15px 24px}
+  #view-all .page-title{font-size:32px;letter-spacing:-1.1px}
+  #view-all .all-subtitle{font-size:13px;line-height:1.4;margin-bottom:12px}
+  #view-all .genre-picker{gap:6px;margin:11px 0 11px}
+  #view-all .genre-button{min-height:43px;padding:6px 4px;gap:5px;border-radius:10px;font-size:11px}
+  #view-all .genre-button .genre-emoji{font-size:15px}
+  #view-all .genre-action{min-height:40px;padding:6px 7px;font-size:12px;border-radius:10px}
+  #view-all .movie-more-menu{padding:11px;border-radius:13px}
+  #view-all .movie-results-head{margin-top:15px;padding-top:11px}
+}
+@media(max-width:360px){
+  #view-all{padding-left:12px;padding-right:12px}
+  #view-all .genre-picker{gap:5px}
+  #view-all .genre-button{font-size:10px;gap:4px}
+}
+
+</style>
+
+<style id="ss-compact-expand-more-buttons">
+/* Compact sizing for the Movies Expand and More action buttons only */
+#view-movies .genre-actions{gap:7px;margin-top:8px}
+#view-movies .genre-actions .genre-action{min-height:36px;height:36px;padding:5px 10px;gap:6px;border-width:1px;border-radius:10px;font-size:12px;font-weight:600;line-height:1}
+#view-movies .genre-actions .genre-action svg{width:14px;height:14px;flex:0 0 14px;stroke-width:2}
+@media(max-width:600px){
+  #view-movies .genre-actions{gap:6px}
+  #view-movies .genre-actions .genre-action{min-height:33px;height:33px;padding:4px 8px;gap:5px;border-radius:9px;font-size:11px}
+  #view-movies .genre-actions .genre-action svg{width:13px;height:13px;flex-basis:13px}
+}
+</style>
 </head>
 <body>
 <header aria-hidden="true"></header>
@@ -2211,8 +2482,14 @@ body.ss-apple-dialog-active{overflow:hidden}
       <label>Movie era<select id="ss3-match-era"><option value="">Any year</option><option value="2021">2021–now</option><option value="2010">2010–2020</option><option value="2000">2000–2009</option><option value="1900">Classics before 2000</option></select></label>
       <label>Quality bar<select id="ss3-match-rating"><option value="0">Surprise me</option><option value="6">At least 6/10</option><option value="7">At least 7/10</option><option value="8">At least 8/10</option></select></label>
     </div>
-    <button class="ss3-primary" id="ss3-match-go" type="button">Show recommendations</button>
+    <div class="ss3-recommend-actions"><button class="ss3-primary" id="ss3-match-go" type="button">Show recommendations</button><button class="ss3-reset" id="ss3-match-reset" type="button">Reset filters</button></div>
   </div>
+  <div class="ss3-section"><b>Quick picks</b><small class="ss3-help">One tap to find a movie for the moment.</small><div class="ss3-quick-picks">
+    <button type="button" data-ss3-discover="16,10751" data-ss3-pick="Family Night"><span aria-hidden="true">✦</span><b>Family night</b></button>
+    <button type="button" data-ss3-discover="10749,35" data-ss3-pick="Date Night"><span aria-hidden="true">♡</span><b>Date night</b></button>
+    <button type="button" data-ss3-discover="28,12" data-ss3-pick="Action & Adventure"><span aria-hidden="true">⚡</span><b>Action</b></button>
+    <button type="button" data-ss3-discover="878,9648" data-ss3-pick="Sci-Fi & Mystery"><span aria-hidden="true">✧</span><b>Sci-fi & mystery</b></button>
+  </div></div>
   <div class="ss3-section"><b>Browse collections</b><small class="ss3-help">Explore popular movie collections.</small><div class="ss3-chips"><button data-ss3-endpoint="/trending/movie/day" data-ss3-label="Trending Today">Trending now <span aria-hidden="true">›</span></button><button data-ss3-endpoint="/movie/top_rated" data-ss3-label="Top Rated">Top rated <span aria-hidden="true">›</span></button><button data-ss3-endpoint="/movie/upcoming" data-ss3-label="Upcoming">Coming soon <span aria-hidden="true">›</span></button></div></div>
   <div class="ss3-section"><b>My movies</b><small class="ss3-help">Your saved titles and personal recommendations.</small><div class="ss3-chips"><button id="ss3-watchlist">My List <span aria-hidden="true">›</span></button><button id="ss3-history">Recently watched <span aria-hidden="true">›</span></button><button id="ss3-for-you">Recommended for you <span aria-hidden="true">›</span></button><button id="ss3-surprise">Surprise me <span aria-hidden="true">›</span></button></div></div>
   <div class="ss3-foot">Your list and viewing history are saved on this device.</div>
@@ -2649,6 +2926,16 @@ function setupMovieGenrePicker(){
   }));
   const ss3Show=(endpoint,label)=>{loadMovieBrowse(endpoint,label);document.getElementById('movie-more-menu').classList.add('hide');};
   const ss3Val=id=>document.getElementById(id)?.value??'';
+  document.getElementById('ss3-match-reset')?.addEventListener('click',()=>{
+    const defaults={'ss3-match-mood':'28,12','ss3-match-runtime':'','ss3-match-era':'','ss3-match-rating':'0'};
+    Object.entries(defaults).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value;});
+  });
+  document.querySelectorAll('[data-ss3-discover]').forEach(button=>button.addEventListener('click',()=>{
+    const genres=button.dataset.ss3Discover;
+    const label=button.dataset.ss3Pick||'Quick Pick';
+    const query=new URLSearchParams({with_genres:genres,sort_by:'popularity.desc',include_adult:'false'});
+    ss3Show('/discover/movie?'+query.toString(),label);
+  }));
   document.getElementById('ss3-match-go')?.addEventListener('click',()=>{
     const q=new URLSearchParams({with_genres:ss3Val('ss3-match-mood')||'28,12',sort_by:'popularity.desc',include_adult:'false'});
     const runtime=Number(ss3Val('ss3-match-runtime')),era=ss3Val('ss3-match-era'),rating=Number(ss3Val('ss3-match-rating'));
@@ -2659,8 +2946,81 @@ function setupMovieGenrePicker(){
   document.querySelectorAll('[data-ss3-endpoint]').forEach(b=>b.addEventListener('click',()=>ss3Show(b.dataset.ss3Endpoint,b.dataset.ss3Label)));
   document.getElementById('ss3-watchlist')?.addEventListener('click',()=>ss3List('starstream_ss3_watchlist','My Watchlist'));
   document.getElementById('ss3-history')?.addEventListener('click',()=>ss3List('starstream_ss3_history','Recently Viewed'));
+  document.getElementById('ss3-surprise')?.addEventListener('click',ss3SurpriseMe);
   document.getElementById('ss3-for-you')?.addEventListener('click',async()=>{let h=[];try{h=JSON.parse(localStorage.getItem('starstream_ss3_history')||'[]')}catch(e){}if(!h.length){document.getElementById('all-grid').innerHTML='<p class="empty">Open a few movie details first to build your personalized recommendations.</p>';document.getElementById('movie-results-label').textContent='For You';document.getElementById('movie-results-count').textContent='0';return;}try{const d=await tmdbFetch('/'+(h[0].type==='tv'?'tv':'movie')+'/'+h[0].id+'/recommendations');const a=(d.results||[]).filter(x=>x.poster_path);document.getElementById('movie-results-label').textContent='Recommended For You';document.getElementById('movie-results-count').textContent=d.total_results||a.length;document.getElementById('all-grid').innerHTML=a.map(x=>tmdbCard(x,h[0].type)).join('')||'<p class="empty">No recommendations found.</p>';}catch(e){document.getElementById('all-grid').innerHTML='<p class="empty">Recommendations unavailable.</p>';}document.getElementById('movie-more-menu').classList.add('hide');});
 }
+
+async function ss3List(storageKey,label){
+  const grid=document.getElementById('all-grid');
+  const heading=document.getElementById('movie-results-label');
+  const count=document.getElementById('movie-results-count');
+  if(!grid||!heading||!count)return;
+  const token=++movieBrowseToken;
+  document.getElementById('movie-more-menu')?.classList.add('hide');
+  heading.textContent=label;
+  count.textContent='…';
+  grid.innerHTML='<p class="empty">Loading your titles…</p>';
+  let entries=[];
+  try{
+    const raw=JSON.parse(localStorage.getItem(storageKey)||'[]');
+    if(Array.isArray(raw))entries=raw;
+  }catch(e){entries=[];}
+  if(storageKey==='starstream_ss3_watchlist'){
+    try{
+      const legacy=JSON.parse(localStorage.getItem('starstream_tmdb_saved_v1')||'[]');
+      if(Array.isArray(legacy))entries=[...entries,...legacy];
+    }catch(e){}
+    try{
+      const ids=JSON.parse(localStorage.getItem('StarStream_myList_v1')||'[]');
+      if(Array.isArray(ids))entries=[...entries,...ids.map(id=>({id,type:'movie'}))];
+    }catch(e){}
+  }
+  const unique=new Map();
+  entries.forEach(item=>{
+    if(!item)return;
+    const id=typeof item==='object'?item.id:item;
+    const type=typeof item==='object'?(item.type||item.media_type||'movie'):'movie';
+    if(id!=null)unique.set(`${type}:${id}`,{item,id,type:type==='tv'?'tv':'movie'});
+  });
+  const cards=[];
+  for(const {item,id,type} of unique.values()){
+    if(token!==movieBrowseToken)return;
+    try{
+      let data=(typeof item==='object'&&(item.poster_path||item.title||item.name))?item:await tmdbFetch(`/${type}/${id}`);
+      if(!data.poster_path && data.id!=null)data=await tmdbFetch(`/${type}/${id}`);
+      if(data&&data.id!=null)cards.push(tmdbCard(data,type));
+    }catch(e){}
+  }
+  if(token!==movieBrowseToken)return;
+  count.textContent=String(cards.length);
+  grid.innerHTML=cards.length?cards.join(''):`<p class="empty">${storageKey==='starstream_ss3_history'?'No recently watched titles yet. Open a movie or series to build your history.':'Your list is empty. Open a title and tap “Add to My List” to save it here.'}</p>`;
+}
+async function ss3SurpriseMe(){
+  const grid=document.getElementById('all-grid');
+  const heading=document.getElementById('movie-results-label');
+  const count=document.getElementById('movie-results-count');
+  if(!grid||!heading||!count)return;
+  const token=++movieBrowseToken;
+  document.getElementById('movie-more-menu')?.classList.add('hide');
+  heading.textContent='Surprise Me';
+  count.textContent='…';
+  grid.innerHTML='<p class="empty">Finding a movie for you…</p>';
+  try{
+    const page=1+Math.floor(Math.random()*5);
+    const data=await tmdbFetch(`/movie/popular?page=${page}`);
+    if(token!==movieBrowseToken)return;
+    const choices=(data.results||[]).filter(x=>x&&x.id&&x.poster_path);
+    if(!choices.length)throw new Error('No titles returned');
+    const pick=choices[Math.floor(Math.random()*choices.length)];
+    count.textContent='1';
+    grid.innerHTML=tmdbCard(pick,'movie');
+  }catch(e){
+    if(token!==movieBrowseToken)return;
+    count.textContent='—';
+    grid.innerHTML='<p class="empty">Could not find a surprise movie. Please try again.</p>';
+  }
+}
+
 async function loadMovieBrowse(endpoint,label){
   const token=++movieBrowseToken;
   const grid=document.getElementById('all-grid');
