@@ -2026,6 +2026,31 @@ input[type=checkbox],input[type=radio]{accent-color:#30d158}
 @media(prefers-reduced-motion:reduce){.ss-apple-select-menu,.ss-select-scrim,button{transition:none!important}}
 </style>
 
+
+<style id="ss-apple-library-dialog-style">
+#view-more [data-create-custom-list]{border:1px solid rgba(255,255,255,.12)!important;border-radius:17px!important;background:rgba(255,255,255,.055)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:background .18s ease,transform .18s ease}
+#view-more [data-create-custom-list] .library-icon{background:rgba(48,209,88,.16)!important;color:#30d158!important;border-radius:14px!important}
+#view-more [data-create-custom-list]:active{transform:scale(.985);background:rgba(255,255,255,.11)!important}
+#view-more .custom-collection-delete{align-self:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-height:42px!important;margin:0 10px 0 4px!important;border:1px solid rgba(255,69,58,.22)!important;border-radius:13px!important;background:rgba(255,69,58,.12)!important;color:#ff6961!important}
+#view-more .custom-collection-delete svg{width:17px!important;height:17px!important}
+#view-more .custom-collection-delete:active{background:rgba(255,69,58,.24)!important}
+.ss-apple-dialog-backdrop{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:22px;background:rgba(0,0,0,.48);-webkit-backdrop-filter:blur(18px) saturate(135%);backdrop-filter:blur(18px) saturate(135%);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease;}
+.ss-apple-dialog-backdrop.is-open{opacity:1;visibility:visible}
+.ss-apple-dialog{width:min(100%,390px);padding:23px 21px 18px;border:1px solid rgba(255,255,255,.15);border-radius:27px;background:rgba(39,39,43,.91);color:#f5f5f7;box-shadow:0 24px 80px rgba(0,0,0,.48);-webkit-backdrop-filter:blur(32px) saturate(150%);backdrop-filter:blur(32px) saturate(150%);transform:translateY(8px) scale(.98);transition:transform .2s ease;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+.ss-apple-dialog-backdrop.is-open .ss-apple-dialog{transform:translateY(0) scale(1)}
+.ss-apple-dialog h3{margin:0 0 9px;font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.35px;text-align:center}
+.ss-apple-dialog p{margin:0 0 18px;color:rgba(245,245,247,.78);font-size:15px;line-height:1.45;text-align:center;overflow-wrap:anywhere}
+.ss-apple-dialog input{display:block;width:100%;height:48px;margin:0 0 18px;padding:0 14px;border:1px solid rgba(255,255,255,.18);border-radius:13px;outline:none;background:rgba(0,0,0,.22);color:#fff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-sizing:border-box}
+.ss-apple-dialog input:focus{border-color:#69a9ff;box-shadow:0 0 0 3px rgba(10,132,255,.2)}
+.ss-apple-dialog-actions{display:flex;gap:10px;margin-top:4px}
+.ss-apple-dialog-actions button{flex:1;min-width:0;min-height:46px;border:0;border-radius:14px;background:rgba(255,255,255,.13);color:#fff;font-size:16px;font-weight:650;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ss-apple-dialog-actions button.primary{background:#f2f2f7;color:#171719}
+.ss-apple-dialog-actions button.danger{background:#ff453a;color:#fff}
+.ss-apple-dialog-actions button:active{transform:scale(.97);filter:brightness(.92)}
+@media(prefers-reduced-motion:reduce){.ss-apple-dialog-backdrop,.ss-apple-dialog{transition:none}}
+body.ss-apple-dialog-active{overflow:hidden}
+</style>
+
 </head>
 <body>
 <header aria-hidden="true"></header>
@@ -3346,18 +3371,18 @@ function renderCustomLists(){
    </button>
   </div>`).join('')+'</div>':'';
  wrap.querySelectorAll('[data-custom-list]').forEach(b=>b.addEventListener('click',()=>openMoreList('custom:'+b.dataset.customList)));
- wrap.querySelectorAll('[data-delete-custom-list]').forEach(b=>b.addEventListener('click',e=>{
+ wrap.querySelectorAll('[data-delete-custom-list]').forEach(b=>b.addEventListener('click',async e=>{
   e.preventDefault();e.stopPropagation();
   const index=Number(b.dataset.deleteCustomList), current=moreRead(CUSTOM_LISTS_KEY,[]), item=current[index];
   if(!item)return;
-  const ok=confirm(`Delete the collection “${item.name}”? This will remove the collection and its saved titles from this list. This action cannot be undone.`);
+  const ok=await window.ssAppleDialog({title:'Delete List?',message:`Delete “${item.name}”? This removes the collection and its saved titles from this list. This action cannot be undone.`,confirmText:'Delete',danger:true});
   if(!ok)return;
   current.splice(index,1);
-  if(!moreWrite(CUSTOM_LISTS_KEY,current)){alert('Could not delete this collection. Check browser storage.');return;}
+  if(!moreWrite(CUSTOM_LISTS_KEY,current)){await window.ssAppleDialog({title:'Unable to Delete',message:'Could not delete this collection. Check browser storage.',confirmText:'OK',cancelText:''});return;}
   renderCustomLists();
  }));
 }
-function createCustomList(){const n=prompt('Name your new list:');if(!n||!n.trim())return;const lists=moreRead(CUSTOM_LISTS_KEY,[]);if(lists.some(x=>String(x.name).toLowerCase()===n.trim().toLowerCase())){alert('A list with that name already exists.');return;}lists.push({name:n.trim().slice(0,40),items:[]});if(!moreWrite(CUSTOM_LISTS_KEY,lists)){alert('Could not save your list. Check browser storage.');return;}renderCustomLists();alert(`“${n.trim()}” was created. Open it from Your Collections.`);}
+async function createCustomList(){const n=await window.ssAppleDialog({title:'Create List',message:'Give your new collection a name.',input:true,placeholder:'e.g. Weekend Movies',confirmText:'Create'});if(!n||!String(n).trim())return;const name=String(n).trim().slice(0,40);const lists=moreRead(CUSTOM_LISTS_KEY,[]);if(lists.some(x=>String(x.name).toLowerCase()===name.toLowerCase())){await window.ssAppleDialog({title:'List Already Exists',message:'A list with that name already exists. Choose a different name.',confirmText:'OK',cancelText:''});return;}lists.push({name,items:[]});if(!moreWrite(CUSTOM_LISTS_KEY,lists)){await window.ssAppleDialog({title:'Unable to Save',message:'Could not save your list. Check browser storage.',confirmText:'OK',cancelText:''});return;}renderCustomLists();await window.ssAppleDialog({title:'List Created',message:`“${name}” was created. Open it from Your Collections.`,confirmText:'Done',cancelText:''});}
 document.querySelectorAll('.more-tab').forEach(b=>b.addEventListener('click',()=>showMoreTab(b.dataset.moreTab)));
 // Delegate Library shortcuts from BOTH Library and Settings. Settings shortcuts
 // must switch panels first because the list-results container lives in Library.
@@ -3371,7 +3396,7 @@ document.getElementById('view-more')?.addEventListener('click',async e=>{
  if(e.target.closest('[data-more-settings]')){e.preventDefault();showMoreTab('settings');return;}
 });
 document.getElementById('library-back')?.addEventListener('click',()=>document.getElementById('library-results').classList.add('hide'));
-document.getElementById('library-grid')?.addEventListener('click',async e=>{const button=e.target.closest('[data-delete-collection-item]');if(!button)return;e.preventDefault();e.stopPropagation();const index=Number(button.dataset.deleteCollectionItem);const title=document.getElementById('library-list-title')?.textContent||'this collection';if(!Number.isInteger(index)||index<0)return;const lists=moreRead(CUSTOM_LISTS_KEY,[]);const list=lists.find(x=>String(x.name)===title);if(!list||!Array.isArray(list.items)||index>=list.items.length)return;const ok=confirm(`Remove this movie or video from “${list.name}”? The title will only be removed from this collection.`);if(!ok)return;list.items.splice(index,1);if(!moreWrite(CUSTOM_LISTS_KEY,lists)){alert('Could not update this collection. Check browser storage.');return;}renderCustomLists();await openMoreList(`custom:${lists.indexOf(list)}`);});
+document.getElementById('library-grid')?.addEventListener('click',async e=>{const button=e.target.closest('[data-delete-collection-item]');if(!button)return;e.preventDefault();e.stopPropagation();const index=Number(button.dataset.deleteCollectionItem);const title=document.getElementById('library-list-title')?.textContent||'this collection';if(!Number.isInteger(index)||index<0)return;const lists=moreRead(CUSTOM_LISTS_KEY,[]);const list=lists.find(x=>String(x.name)===title);if(!list||!Array.isArray(list.items)||index>=list.items.length)return;const ok=await window.ssAppleDialog({title:'Remove from List?',message:`Remove this title from “${list.name}”? It will only be removed from this collection.`,confirmText:'Remove',danger:true});if(!ok)return;list.items.splice(index,1);if(!moreWrite(CUSTOM_LISTS_KEY,lists)){await window.ssAppleDialog({title:'Unable to Update',message:'Could not update this collection. Check browser storage.',confirmText:'OK',cancelText:''});return;}renderCustomLists();await openMoreList(`custom:${lists.indexOf(list)}`);});
 let libFilter='all';document.querySelectorAll('[data-library-filter]').forEach(b=>b.addEventListener('click',()=>{libFilter=b.dataset.libraryFilter;document.querySelectorAll('[data-library-filter]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('library-search').dispatchEvent(new Event('input'))}));
 document.getElementById('library-search')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),box=document.getElementById('library-search-results');if(!q){box.classList.add('hide');return}box.classList.remove('hide');document.getElementById('library-results').classList.add('hide');const a=moreTitles().filter(v=>String(v.title||'').toLowerCase().includes(q)&&(libFilter==='all'||(libFilter==='movies'?!v.is_series&&!/tv|series/i.test(v.type||''):/tv|series/i.test(v.type||'')||v.is_series)));renderLibraryItems(a,'library-search-grid');});
 window.addEventListener('storage',e=>{if([MORE_FAVORITES_KEY,'starstream_ss3_watchlist','starstream_ss3_history',CUSTOM_LISTS_KEY].includes(e.key))refreshLibraryCounts()});
@@ -3859,6 +3884,33 @@ document.addEventListener('DOMContentLoaded',()=>{starstreamObserveDynamicUi();c
  window.addEventListener('resize',function(){if(active)position(active);});window.addEventListener('scroll',function(){if(active)position(active);},true);
  function init(){scan(document);if('MutationObserver'in window){observer=new MutationObserver(function(records){records.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});});});observer.observe(document.documentElement,{childList:true,subtree:true});}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
+
+<script id="ss-apple-library-dialog">
+(function(){
+  if(window.ssAppleDialog)return;
+  window.ssAppleDialog=function(opts){
+    opts=opts||{};
+    return new Promise(function(resolve){
+      var backdrop=document.createElement('div');backdrop.className='ss-apple-dialog-backdrop';backdrop.setAttribute('role','presentation');
+      var panel=document.createElement('section');panel.className='ss-apple-dialog';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');
+      var title=document.createElement('h3');title.textContent=opts.title||'StarStream';
+      var message=document.createElement('p');message.textContent=opts.message||'';
+      panel.append(title,message);
+      var input=null;
+      if(opts.input){input=document.createElement('input');input.type='text';input.maxLength=40;input.placeholder=opts.placeholder||'List name';input.autocomplete='off';input.setAttribute('aria-label','List name');panel.append(input);}
+      var actions=document.createElement('div');actions.className='ss-apple-dialog-actions';
+      var cancel=null;
+      function finish(value){backdrop.classList.remove('is-open');document.body.classList.remove('ss-apple-dialog-active');setTimeout(function(){backdrop.remove();},210);document.removeEventListener('keydown',onKey);resolve(value);}
+      function onKey(e){if(e.key==='Escape'){e.preventDefault();finish(null);}else if(e.key==='Enter'&&input){e.preventDefault();confirm.click();}}
+      if(opts.cancelText!== ''){cancel=document.createElement('button');cancel.type='button';cancel.textContent=opts.cancelText||'Cancel';cancel.addEventListener('click',function(){finish(null);});actions.append(cancel);}
+      var confirm=document.createElement('button');confirm.type='button';confirm.className=opts.danger?'danger':'primary';confirm.textContent=opts.confirmText||'OK';confirm.addEventListener('click',function(){if(input&&!input.value.trim()){input.focus();input.setCustomValidity('Please enter a list name.');input.reportValidity();input.addEventListener('input',function(){input.setCustomValidity('');},{once:true});return;}finish(input?input.value:null);});actions.append(confirm);panel.append(actions);backdrop.append(panel);document.body.append(backdrop);document.body.classList.add('ss-apple-dialog-active');
+      backdrop.addEventListener('click',function(e){if(e.target===backdrop)finish(null);});document.addEventListener('keydown',onKey);
+      requestAnimationFrame(function(){backdrop.classList.add('is-open');if(input)input.focus();else confirm.focus();});
+    });
+  };
 })();
 </script>
 
