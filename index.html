@@ -2,6 +2,7 @@
 
 <html lang="en">
 <head>
+<!-- STARSTREAM BUILD: INLINE-TRAILER-DESCRIPTION-20261203 -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#09090b" name="theme-color"/>
@@ -2078,6 +2079,42 @@ body.ss-apple-dialog-active{overflow:hidden}
   0%,100% { filter:drop-shadow(0 0 2px rgba(50,190,255,.4)); }
   50% { filter:drop-shadow(0 0 5px rgba(75,210,255,.9)); }
 }
+
+/* STARSTREAM INLINE TRAILER FIX v2026-12-03: compact artwork, inline player, visible details */
+@media(max-width:700px){
+  #tmdb-modal.tmdb-modal{align-items:flex-start!important;padding:8px!important;overflow-y:auto!important}
+  #tmdb-modal .tmdb-modal-box{width:100%!important;max-width:100%!important;max-height:calc(100dvh - 16px)!important;height:auto!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+  #tmdb-modal #tmdb-detail-backdrop{height:112px!important;max-height:112px!important;min-height:112px!important}
+  #tmdb-modal #tmdb-trailer-wrap{display:block!important;position:relative!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;max-height:none!important;min-height:0!important;flex:none!important;overflow:hidden!important}
+  #tmdb-modal #tmdb-trailer-player{display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;border:0!important}
+  #tmdb-modal .tmdb-detail-content{position:relative!important;padding:12px 16px 24px!important;margin:0!important}
+  #tmdb-modal #tmdb-detail-title{font-size:21px!important}
+  #tmdb-modal #tmdb-detail-overview,#tmdb-modal #tmdb-detail-cast{display:block!important;white-space:normal!important;overflow:visible!important}
+}
+@media(min-width:701px){
+  #tmdb-modal .tmdb-modal-box{max-height:90vh!important;overflow-y:auto!important}
+  #tmdb-modal #tmdb-detail-backdrop{height:180px!important;max-height:180px!important}
+  #tmdb-modal #tmdb-trailer-wrap{width:100%!important;aspect-ratio:16/9!important;max-height:none!important}
+}
+
+/* STARSTREAM MOBILE TRAILER HEIGHT MICRO-ADJUSTMENT */
+@media (max-width:600px){
+  #tmdb-modal #tmdb-trailer-wrap{
+    height:130px!important;
+    max-height:130px!important;
+    aspect-ratio:auto!important;
+  }
+  #tmdb-modal #tmdb-trailer-player{
+    height:130px!important;
+    max-height:130px!important;
+  }
+}
+
+/* STARSTREAM: trailer-only header; hide backdrop poster */
+#tmdb-modal #tmdb-detail-backdrop{display:none!important;height:0!important;min-height:0!important;max-height:0!important}
+#tmdb-modal #tmdb-trailer-wrap{display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;max-height:none!important;min-height:0!important;flex:none!important;margin:0!important;border-radius:14px 14px 0 0!important}
+#tmdb-modal #tmdb-trailer-player{display:block;width:100%!important;height:100%!important;max-height:none!important;border:0!important}
+#tmdb-modal .tmdb-detail-content{margin-top:0!important}
 </style>
 
 </head>
