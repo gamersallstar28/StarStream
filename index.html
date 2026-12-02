@@ -1992,6 +1992,40 @@ body[data-more-theme="light"] #movie-more-menu .ss3-close{background:#e5e5ea!imp
   }
 </style>
 
+
+<style id="starstream-apple-consistent-controls">
+/* One app-owned visual language: independent of iOS/Android native widgets. */
+:root{--ss-glass:rgba(43,43,49,.88);--ss-glass-line:rgba(255,255,255,.13);--ss-control-radius:22px;--ss-ease:cubic-bezier(.2,.75,.25,1)}
+button,input,textarea,select{font-family:inherit;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation;transition:transform .16s var(--ss-ease),background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+button:active,[role="button"]:active{transform:scale(.975)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,.ss-apple-select-trigger:focus-visible{outline:2px solid var(--accent,#f5c518);outline-offset:3px}
+button:disabled{opacity:.48;cursor:not-allowed;transform:none}
+input:not([type=checkbox]):not([type=radio]),textarea{border-radius:16px}
+input[type=checkbox],input[type=radio]{accent-color:#30d158}
+/* Keep the real select in the DOM so all existing app logic/form values remain intact. */
+.ss-native-select-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.ss-apple-select{position:relative;display:inline-flex;align-items:center;min-width:clamp(132px,34%,220px);max-width:100%;z-index:1}
+.ss-apple-select.is-open{z-index:10020}
+.ss-apple-select-trigger{appearance:none!important;-webkit-appearance:none!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;width:100%!important;min-height:48px!important;padding:10px 15px!important;border:1px solid var(--ss-glass-line)!important;border-radius:17px!important;background:rgba(255,255,255,.075)!important;color:var(--text,#f7f7f8)!important;font:500 15px/1.25 inherit!important;text-align:left!important;box-shadow:inset 0 1px rgba(255,255,255,.045)!important}
+.ss-apple-select-trigger .ss-select-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ss-apple-select-trigger .ss-select-chevron{flex:none;color:var(--muted,#aaa);font-size:17px;transition:transform .2s ease}
+.ss-apple-select.is-open .ss-select-chevron{transform:rotate(180deg)}
+.ss-apple-select-menu{position:fixed;z-index:10030;min-width:220px;max-width:min( min(92vw,420px), calc(100vw - 24px));max-height:min(62vh,560px);overflow:auto;overscroll-behavior:contain;padding:9px;border:1px solid rgba(255,255,255,.16);border-radius:27px;background:rgba(47,47,53,.91);color:#f7f7f8;box-shadow:0 22px 70px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.1);backdrop-filter:blur(34px) saturate(155%);-webkit-backdrop-filter:blur(34px) saturate(155%);opacity:0;transform:translateY(7px) scale(.985);transform-origin:top center;transition:opacity .16s ease,transform .16s ease}
+.ss-apple-select-menu.is-visible{opacity:1;transform:translateY(0) scale(1)}
+.ss-apple-select-option{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:11px 15px;border:0;border-radius:16px;background:transparent;color:inherit;text-align:left;font:500 16px/1.25 inherit;cursor:pointer}
+.ss-apple-select-option:active{background:rgba(255,255,255,.12);transform:none}
+.ss-apple-select-option[aria-selected=true]{background:rgba(255,255,255,.095)}
+.ss-apple-select-option:disabled{opacity:.35;cursor:not-allowed}
+.ss-apple-select-option .ss-select-check{width:18px;flex:none;color:#fff;font-size:18px;font-weight:700}
+.ss-apple-select-option:not([aria-selected=true]) .ss-select-check{visibility:hidden}
+.ss-apple-select-option .ss-select-option-label{min-width:0;overflow-wrap:anywhere}
+.ss-select-scrim{position:fixed;inset:0;z-index:10010;background:rgba(0,0,0,.08);opacity:0;transition:opacity .16s ease}
+.ss-select-scrim.is-visible{opacity:1}
+@media(max-width:640px){.ss-apple-select{min-width:0;width:min(48%,220px)}.settings-row>.ss-apple-select{width:min(48%,220px)}.ss-apple-select-menu{max-height:min(68vh,620px);border-radius:27px}.ss-apple-select-option{min-height:54px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.ss-apple-select-menu,.ss-select-scrim,button{transition:none!important}}
+</style>
+
 </head>
 <body>
 <header aria-hidden="true"></header>
@@ -3799,6 +3833,32 @@ document.addEventListener('DOMContentLoaded',()=>{starstreamObserveDynamicUi();c
   }
   updateNetworkHints();
   if (conn && conn.addEventListener) conn.addEventListener('change', updateNetworkHints);
+})();
+</script>
+
+
+<script id="starstream-apple-consistent-controls-js">
+/* App-owned select popovers: same appearance and interaction on iOS, Android and desktop. */
+(function(){
+ 'use strict';
+ var active=null, scrim=null, observer=null;
+ function ensureScrim(){if(scrim)return scrim;scrim=document.createElement('div');scrim.className='ss-select-scrim';scrim.setAttribute('aria-hidden','true');scrim.addEventListener('click',close);document.body.appendChild(scrim);return scrim;}
+ function selectedText(sel){var o=sel.options[sel.selectedIndex];return o?o.textContent.trim():'Choose…';}
+ function sync(sel){var w=sel.closest('.ss-apple-select');if(!w)return;var v=w.querySelector('.ss-select-value');if(v)v.textContent=selectedText(sel);w.querySelectorAll('.ss-apple-select-option').forEach(function(b){var yes=b.dataset.value===sel.value;b.setAttribute('aria-selected',String(yes));b.querySelector('.ss-select-check').textContent=yes?'✓':'';});}
+ function close(){if(!active)return;var a=active;active=null;a.wrap.classList.remove('is-open');a.menu.classList.remove('is-visible');a.trigger.setAttribute('aria-expanded','false');if(scrim){scrim.classList.remove('is-visible');}setTimeout(function(){if(a.menu.isConnected)a.menu.remove();},180);}
+ function position(a){var r=a.trigger.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;var maxW=Math.min(420,vw-24),w=Math.max(Math.min(r.width,maxW),Math.min(220,maxW));a.menu.style.width=w+'px';a.menu.style.minWidth=Math.min(w,220)+'px';var h=Math.min(a.menu.scrollHeight,Math.min(vh*.68,620));var below=vh-r.bottom,above=r.top;var top=(below>=Math.min(h+12,220)||below>=above)?Math.min(r.bottom+8,vh-h-12):Math.max(12,r.top-h-8);var left=Math.max(12,Math.min(r.left,vw-w-12));a.menu.style.left=left+'px';a.menu.style.top=top+'px';a.menu.style.maxHeight=Math.max(120,Math.min(vh-24, h))+'px';}
+ function open(sel,trigger,wrap){close();var menu=document.createElement('div');menu.className='ss-apple-select-menu';menu.setAttribute('role','listbox');menu.setAttribute('aria-label',sel.getAttribute('aria-label')||sel.labels?.[0]?.textContent?.trim()||'Options');menu.id='ss-select-menu-'+Math.random().toString(36).slice(2);trigger.setAttribute('aria-controls',menu.id);var a={select:sel,trigger:trigger,wrap:wrap,menu:menu};
+  Array.from(sel.options).forEach(function(opt,i){if(opt.hidden)return;var b=document.createElement('button');b.type='button';b.className='ss-apple-select-option';b.setAttribute('role','option');b.setAttribute('aria-selected',String(opt.value===sel.value));b.disabled=opt.disabled;b.dataset.value=opt.value;b.dataset.index=String(i);var check=document.createElement('span');check.className='ss-select-check';check.textContent=opt.value===sel.value?'✓':'';check.setAttribute('aria-hidden','true');var label=document.createElement('span');label.className='ss-select-option-label';label.textContent=opt.textContent.trim();b.append(check,label);b.addEventListener('click',function(){if(opt.disabled)return;sel.value=opt.value;sel.dispatchEvent(new Event('change',{bubbles:true}));sync(sel);close();trigger.focus({preventScroll:true});});menu.appendChild(b);});
+  document.body.appendChild(menu);ensureScrim();scrim.classList.add('is-visible');wrap.classList.add('is-open');trigger.setAttribute('aria-expanded','true');active=a;position(a);requestAnimationFrame(function(){menu.classList.add('is-visible');var current=menu.querySelector('[aria-selected=true]');if(current)current.scrollIntoView({block:'nearest'});});
+ }
+ function enhance(sel){if(!(sel instanceof HTMLSelectElement)||sel.dataset.ssAppleSelect==='1'||!sel.options.length)return;if(sel.multiple||sel.size>1)return;sel.dataset.ssAppleSelect='1';var wrap=document.createElement('span');wrap.className='ss-apple-select';var trigger=document.createElement('button');trigger.type='button';trigger.className='ss-apple-select-trigger';trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');var value=document.createElement('span');value.className='ss-select-value';value.textContent=selectedText(sel);var chevron=document.createElement('span');chevron.className='ss-select-chevron';chevron.textContent='⌄';chevron.setAttribute('aria-hidden','true');trigger.append(value,chevron);sel.parentNode.insertBefore(wrap,sel);wrap.appendChild(trigger);wrap.appendChild(sel);sel.classList.add('ss-native-select-hidden');sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');trigger.setAttribute('aria-label',(sel.labels&&sel.labels[0]?sel.labels[0].textContent.trim()+': ':'')+selectedText(sel));trigger.addEventListener('click',function(){if(active&&active.select===sel){close();return;}open(sel,trigger,wrap);});trigger.addEventListener('keydown',function(e){if(['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){e.preventDefault();if(!active)open(sel,trigger,wrap);}else if(e.key==='Escape')close();});sel.addEventListener('change',function(){sync(sel);trigger.setAttribute('aria-label',(sel.labels&&sel.labels[0]?sel.labels[0].textContent.trim()+': ':'')+selectedText(sel));});
+ }
+ function scan(root){if(root.nodeType===1&&root.matches&&root.matches('select'))enhance(root);if(root.querySelectorAll)root.querySelectorAll('select').forEach(enhance);}
+ document.addEventListener('keydown',function(e){if(!active)return;if(e.key==='Escape'){e.preventDefault();close();return;}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();var opts=Array.from(active.menu.querySelectorAll('.ss-apple-select-option:not(:disabled)'));var i=opts.indexOf(document.activeElement);i=(i+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length;if(opts[i])opts[i].focus();}});
+ document.addEventListener('click',function(e){if(active&&!active.menu.contains(e.target)&&!active.trigger.contains(e.target)&&!scrim?.contains(e.target))close();});
+ window.addEventListener('resize',function(){if(active)position(active);});window.addEventListener('scroll',function(){if(active)position(active);},true);
+ function init(){scan(document);if('MutationObserver'in window){observer=new MutationObserver(function(records){records.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});});});observer.observe(document.documentElement,{childList:true,subtree:true});}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
 
