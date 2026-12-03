@@ -3,6 +3,8 @@
 <html lang="en">
 <head>
 <!-- STARSTREAM BUILD: INLINE-TRAILER-DESCRIPTION-20261203 -->
+<!-- 🔒 NOTICE PROTECTION CONTRACT: Do not modify Notice markup, CSS, links, text, IDs, translation, storage, or close/dismiss behavior.
+     Only edit the Notice when the owner explicitly requests a Notice change. Keep all other site improvements outside protected Notice sections. -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#09090b" name="theme-color"/>
@@ -321,6 +323,7 @@ header{
 .player{width:100%;max-height:70vh;aspect-ratio:16/9;background:#080808;border-radius:10px;display:block;margin-bottom:10px}
 .player-note{font-size:12px;color:#aaa;line-height:1.5}
 
+/* 🔒 LOCKED NOTICE CSS — preserve exact values and selectors. */
 .notice{position:fixed;inset:0;background:#000d;backdrop-filter:blur(10px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px}
 .notice-box{position:relative;width:100%;max-width:360px;background:#19191f;border:1px solid #303038;border-radius:17px;padding:27px 22px 22px;text-align:center;box-shadow:0 25px 70px #000b}
 .notice-close{position:absolute;right:10px;top:8px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:#c7c7ce;font-size:42px;line-height:1;cursor:pointer}
@@ -330,6 +333,7 @@ header{
 .notice-links a{min-height:58px;padding:10px 8px;border:1px solid #34343c;border-radius:12px;background:#111116;color:#eee;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px}
 .notice-social-icon{width:25px;height:25px;flex:0 0 25px;display:block}
 .notice-check{display:flex;gap:9px;align-items:center;color:#aaa;font-size:12px;text-align:left}
+/* 🔒 END LOCKED BASE NOTICE CSS */
 
 .tmdb-modal{position:fixed;inset:0;background:#000e;z-index:300;display:none;align-items:center;justify-content:center;padding:16px}
 .tmdb-modal.open{display:flex}
@@ -1127,6 +1131,7 @@ body[data-more-theme="dark"] #view-more .settings-group>p,
 body[data-more-theme="dark"] #view-more .library-link small,
 body[data-more-theme="dark"] #view-more .settings-copy small{color:#aeaeb2!important}
 
+/* 🔒 LOCKED NOTICE THEME OVERRIDES — preserve Notice colors in dark/light mode. */
 /* Modals, dialogs and player surroundings */
 body[data-more-theme="dark"] .modal-box,
 body[data-more-theme="dark"] .tmdb-modal-box,
@@ -1152,6 +1157,7 @@ body[data-more-theme="light"] .notice-box h2{color:#1d1d1f}
 body[data-more-theme="dark"] .modal-title,
 body[data-more-theme="dark"] .tmdb-detail-content h2,
 body[data-more-theme="dark"] .notice-box h2{color:#f5f5f7}
+/* 🔒 END LOCKED NOTICE THEME OVERRIDES */
 body[data-more-theme="light"] .close,
 body[data-more-theme="light"] .tmdb-modal-close{color:#6e6e73}
 
@@ -1683,7 +1689,7 @@ html { scroll-behavior: auto; }
 img { image-rendering: auto; }
 
 
-/* Apple-inspired Stay Connected notice
+/* 🔒 LOCKED NOTICE DESIGN — Apple-inspired Stay Connected notice. Do not restyle.
    Visual-only refinement: keeps the existing IDs, links, translation controls,
    checkbox behavior, close button, and JavaScript unchanged. */
 .notice{
@@ -1911,6 +1917,7 @@ img { image-rendering: auto; }
   .notice-footer{gap:7px}
   .notice-translate{padding:7px 9px}
 }
+/* 🔒 END LOCKED NOTICE DESIGN */
 
 /* Top 10: special treatment for rank 10 only. The "10" sits behind
    the last poster card; the poster masks most of the zero, leaving
@@ -2626,6 +2633,98 @@ body[data-more-theme="light"] #movie-more-menu .ss3-reset{color:#6e6e73!importan
   #view-movies .genre-actions .genre-action svg{width:13px;height:13px;flex-basis:13px}
 }
 </style>
+
+<!-- 🔒 LOCKED TRAILER LAYOUT START — Do not edit or remove this trailer-only layout without the user's explicit permission. -->
+<style id="starstream-trailer-only-layout">
+/* Trailer-only adjustment: hide the separate movie artwork above the trailer.
+   Keep the existing details layout and the locked Notice system unchanged. */
+#tmdb-modal #tmdb-detail-backdrop{display:none!important;}
+#tmdb-modal #tmdb-trailer-wrap{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:16/9!important;
+  max-height:none!important;
+  min-height:0!important;
+  flex:none!important;
+  overflow:hidden!important;
+}
+#tmdb-modal #tmdb-trailer-player{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  min-height:0!important;
+  border:0!important;
+}
+</style>
+<!-- 🔒 LOCKED TRAILER LAYOUT END — preserve the trailer-only player sizing and hidden backdrop. -->
+
+<!-- 🔒 LOCKED LIGHT MODE READABILITY START — Do not edit or remove this Light Mode text-contrast adjustment without the user's explicit permission. -->
+<!-- STARSTREAM LIGHT MODE DESCRIPTION READABILITY FIX START -->
+<style id="starstream-lightmode-description-readability">
+/* Light appearance only: improve contrast for movie and video descriptions.
+   Dark mode, card layout, trailer layout and all Notice code remain unchanged. */
+body[data-more-theme="light"] #tmdb-modal #tmdb-detail-overview,
+body[data-more-theme="light"] .tmdb-detail-content p:not(.tmdb-detail-cast){
+  color:#303036!important;
+}
+body[data-more-theme="light"] #tmdb-modal #tmdb-detail-cast,
+body[data-more-theme="light"] .tmdb-detail-content .tmdb-detail-cast{
+  color:#626269!important;
+}
+body[data-more-theme="light"] #player-description,
+body[data-more-theme="light"] .player-note,
+body[data-more-theme="light"] .description-muted{
+  color:#55555d!important;
+}
+</style>
+<!-- STARSTREAM LIGHT MODE DESCRIPTION READABILITY FIX END -->
+<!-- 🔒 LOCKED LIGHT MODE READABILITY END — preserve readable movie/video descriptions and text in Light Mode. -->
+
+<!-- Light Mode Settings controls readability adjustment only -->
+<style id="starstream-settings-lightmode-controls">
+body[data-more-theme="light"] #more-settings .settings-card{
+  background:#f1f1f5!important;
+  border:1px solid #d8d8df!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.055)!important;
+}
+body[data-more-theme="light"] #more-settings .settings-row{
+  color:#1c1c1e!important;
+  background:#f8f8fa!important;
+  border-color:#d7d7de!important;
+}
+body[data-more-theme="light"] #more-settings .settings-row:active,
+body[data-more-theme="light"] #more-settings .settings-row:hover{
+  background:#e9e9ef!important;
+}
+body[data-more-theme="light"] #more-settings .settings-copy b{color:#171719!important}
+body[data-more-theme="light"] #more-settings .settings-copy small{color:#55555f!important}
+body[data-more-theme="light"] #more-settings .settings-icon{
+  background:#e4e5eb!important;
+  color:#1769c2!important;
+}
+body[data-more-theme="light"] #more-settings .settings-row select{
+  background:#e5e6ec!important;
+  color:#171719!important;
+  border:1px solid #bfc1ca!important;
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.035);
+}
+body[data-more-theme="light"] #more-settings .settings-row select option{
+  background:#fff!important;color:#171719!important;
+}
+body[data-more-theme="light"] #more-settings .switch i{background:#8e8e93!important}
+body[data-more-theme="light"] #more-settings .switch input:checked+i{background:#248a45!important}
+body[data-more-theme="light"] #more-settings .switch i:before{background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.28)!important}
+body[data-more-theme="light"] #more-settings .settings-danger .settings-icon{
+  background:#ffe5e3!important;color:#c92525!important;
+}
+body[data-more-theme="light"] #more-settings .settings-danger .settings-copy b{color:#c92525!important}
+body[data-more-theme="light"] #more-settings .settings-row:focus-visible,
+body[data-more-theme="light"] #more-settings .settings-row select:focus-visible{
+  outline:2px solid #1769c2!important;outline-offset:-2px;
+}
+</style>
 </head>
 <body>
 <header aria-hidden="true"></header>
@@ -2783,6 +2882,7 @@ body[data-more-theme="light"] #movie-more-menu .ss3-reset{color:#6e6e73!importan
 </div>
 </div>
 </div>
+<!-- 🔒 LOCKED NOTICE HTML START — preserve all content, IDs, links, labels and controls. -->
 <div class="notice" id="notice">
 <div class="notice-box">
 <button aria-label="Close notice" class="notice-close" id="notice-close">×</button>
@@ -2808,6 +2908,7 @@ body[data-more-theme="light"] #movie-more-menu .ss3-reset{color:#6e6e73!importan
 <div class="notice-language-panel hide" id="notice-language-panel"><label for="notice-language-select" id="notice-language-label">Notice language</label><select id="notice-language-select"><option value="English">English</option></select></div>
 </div>
 </div>
+<!-- 🔒 LOCKED NOTICE HTML END -->
 <script>
 'use strict';
 
@@ -4091,6 +4192,7 @@ document.getElementById('search-input').addEventListener('input',e=>{
 document.getElementById('player-close').addEventListener('click',closePlayer);
 document.getElementById('player-modal').addEventListener('click',e=>{if(e.target.id==='player-modal')closePlayer();});
 
+/* 🔒 LOCKED NOTICE BEHAVIOR START — preserve storage key, close/dismiss and translation flow. */
 (function setupNotice(){
  const notice=document.getElementById('notice');if(!notice)return;
  const checkbox=document.getElementById('notice-dont-show'),close=document.getElementById('notice-close');
@@ -4114,6 +4216,7 @@ document.getElementById('player-modal').addEventListener('click',e=>{if(e.target
   }finally{toggle.disabled=false;select.disabled=false;}
  });
 })();
+/* 🔒 LOCKED NOTICE BEHAVIOR END */
 
 document.addEventListener('visibilitychange',()=>{
 });
@@ -4295,6 +4398,7 @@ const starstreamGlobalOriginalText=new WeakMap(), starstreamGlobalOriginalAttrs=
 function starstreamGlobalCode(language){return moreLanguageCodes[language]||'en';}
 function starstreamGlobalCacheRead(){try{return JSON.parse(localStorage.getItem(STARSTREAM_GLOBAL_UI_CACHE_KEY)||'{}')}catch{return {}}}
 function starstreamGlobalCacheWrite(cache){try{localStorage.setItem(STARSTREAM_GLOBAL_UI_CACHE_KEY,JSON.stringify(cache))}catch{}}
+/* 🔒 NOTICE SAFETY: #notice must remain excluded from whole-website translation. */
 function starstreamGlobalShouldSkip(el){
  if(!el)return true;
  return !!el.closest('#notice,script,style,noscript,svg,canvas,video,audio,select,option,input[type="checkbox"],input[type="radio"],input[type="range"],input[type="color"],.movie-card,.video-card,.content-card,.series-card,.poster-card,.movie-title,.movie-overview,.movie-description,.subtitle-track,.player-controls,[data-no-translate],#setting-subtitle-language');
@@ -4313,6 +4417,7 @@ function starstreamGlobalCollect(){
  });
  return {nodes,attrs};
 }
+/* 🔒 LOCKED NOTICE TRANSLATION ENGINE START — do not alter Notice translation scope or behavior. */
 async function starstreamTranslateNotice(language, code, cache, run){
  const notice=document.getElementById('notice');
  if(!notice)return {ok:false,failed:['Notice element not found']};
@@ -4367,6 +4472,7 @@ async function starstreamTranslateNotice(language, code, cache, run){
  notice.setAttribute('lang',code);
  return {ok:failed.length===0,failed};
 }
+/* 🔒 LOCKED NOTICE TRANSLATION ENGINE END */
 async function starstreamTranslateWholeWebsite(language){
  const code=starstreamGlobalCode(language); const run=++starstreamGlobalUiRun;
  const {nodes,attrs}=starstreamGlobalCollect();
@@ -4462,9 +4568,13 @@ function applyMoreAccent(choice){
   }
 }
 const moreSystemScheme=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+// StarStream default appearance is Light Mode; saved user choices are applied after settings load.
+document.documentElement.dataset.theme='light';
+document.documentElement.style.colorScheme='light';
+if(document.body){document.body.dataset.moreTheme='light';document.body.style.colorScheme='light';}
 function resolvedMoreTheme(choice){
-  // StarStream always starts in dark mode unless the user explicitly chooses another theme.
-  if(!choice || choice==='system') return 'dark';
+  // New users default to Light Mode; an explicitly saved Dark Mode choice remains respected.
+  if(!choice || choice==='system') return 'light';
   return choice==='light'?'light':'dark';
 }
 function applyMoreTheme(choice){
@@ -4490,7 +4600,18 @@ function applyMoreTheme(choice){
   return resolved;
 }
 function loadMoreSettings(){
-  const d={language:'English',autoplay:true,next:true,volume:'100',subtitleLanguage:'English',subtitles:false,theme:'dark',accent:'red',...moreRead(MORE_SETTINGS_KEY,{})};
+  const savedSettings=moreRead(MORE_SETTINGS_KEY,{});
+  // One-time migration: set Light Mode as the default for existing installations too.
+  // After this migration, any theme the user selects is saved and respected normally.
+  const lightDefaultMigration='StarStream_light_mode_default_migrated_v1';
+  let d={language:'English',autoplay:true,next:true,volume:'100',subtitleLanguage:'English',subtitles:false,theme:'light',accent:'red',...savedSettings};
+  try{
+    if(localStorage.getItem(lightDefaultMigration)!=='done'){
+      d.theme='light';
+      moreWrite(MORE_SETTINGS_KEY,d);
+      localStorage.setItem(lightDefaultMigration,'done');
+    }
+  }catch(err){ d.theme='light'; }
   if(!['English','Filipino','Cebuano / Bisaya','Ilocano','Kapampangan','Hiligaynon / Ilonggo','Waray','Bikol Central','Pangasinan','Chavacano','Japanese','Spanish'].includes(d.language)) d.language='English';
   if(!Object.prototype.hasOwnProperty.call(moreLanguageCodes,d.language)) d.language='English';
   const languageSelector=document.getElementById('setting-language');
@@ -4692,6 +4813,7 @@ document.addEventListener('DOMContentLoaded',()=>{starstreamObserveDynamicUi();c
 </script>
 
 
+<!-- 🔒 LOCKED NOTICE LIQUID-GLASS OVERRIDES START -->
 <style id="notice-liquid-glass-buttons">
 /* Visible Liquid Glass — based on the supplied Apple reference. */
 body[data-more-theme="light"] .notice-links a,
@@ -4758,5 +4880,6 @@ body[data-more-theme="light"] .notice-language-panel select{
 }
 body[data-more-theme="light"] .notice-translate:disabled{opacity:.72 !important;}
 </style>
+<!-- 🔒 LOCKED NOTICE LIQUID-GLASS OVERRIDES END -->
 </body>
 </html>
