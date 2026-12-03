@@ -2136,14 +2136,20 @@ body[data-more-theme="light"] #movie-more-menu .ss3-close{background:#e5e5ea!imp
       line-height: 1;
     }
 
+    /* Extend the featured video card into the iPhone top safe-area so no
+       blank strip remains above the artwork. Keep its lower edge in place. */
+    #view-home .tmdb-hero-wrap {
+      margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    }
+
     .tmdb-hero {
-      height: clamp(420px, 62svh, 540px);
-      min-height: 420px;
-      padding: 0 22px 48px;
+      height: calc(clamp(420px, 62svh, 540px) + env(safe-area-inset-top, 0px));
+      min-height: calc(420px + env(safe-area-inset-top, 0px));
+      padding: env(safe-area-inset-top, 0px) 22px 48px;
     }
 
     @supports (height: 62dvh) {
-      .tmdb-hero { height: clamp(420px, 62dvh, 540px); }
+      .tmdb-hero { height: calc(clamp(420px, 62dvh, 540px) + env(safe-area-inset-top, 0px)); }
     }
 
     .tmdb-hero-title {
