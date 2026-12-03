@@ -2725,6 +2725,322 @@ body[data-more-theme="light"] #more-settings .settings-row select:focus-visible{
   outline:2px solid #1769c2!important;outline-offset:-2px;
 }
 </style>
+
+<style id="starstream-black-settings-switches">
+/* Settings toggles: use black when ON in both light and dark appearance. */
+#view-more .switch input:checked + i {
+  background: #000 !important;
+}
+#view-more .switch input:checked + i::before {
+  background: #fff !important;
+}
+</style>
+
+
+<style id="starstream-gray-preference-buttons">
+/* Gray dropdown buttons for the five requested Settings controls only. */
+#view-more .ss-apple-select:has(#setting-language) .ss-apple-select-trigger,
+#view-more .ss-apple-select:has(#setting-volume) .ss-apple-select-trigger,
+#view-more .ss-apple-select:has(#setting-subtitle-language) .ss-apple-select-trigger,
+#view-more .ss-apple-select:has(#setting-theme) .ss-apple-select-trigger,
+#view-more .ss-apple-select:has(#setting-accent) .ss-apple-select-trigger {
+  background: #d1d1d6 !important;
+  border-color: #b8b8be !important;
+  color: #1c1c1e !important;
+  box-shadow: none !important;
+}
+#view-more .ss-apple-select:has(#setting-language) .ss-select-chevron,
+#view-more .ss-apple-select:has(#setting-volume) .ss-select-chevron,
+#view-more .ss-apple-select:has(#setting-subtitle-language) .ss-select-chevron,
+#view-more .ss-apple-select:has(#setting-theme) .ss-select-chevron,
+#view-more .ss-apple-select:has(#setting-accent) .ss-select-chevron {
+  color: #55555b !important;
+}
+body[data-more-theme="dark"] #view-more .ss-apple-select:has(#setting-language) .ss-apple-select-trigger,
+body[data-more-theme="dark"] #view-more .ss-apple-select:has(#setting-volume) .ss-apple-select-trigger,
+body[data-more-theme="dark"] #view-more .ss-apple-select:has(#setting-subtitle-language) .ss-apple-select-trigger,
+body[data-more-theme="dark"] #view-more .ss-apple-select:has(#setting-theme) .ss-apple-select-trigger,
+body[data-more-theme="dark"] #view-more .ss-apple-select:has(#setting-accent) .ss-apple-select-trigger {
+  background: #3a3a3c !important;
+  border-color: #545458 !important;
+  color: #f5f5f7 !important;
+}
+body[data-more-theme="dark"] #view-more .ss-apple-select:has(#setting-language) .ss-select-chevron,
+body[data-more-theme="dark"] #view-more .ss-apple-select:has(#setting-volume) .ss-select-chevron,
+body[data-more-theme="dark"] #view-more .ss-apple-select:has(#setting-subtitle-language) .ss-select-chevron,
+body[data-more-theme="dark"] #view-more .ss-apple-select:has(#setting-theme) .ss-select-chevron,
+body[data-more-theme="dark"] #view-more .ss-apple-select:has(#setting-accent) .ss-select-chevron {
+  color: #c7c7cc !important;
+}
+</style>
+
+
+<style id="starstream-green-playback-toggles">
+/* Green ON state for Autoplay, Next episode, and Auto subtitles only. */
+#view-more #setting-autoplay:checked + i,
+#view-more #setting-next:checked + i,
+#view-more #setting-subtitles:checked + i {
+  background: #30d158 !important;
+}
+</style>
+
+
+<style id="starstream-apple-language-icons">
+#view-more .settings-icon.apple-setting-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+#view-more .settings-icon.apple-setting-icon svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+</style>
+
+
+<style id="starstream-subtitle-row-background-match">
+/* Keep Default language and Auto subtitles on the same surface in both themes. */
+#view-more #more-settings .settings-row:has(#setting-subtitle-language),
+#view-more #more-settings .settings-row:has(#setting-subtitles),
+#view-more #more-settings .settings-row:has(#setting-subtitle-language):hover,
+#view-more #more-settings .settings-row:has(#setting-subtitles):hover,
+#view-more #more-settings .settings-row:has(#setting-subtitle-language):active,
+#view-more #more-settings .settings-row:has(#setting-subtitles):active {
+  background: #f8f8fa !important;
+}
+body[data-more-theme="dark"] #view-more #more-settings .settings-row:has(#setting-subtitle-language),
+body[data-more-theme="dark"] #view-more #more-settings .settings-row:has(#setting-subtitles),
+body[data-more-theme="dark"] #view-more #more-settings .settings-row:has(#setting-subtitle-language):hover,
+body[data-more-theme="dark"] #view-more #more-settings .settings-row:has(#setting-subtitles):hover,
+body[data-more-theme="dark"] #view-more #more-settings .settings-row:has(#setting-subtitle-language):active,
+body[data-more-theme="dark"] #view-more #more-settings .settings-row:has(#setting-subtitles):active {
+  background: #29292d !important;
+}
+</style>
+
+
+
+
+
+<style id="starstream-library-background-unified-v2">
+/* Make the Library list container and all four rows share one identical surface. */
+body[data-more-theme="light"] #view-more #more-library .library-list-links,
+body[data-more-theme="light"] #view-more #more-library .library-list-links .library-link,
+body[data-more-theme="light"] #view-more #more-library .library-list-links .library-link:hover,
+body[data-more-theme="light"] #view-more #more-library .library-list-links .library-link:focus,
+body[data-more-theme="light"] #view-more #more-library .library-list-links .library-link:active {
+  background-color: #f8f8fa !important;
+}
+body[data-more-theme="dark"] #view-more #more-library .library-list-links,
+body[data-more-theme="dark"] #view-more #more-library .library-list-links .library-link,
+body[data-more-theme="dark"] #view-more #more-library .library-list-links .library-link:hover,
+body[data-more-theme="dark"] #view-more #more-library .library-list-links .library-link:focus,
+body[data-more-theme="dark"] #view-more #more-library .library-list-links .library-link:active {
+  background-color: #29292d !important;
+}
+</style>
+
+
+<style id="starstream-library-row-background-source-fix">
+/* Library rows: one continuous Apple-style card surface, including Create list.
+   Apply to both the Library tab and the My Library shortcuts in Settings. */
+#view-more #more-library .library-list-links,
+#view-more #more-settings .settings-library-shortcuts .library-list-links {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+  background: #f8f8fa !important;
+  border: 1px solid rgba(60,60,67,.16) !important;
+  border-radius: 22px !important;
+}
+#view-more #more-library .library-list-links > .library-link,
+#view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link,
+#view-more #more-library .library-list-links > .library-link:hover,
+#view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link:hover,
+#view-more #more-library .library-list-links > .library-link:focus,
+#view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link:focus,
+#view-more #more-library .library-list-links > .library-link:active,
+#view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link:active {
+  display: flex !important;
+  width: 100% !important;
+  min-height: 82px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #f8f8fa !important;
+  background-color: #f8f8fa !important;
+  color: #1c1c1e !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#view-more #more-library .library-list-links > .library-link::after,
+#view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link::after {
+  display: none !important;
+  content: none !important;
+}
+#view-more #more-library .library-list-links > .library-link .library-icon,
+#view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link .library-icon {
+  background: #e5e5ea !important;
+  color: #007aff !important;
+}
+#view-more #more-library .library-list-links > .library-link b,
+#view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link b {
+  color: #1c1c1e !important;
+}
+#view-more #more-library .library-list-links > .library-link small,
+#view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link small {
+  color: #6e6e73 !important;
+}
+body[data-more-theme="dark"] #view-more #more-library .library-list-links,
+body[data-more-theme="dark"] #view-more #more-settings .settings-library-shortcuts .library-list-links {
+  background: #29292d !important;
+  border-color: rgba(255,255,255,.12) !important;
+}
+body[data-more-theme="dark"] #view-more #more-library .library-list-links > .library-link,
+body[data-more-theme="dark"] #view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link,
+body[data-more-theme="dark"] #view-more #more-library .library-list-links > .library-link:hover,
+body[data-more-theme="dark"] #view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link:hover,
+body[data-more-theme="dark"] #view-more #more-library .library-list-links > .library-link:focus,
+body[data-more-theme="dark"] #view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link:focus,
+body[data-more-theme="dark"] #view-more #more-library .library-list-links > .library-link:active,
+body[data-more-theme="dark"] #view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link:active {
+  background: #29292d !important;
+  background-color: #29292d !important;
+  color: #f5f5f7 !important;
+}
+body[data-more-theme="dark"] #view-more #more-library .library-list-links > .library-link:not(:last-child)::after,
+body[data-more-theme="dark"] #view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link:not(:last-child)::after {
+  background: rgba(255,255,255,.12) !important;
+}
+body[data-more-theme="dark"] #view-more #more-library .library-list-links > .library-link .library-icon,
+body[data-more-theme="dark"] #view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link .library-icon {
+  background: #3a3a3c !important;
+  color: #0a84ff !important;
+}
+body[data-more-theme="dark"] #view-more #more-library .library-list-links > .library-link b,
+body[data-more-theme="dark"] #view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link b {
+  color: #f5f5f7 !important;
+}
+body[data-more-theme="dark"] #view-more #more-library .library-list-links > .library-link small,
+body[data-more-theme="dark"] #view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link small {
+  color: #a1a1a6 !important;
+}
+@media (max-width: 480px) {
+  #view-more #more-library .library-list-links > .library-link,
+  #view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link {
+    min-height: 82px !important;
+    padding: 13px 16px !important;
+  }
+}
+</style>
+
+
+<style id="starstream-library-inset-separators">
+/* Restore the subtle inset separators shown in the Settings reference image. */
+#view-more #more-library .library-list-links > .library-link,
+#view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link {
+  position: relative !important;
+}
+#view-more #more-library .library-list-links > .library-link:not(:last-child)::after,
+#view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link:not(:last-child)::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: 67px !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 1px !important;
+  background: rgba(60, 60, 67, .16) !important;
+  pointer-events: none !important;
+}
+#view-more #more-library .library-list-links > .library-link:last-child::after,
+#view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link:last-child::after {
+  content: none !important;
+  display: none !important;
+}
+body[data-more-theme="dark"] #view-more #more-library .library-list-links > .library-link:not(:last-child)::after,
+body[data-more-theme="dark"] #view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link:not(:last-child)::after {
+  background: rgba(255, 255, 255, .14) !important;
+}
+@media (max-width: 480px) {
+  #view-more #more-library .library-list-links > .library-link:not(:last-child)::after,
+  #view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link:not(:last-child)::after {
+    left: 67px !important;
+  }
+}
+</style>
+
+
+<style id="starstream-lightmode-gray-movie-more-buttons">
+/* Light Mode: gray, high-contrast controls for Movies and the More section. */
+body[data-more-theme="light"] #view-all .genre-button,
+body[data-more-theme="light"] #view-all .genre-action{
+  background:#e5e5ea!important;
+  color:#1c1c1e!important;
+  border:1px solid #c7c7cc!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 2px 5px rgba(0,0,0,.06)!important;
+}
+body[data-more-theme="light"] #view-all .genre-button:hover,
+body[data-more-theme="light"] #view-all .genre-action:hover{
+  background:#d8d8de!important;border-color:#b8b8c0!important;
+}
+body[data-more-theme="light"] #view-all .genre-button.active{
+  background:#c9c9d1!important;color:#111114!important;
+  border-color:#aeb0b9!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.07)!important;
+}
+body[data-more-theme="light"] #view-all .genre-button:focus-visible,
+body[data-more-theme="light"] #view-all .genre-action:focus-visible{
+  outline:2px solid #777780!important;outline-offset:3px;
+}
+body[data-more-theme="light"] #view-all .genre-action.more{
+  background:#d2d2d8!important;color:#1c1c1e!important;border-color:#bfc0c8!important;
+}
+body[data-more-theme="light"] #view-all .movie-more-menu{
+  background:#f1f1f5!important;border-color:#d2d2d9!important;
+}
+body[data-more-theme="light"] #view-all .ss3-chips button,
+body[data-more-theme="light"] #view-all .ss3-grid button,
+body[data-more-theme="light"] #view-all .ss3-inline button,
+body[data-more-theme="light"] #view-all .ss3-quick-picks button,
+body[data-more-theme="light"] #view-all .ss3-secondary,
+body[data-more-theme="light"] #view-all .ss3-reset,
+body[data-more-theme="light"] #view-all .ss3-close{
+  background:#e5e5ea!important;color:#1c1c1e!important;
+  border:1px solid #c7c7cc!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 5px rgba(0,0,0,.045)!important;
+}
+body[data-more-theme="light"] #view-all .ss3-chips button:hover,
+body[data-more-theme="light"] #view-all .ss3-grid button:hover,
+body[data-more-theme="light"] #view-all .ss3-inline button:hover,
+body[data-more-theme="light"] #view-all .ss3-quick-picks button:hover,
+body[data-more-theme="light"] #view-all .ss3-close:hover{background:#d8d8de!important}
+body[data-more-theme="light"] #view-all .ss3-grid select,
+body[data-more-theme="light"] #view-all .ss3-grid input,
+body[data-more-theme="light"] #view-all .ss3-inline input{
+  background:#e5e5ea!important;color:#1c1c1e!important;border-color:#c7c7cc!important;
+}
+body[data-more-theme="light"] #view-all .ss3-primary{
+  background:#d2d2d8!important;color:#1c1c1e!important;border:1px solid #bfc0c8!important;
+  box-shadow:0 2px 6px rgba(0,0,0,.07)!important;
+}
+/* More section segmented tabs: neutral gray buttons, with a slightly darker selected tab. */
+body[data-more-theme="light"] #view-more .more-subnav .more-tab{
+  background:#e5e5ea!important;color:#626269!important;
+  border:1px solid #d0d0d7!important;
+}
+body[data-more-theme="light"] #view-more .more-subnav .more-tab.active{
+  background:#d2d2d8!important;color:#1c1c1e!important;
+  border-color:#c1c1c9!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.06)!important;
+}
+body[data-more-theme="light"] #view-more .settings-row select{
+  background:#d8d8de!important;color:#1c1c1e!important;border-color:#bfc0c8!important;
+}
+</style>
+
 </head>
 <body>
 <header aria-hidden="true"></header>
@@ -2841,7 +3157,7 @@ body[data-more-theme="light"] #more-settings .settings-row select:focus-visible{
 <div class="settings-group settings-library-shortcuts"><h2>My Library</h2><p>Quick access to your saved titles and collections.</p><div class="library-list-links"><button type="button" class="library-link" data-library-list="watchlist"><span class="library-icon">♧</span><span><b>Watchlist</b><small>Titles you want to watch</small></span><span class="library-count" data-count-for="watchlist"></span></button><button type="button" class="library-link" data-library-list="favorites"><span class="library-icon">♡</span><span><b>Favorites</b><small>Your favorite titles</small></span><span class="library-count" data-count-for="favorites"></span></button><button type="button" class="library-link" data-library-list="history"><span class="library-icon">◴</span><span><b>History</b><small>Recently watched</small></span><span class="library-count" data-count-for="history"></span></button><button type="button" class="library-link" data-create-custom-list><span class="library-icon">＋</span><span><b>Create list</b><small>Make your own collection</small></span></button></div></div>
 <div class="settings-group"><h2>General</h2><p>Customize your site preferences.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">文</span><span class="settings-copy"><b>Language</b><small>Choose your preferred site language</small></span><select id="setting-language" aria-label="Site language"><option value="English">English</option><option value="Filipino">Filipino</option><option value="Cebuano / Bisaya">Cebuano / Bisaya</option><option value="Ilocano">Ilocano</option><option value="Kapampangan">Kapampangan</option><option value="Hiligaynon / Ilonggo">Hiligaynon / Ilonggo</option><option value="Waray">Waray</option><option value="Bikol Central">Bikol Central</option><option value="Pangasinan">Pangasinan</option><option value="Chavacano">Chavacano</option><option value="Japanese">日本語 (Japanese)</option><option value="Spanish">Español (Spanish)</option></select></div></div></div>
 <div class="settings-group"><h2>Playback</h2><p>Control how videos behave when you watch.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">▷</span><span class="settings-copy"><b>Autoplay</b><small>Automatically start playing videos</small></span><label class="switch"><input id="setting-autoplay" type="checkbox"><i></i></label></div><div class="settings-row"><span class="settings-icon">›</span><span class="settings-copy"><b>Next episode</b><small>Automatically play the next episode</small></span><label class="switch"><input id="setting-next" type="checkbox"><i></i></label></div><div class="settings-row"><span class="settings-icon">◖))</span><span class="settings-copy"><b>Default volume</b><small>Volume used when starting a video</small></span><select id="setting-volume"><option>100</option><option>75</option><option>50</option><option>25</option><option>0</option></select></div></div></div>
-<div class="settings-group"><h2>Subtitles</h2><p>Choose your preferred subtitle settings.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">▤</span><span class="settings-copy"><b>Default language</b><small>Preferred subtitle language</small></span><select id="setting-subtitle-language" aria-label="Preferred subtitle language"><option value="English">English</option><option value="Filipino">Filipino</option><option value="Cebuano / Bisaya">Cebuano / Bisaya</option><option value="Ilocano">Ilocano</option><option value="Kapampangan">Kapampangan</option><option value="Hiligaynon / Ilonggo">Hiligaynon / Ilonggo</option><option value="Waray">Waray</option><option value="Bikol Central">Bikol</option><option value="Pangasinan">Pangasinan</option><option value="Chavacano">Chavacano</option><option value="Aklanon">Aklanon</option><option value="Kinaray-a">Kinaray-a</option><option value="Ivatan">Ivatan</option><option value="Tausug">Tausug</option><option value="Maranao">Maranao</option><option value="Maguindanaon">Maguindanaon</option><option value="Yakan">Yakan</option><option value="Surigaonon">Surigaonon</option><option value="Masbatenyo">Masbatenyo</option><option value="Romblomanon">Romblomanon</option><option value="Japanese">日本語 (Japanese)</option><option value="Spanish">Español</option><option value="French">Français</option><option value="German">Deutsch</option><option value="Italian">Italiano</option><option value="Portuguese">Português</option><option value="Brazilian Portuguese">Português (Brasil)</option><option value="Chinese Simplified">简体中文</option><option value="Chinese Traditional">繁體中文</option><option value="Korean">한국어</option><option value="Arabic">العربية</option><option value="Hindi">हिन्दी</option><option value="Bengali">বাংলা</option><option value="Urdu">اردو</option><option value="Indonesian">Bahasa Indonesia</option><option value="Malay">Bahasa Melayu</option><option value="Thai">ไทย</option><option value="Vietnamese">Tiếng Việt</option><option value="Russian">Русский</option><option value="Ukrainian">Українська</option><option value="Dutch">Nederlands</option><option value="Swahili">Kiswahili</option><option value="Turkish">Türkçe</option><option value="Greek">Ελληνικά</option><option value="Polish">Polski</option><option value="Persian">فارسی</option><option value="Hebrew">עברית</option><option value="Tamil">தமிழ்</option><option value="Telugu">తెలుగు</option><option value="Nepali">नेपाली</option><option value="Punjabi">ਪੰਜਾਬੀ</option><option value="Sinhala">සිංහල</option><option value="Khmer">ខ្មែរ</option><option value="Lao">ລາວ</option><option value="Burmese">မြန်မာ</option><option value="Romanian">Română</option><option value="Swedish">Svenska</option><option value="Norwegian">Norsk</option><option value="Danish">Dansk</option><option value="Finnish">Suomi</option><option value="Czech">Čeština</option><option value="Hungarian">Magyar</option><option value="Serbian">Српски</option><option value="Croatian">Hrvatski</option><option value="Bulgarian">Български</option><option value="Amharic">አማርኛ</option><option value="Afrikaans">Afrikaans</option></select></div><div class="settings-row"><span class="settings-icon">▤</span><span class="settings-copy"><b>Auto subtitles</b><small>Automatically enable subtitles when available</small></span><label class="switch"><input id="setting-subtitles" type="checkbox"><i></i></label></div></div></div>
+<div class="settings-group"><h2>Subtitles</h2><p>Choose your preferred subtitle settings.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon apple-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"/></svg></span><span class="settings-copy"><b>Default language</b><small>Preferred subtitle language</small></span><select id="setting-subtitle-language" aria-label="Preferred subtitle language"><option value="English">English</option><option value="Filipino">Filipino</option><option value="Cebuano / Bisaya">Cebuano / Bisaya</option><option value="Ilocano">Ilocano</option><option value="Kapampangan">Kapampangan</option><option value="Hiligaynon / Ilonggo">Hiligaynon / Ilonggo</option><option value="Waray">Waray</option><option value="Bikol Central">Bikol</option><option value="Pangasinan">Pangasinan</option><option value="Chavacano">Chavacano</option><option value="Aklanon">Aklanon</option><option value="Kinaray-a">Kinaray-a</option><option value="Ivatan">Ivatan</option><option value="Tausug">Tausug</option><option value="Maranao">Maranao</option><option value="Maguindanaon">Maguindanaon</option><option value="Yakan">Yakan</option><option value="Surigaonon">Surigaonon</option><option value="Masbatenyo">Masbatenyo</option><option value="Romblomanon">Romblomanon</option><option value="Japanese">日本語 (Japanese)</option><option value="Spanish">Español</option><option value="French">Français</option><option value="German">Deutsch</option><option value="Italian">Italiano</option><option value="Portuguese">Português</option><option value="Brazilian Portuguese">Português (Brasil)</option><option value="Chinese Simplified">简体中文</option><option value="Chinese Traditional">繁體中文</option><option value="Korean">한국어</option><option value="Arabic">العربية</option><option value="Hindi">हिन्दी</option><option value="Bengali">বাংলা</option><option value="Urdu">اردو</option><option value="Indonesian">Bahasa Indonesia</option><option value="Malay">Bahasa Melayu</option><option value="Thai">ไทย</option><option value="Vietnamese">Tiếng Việt</option><option value="Russian">Русский</option><option value="Ukrainian">Українська</option><option value="Dutch">Nederlands</option><option value="Swahili">Kiswahili</option><option value="Turkish">Türkçe</option><option value="Greek">Ελληνικά</option><option value="Polish">Polski</option><option value="Persian">فارسی</option><option value="Hebrew">עברית</option><option value="Tamil">தமிழ்</option><option value="Telugu">తెలుగు</option><option value="Nepali">नेपाली</option><option value="Punjabi">ਪੰਜਾਬੀ</option><option value="Sinhala">සිංහල</option><option value="Khmer">ខ្មែរ</option><option value="Lao">ລາວ</option><option value="Burmese">မြန်မာ</option><option value="Romanian">Română</option><option value="Swedish">Svenska</option><option value="Norwegian">Norsk</option><option value="Danish">Dansk</option><option value="Finnish">Suomi</option><option value="Czech">Čeština</option><option value="Hungarian">Magyar</option><option value="Serbian">Српски</option><option value="Croatian">Hrvatski</option><option value="Bulgarian">Български</option><option value="Amharic">አማርኛ</option><option value="Afrikaans">Afrikaans</option></select></div><div class="settings-row"><span class="settings-icon apple-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h10M14 10h3"/></svg></span><span class="settings-copy"><b>Auto subtitles</b><small>Automatically enable subtitles when available</small></span><label class="switch"><input id="setting-subtitles" type="checkbox"><i></i></label></div></div></div>
 <div class="settings-group"><h2>Appearance</h2><p>Customize how the site looks.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon">☾</span><span class="settings-copy"><b>Theme</b><small>Choose your preferred appearance</small></span><select id="setting-theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></div><div class="settings-row"><span class="settings-icon">◉</span><span class="settings-copy"><b>Accent color</b><small>Choose your preferred accent color</small></span><select id="setting-accent"><option value="red">Red</option><option value="orange">Orange</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="green">Green</option><option value="pink">Pink</option><option value="teal">Teal</option><option value="yellow">Yellow</option></select></div></div></div>
 <div class="settings-group"><h2>Data</h2><p>Manage your saved viewing data.</p><div class="settings-card"><button class="settings-row settings-danger" id="clear-watch-progress"><span class="settings-icon clear-progress-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1Z"/><path d="M6 7l1 13a1.5 1.5 0 0 0 1.5 1.4h7A1.5 1.5 0 0 0 17 20L18 7"/><path d="M10 11v6M14 11v6"/></svg></span><span class="settings-copy"><b>Clear watch progress</b><small>Remove all saved playback progress</small></span><span>›</span></button></div></div></section>
 <section class="more-panel hide" id="more-install"><h1>Install STAR<span class="ss-electric-word">[STREAM]</span>?</h1><p class="more-lead">Add the website to your home screen for a faster, app-like experience.</p><div class="install-card"><div class="install-app-icon">▶</div><h2>STAR<span class="ss-electric-word">[STREAM]</span></h2><p>Stream your favorite movies and series from your home screen.</p><div class="install-action-group apple-install-group"><button class="more-primary apple-share-button" id="share-add-home-button" type="button" disabled aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg><span>Share</span></button><p class="install-action-description apple-install-help">On Apple devices: Add StarStream to your Home Screen for quick, app-like access.</p><p class="install-action-status">Available Soon</p></div><div class="install-action-group android-install-group"><button class="more-primary" id="install-app-button" type="button">Install app</button><p class="install-action-description install-android-help">On Android: Install the app for quick access from your device.</p></div><p id="install-action-status" role="status" aria-live="polite" style="margin:10px auto 0;font-size:12px;color:var(--more-muted)"></p></div></section></div></section>
@@ -3054,6 +3370,7 @@ function scrollRow(id, amount) {
 
 function navigate(view) {
   // Bottom navigation destinations are explicit: Home, Search, Movies, Series and My List.
+  const previousDestination = currentView || 'home';
   const destination = view === 'all' ? 'movies' : view;
   currentView = destination;
   document.body.dataset.currentView = destination;
@@ -3065,6 +3382,20 @@ function navigate(view) {
   document.getElementById('view-search').classList.toggle('hide', destination !== 'search');
   document.getElementById('view-all').classList.toggle('hide', !(isBrowse || (isList && false)));
   document.getElementById('view-more').classList.toggle('hide', !isMore);
+
+  // Animate the newly selected page with a short directional slide.
+  const pageOrder = {home:0, search:1, movies:2, series:3, more:4, list:4};
+  const activePage = isMore ? document.getElementById('view-more')
+    : (isBrowse ? document.getElementById('view-all')
+    : document.getElementById(destination === 'search' ? 'view-search' : 'view-home'));
+  if (activePage && previousDestination !== destination) {
+    activePage.classList.remove('ss-page-enter-forward','ss-page-enter-back');
+    activePage.style.setProperty('--ss-page-slide',
+      (pageOrder[destination] ?? 0) >= (pageOrder[previousDestination] ?? 0) ? '1' : '-1');
+    void activePage.offsetWidth;
+    activePage.classList.add((pageOrder[destination] ?? 0) >= (pageOrder[previousDestination] ?? 0)
+      ? 'ss-page-enter-forward' : 'ss-page-enter-back');
+  }
 
   document.querySelectorAll('.nav-item').forEach(button => {
     const target = button.dataset.nav;
@@ -3239,7 +3570,32 @@ function setupMovieGenrePicker(){
     const visible=movieGenresExpanded?movieGenres:movieGenres.slice(0,3);
     host.innerHTML=visible.map(([name,id,icon,wide])=>`<button type="button" class="genre-button ${wide?'wide':''} ${activeMovieGenre===id?'active':''}" data-movie-genre="${id}"><span class="genre-emoji" aria-hidden="true">${icon}</span><span>${name}</span></button>`).join('')+
       `<div class="genre-actions"><button type="button" class="genre-action" id="movie-expand-toggle"><span>${movieGenresExpanded?'Collapse':'Expand'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${movieGenresExpanded?'M5 12h14':'M12 5v14M5 12h14'}"/></svg></button><button type="button" class="genre-action more" id="movie-more-toggle"><span>More</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h12M4 18h8"/><path d="m17 16 3 3-3 3"/></svg></button></div>`;
-    document.getElementById('movie-expand-toggle').addEventListener('click',()=>{movieGenresExpanded=!movieGenresExpanded;render();});
+    document.getElementById('movie-expand-toggle').addEventListener('click',()=>{
+      const startHeight=host.getBoundingClientRect().height;
+      movieGenresExpanded=!movieGenresExpanded;
+      render();
+      const toggle=document.getElementById('movie-expand-toggle');
+      if(toggle) toggle.setAttribute('aria-expanded',String(movieGenresExpanded));
+      const endHeight=host.scrollHeight;
+      host.style.height=startHeight+'px';
+      host.style.overflow='hidden';
+      requestAnimationFrame(()=>{
+        const heightMotion=host.animate(
+          [{height:startHeight+'px'},{height:endHeight+'px'}],
+          {duration:420,easing:'cubic-bezier(.22,1,.36,1)'}
+        );
+        if(movieGenresExpanded){
+          host.querySelectorAll('.genre-button').forEach((button,index)=>{
+            button.animate(
+              [{opacity:0,transform:'translate3d(0,-7px,0) scale(.985)'},{opacity:1,transform:'translate3d(0,0,0) scale(1)'}],
+              {duration:260,delay:Math.min(index*14,126),easing:'cubic-bezier(.2,.75,.25,1)'}
+            );
+          });
+        }
+        heightMotion.onfinish=()=>{host.style.height='';host.style.overflow='';};
+        heightMotion.oncancel=()=>{host.style.height='';host.style.overflow='';};
+      });
+    });
     document.getElementById('movie-more-toggle').addEventListener('click',()=>{
       const menu=document.getElementById('movie-more-menu');
       menu.classList.toggle('hide');
@@ -4881,5 +5237,162 @@ body[data-more-theme="light"] .notice-language-panel select{
 body[data-more-theme="light"] .notice-translate:disabled{opacity:.72 !important;}
 </style>
 <!-- 🔒 LOCKED NOTICE LIQUID-GLASS OVERRIDES END -->
+
+
+<style id="starstream-120hz-inspired-collapse-motion">
+/* Smooth, frame-rate-independent-feeling Movies expand/collapse interaction.
+   This does not force the display refresh rate; the browser renders at the
+   refresh rate supported by the device. */
+#view-movies .genre-actions .genre-action,
+#view-all .genre-actions .genre-action{
+  transform:translateZ(0);
+  will-change:transform,background-color,border-color;
+  transition:transform 180ms cubic-bezier(.2,.75,.25,1),
+             background-color 180ms ease,
+             border-color 180ms ease,
+             box-shadow 180ms ease;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+#view-movies .genre-actions .genre-action:active,
+#view-all .genre-actions .genre-action:active{
+  transform:translateZ(0) scale(.965);
+}
+#movie-expand-toggle svg{
+  transform:translateZ(0);
+  transform-origin:center;
+  transition:transform 360ms cubic-bezier(.22,1,.36,1);
+}
+#movie-expand-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+#movie-genre-picker{
+  contain:layout style;
+  transform:translateZ(0);
+}
+#movie-genre-picker .genre-button{
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+@media(prefers-reduced-motion:reduce){
+  #view-movies .genre-actions .genre-action,
+  #view-all .genre-actions .genre-action,
+  #movie-expand-toggle svg{transition:none!important}
+}
+</style>
+
+
+<style id="starstream-more-menu-smooth-motion">
+/* Smooth expand/collapse for the Movies More panel. Uses compositor-friendly
+   opacity/transform plus a height cap so it feels fluid on 60Hz and 120Hz screens. */
+#movie-more-menu{
+  display:block!important;
+  max-height:1800px!important;
+  overflow:hidden!important;
+  opacity:1!important;
+  transform:translate3d(0,0,0) scale(1)!important;
+  transform-origin:top center!important;
+  visibility:visible!important;
+  transition:max-height 440ms cubic-bezier(.22,1,.36,1),
+             opacity 240ms ease,
+             transform 360ms cubic-bezier(.22,1,.36,1),
+             margin 360ms cubic-bezier(.22,1,.36,1),
+             padding 360ms cubic-bezier(.22,1,.36,1)!important;
+  will-change:max-height,opacity,transform;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+#movie-more-menu.hide{
+  display:block!important;
+  max-height:0!important;
+  opacity:0!important;
+  transform:translate3d(0,-9px,0) scale(.985)!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  margin-top:0!important;
+  margin-bottom:0!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  border-top-width:0!important;
+  border-bottom-width:0!important;
+}
+#movie-more-menu button{
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  transition:transform 180ms cubic-bezier(.2,.75,.25,1),
+             opacity 180ms ease,
+             background-color 180ms ease,
+             border-color 180ms ease!important;
+}
+#movie-more-menu button:active{transform:scale(.975);}
+#movie-more-toggle svg{
+  transform:translateZ(0);
+  transition:transform 360ms cubic-bezier(.22,1,.36,1);
+}
+#movie-more-toggle[aria-expanded="true"] svg{transform:rotate(90deg);}
+@media(prefers-reduced-motion:reduce){
+  #movie-more-menu,#movie-more-menu button,#movie-more-toggle svg{transition:none!important}
+}
+</style>
+
+<style id="starstream-systemwide-120hz-button-motion">
+/* System-wide high-refresh-rate-inspired interaction feel.
+   Uses short, compositor-friendly transitions; it does not change the display refresh rate. */
+:where(button, [role="button"], [role="tab"], input[type="button"], input[type="submit"], input[type="reset"]) {
+  -webkit-tap-highlight-color: transparent !important;
+  touch-action: manipulation;
+  transform: translateZ(0);
+  transition-property: transform, opacity, filter, box-shadow, background-color, border-color, color !important;
+  transition-duration: 200ms !important;
+  transition-timing-function: cubic-bezier(.18, .72, .22, 1) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(button, [role="button"], [role="tab"], input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):not([aria-disabled="true"]):hover {
+    filter: brightness(1.035);
+  }
+}
+:where(button, [role="button"], [role="tab"], input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):not([aria-disabled="true"]):active {
+  transform: translateZ(0) scale(.975) !important;
+  filter: brightness(.97);
+  transition-duration: 105ms !important;
+}
+:where(button, [role="button"], [role="tab"], input[type="button"], input[type="submit"], input[type="reset"]):focus-visible {
+  outline-offset: 3px;
+}
+:where(button, [role="button"], [role="tab"], input[type="button"], input[type="submit"], input[type="reset"]):disabled,
+:where(button, [role="button"], [role="tab"], input[type="button"], input[type="submit"], input[type="reset"])[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(button, [role="button"], [role="tab"], input[type="button"], input[type="submit"], input[type="reset"]) {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+</style>
 </body>
 </html>
+
+<style id="starstream-remove-library-logo-lines">
+#view-more #more-library .library-link::after,
+#view-more #more-settings .settings-library-shortcuts .library-link::after {
+  display: none !important;
+  content: none !important;
+  border: 0 !important;
+}
+</style>
+
+
+<style id="starstream-bottom-navigation-page-slide">
+/* Smooth, directional page transitions for the five main bottom navigation destinations. */
+@keyframes ssPageSlideIn {
+  from { opacity: 0; transform: translate3d(calc(var(--ss-page-slide, 1) * 22px), 0, 0); filter: blur(.8px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+.ss-page-enter-forward, .ss-page-enter-back {
+  animation: ssPageSlideIn 420ms cubic-bezier(.16,.76,.24,1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-page-enter-forward, .ss-page-enter-back { animation: none !important; }
+}
+</style>
