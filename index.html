@@ -358,6 +358,16 @@ header{
 .tmdb-credit{padding:20px;text-align:center;color:#888;font-size:10px;line-height:1.5}
 .tmdb-credit img{width:90px;vertical-align:middle;margin:0 5px}
 
+/* VidStuck full-movie player integration */
+.vidstuck-actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 12px}
+.vidstuck-watch{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:0;border-radius:9px;background:#fff;color:#09090b;font-size:13px;font-weight:800;cursor:pointer}
+.vidstuck-watch:active{transform:scale(.98)}
+.vidstuck-wrap{position:relative;width:100%;aspect-ratio:16/9;max-height: min(58vw,460px);margin:12px 0 4px;background:#000;border-radius:11px;overflow:hidden}
+.vidstuck-frame{display:block;width:100%;height:100%;border:0;background:#000}
+.vidstuck-wrap[hidden],.vidstuck-actions[hidden]{display:none!important}
+@media(max-width:600px){.vidstuck-wrap{max-height:none;aspect-ratio:16/9;margin:10px 0 4px}.vidstuck-watch{width:100%;min-height:43px}}
+
+
 @media(min-width:801px){
   .hero{height:min(78vh,820px)}
   .hero-title{font-size:78px}
@@ -3216,6 +3226,15 @@ body[data-more-theme="light"] #view-more .settings-row select{
 <p id="tmdb-detail-overview"></p>
 <p class="tmdb-detail-cast" id="tmdb-detail-cast"></p>
 
+<div class="vidstuck-actions" id="vidstuck-actions" hidden>
+  <button class="vidstuck-watch" id="vidstuck-watch" type="button">▶ Watch Full Movie</button>
+</div>
+<div class="vidstuck-wrap" id="vidstuck-wrap" hidden>
+  <iframe class="vidstuck-frame" id="vidstuck-frame"
+    title="Full movie player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+    allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+
 </div>
 </div>
 </div>
@@ -4264,6 +4283,40 @@ function setTmdbDetailTrailer(clip,title){
   // before the YouTube player is ready to receive API messages.
   setTimeout(requestPlayback,500);
 }
+
+function resetVidstuckPlayer(){
+  const wrap=document.getElementById('vidstuck-wrap');
+  const frame=document.getElementById('vidstuck-frame');
+  const actions=document.getElementById('vidstuck-actions');
+  const button=document.getElementById('vidstuck-watch');
+  if(frame) frame.src='about:blank';
+  if(wrap) wrap.hidden=true;
+  if(actions) actions.hidden=true;
+  if(button) button.textContent='▶ Watch Full Movie';
+}
+function openVidstuckPlayer(id,type,season=1,episode=1){
+  const normalizedType=type==='tv'?'tv':'movie';
+  const numericId=Number(id);
+  if(!Number.isSafeInteger(numericId)||numericId<=0) return;
+  const frame=document.getElementById('vidstuck-frame');
+  const wrap=document.getElementById('vidstuck-wrap');
+  const button=document.getElementById('vidstuck-watch');
+  // VidStuck uses /movie/{TMDB_ID} for films and
+  // /tv/{TMDB_ID}/{SEASON}/{EPISODE} for series episodes.
+  const safeSeason=Math.max(1,Math.floor(Number(season)||1));
+  const safeEpisode=Math.max(1,Math.floor(Number(episode)||1));
+  const route=normalizedType==='tv'
+    ? `tv/${numericId}/${safeSeason}/${safeEpisode}`
+    : `movie/${numericId}`;
+  const embedUrl=new URL(`https://vidstuck.cc/embed/${route}`);
+  embedUrl.searchParams.set('branding','StreameX');
+  embedUrl.searchParams.set('loading','2');
+  embedUrl.searchParams.set('back','true');
+  frame.src=embedUrl.toString();
+  wrap.hidden=false;
+  button.textContent=normalizedType==='tv'?'↻ Reload Episode':'↻ Reload Movie';
+}
+
 async function openTmdbDetails(id,type,initialVideo=null){
   const normalizedType=type==='tv'?'tv':'movie';
   const requestToken=++tmdbDetailRequestToken;
@@ -4277,6 +4330,16 @@ async function openTmdbDetails(id,type,initialVideo=null){
   const backdropEl=document.getElementById('tmdb-detail-backdrop');
   const trailerFrame=document.getElementById('tmdb-trailer-player');
   const trailerLoading=document.getElementById('tmdb-trailer-loading');
+
+  resetVidstuckPlayer();
+  const vidstuckActions=document.getElementById('vidstuck-actions');
+  const vidstuckButton=document.getElementById('vidstuck-watch');
+  if(vidstuckActions) vidstuckActions.hidden=false;
+  if(vidstuckButton){
+    vidstuckButton.textContent=normalizedType==='tv'?'▶ Watch Episode 1':'▶ Watch Full Movie';
+    vidstuckButton.onclick=()=>openVidstuckPlayer(id,normalizedType,1,1);
+  }
+
 
   if(initialVideo){
     titleEl.textContent=initialVideo.title||'Untitled';
@@ -4350,6 +4413,7 @@ async function openTmdbDetails(id,type,initialVideo=null){
   }
 }
 function closeTmdbDetails(){
+  resetVidstuckPlayer();
   tmdbDetailRequestToken++;
   const modal=document.getElementById('tmdb-modal');
   modal.classList.remove('open');
