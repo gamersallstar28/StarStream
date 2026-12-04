@@ -366,6 +366,21 @@ header{
 .vidstuck-frame{display:block;width:100%;height:100%;border:0;background:#000}
 .vidstuck-wrap[hidden],.vidstuck-actions[hidden]{display:none!important}
 @media(max-width:600px){.vidstuck-wrap{max-height:none;aspect-ratio:16/9;margin:10px 0 4px}.vidstuck-watch{width:100%;min-height:43px}}
+/* Full-viewport fallback for browsers that do not grant iframe fullscreen. */
+.vidstuck-wrap.vidstuck-fullscreen-fallback{
+  position:fixed!important;inset:0!important;z-index:2147483000!important;
+  width:100vw!important;width:100dvw!important;height:100vh!important;height:100dvh!important;
+  max-width:none!important;max-height:none!important;min-height:0!important;
+  aspect-ratio:auto!important;margin:0!important;padding:0!important;border:0!important;
+  border-radius:0!important;background:#000!important;overflow:hidden!important;
+}
+.vidstuck-wrap.vidstuck-fullscreen-fallback .vidstuck-frame{
+  position:absolute;inset:0;width:100%;height:100%;min-height:100%;
+}
+.vidstuck-exit{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(25,25,28,.82);color:#fff;font-size:23px;line-height:1;display:grid;place-items:center}
+.vidstuck-wrap:not(.vidstuck-fullscreen-fallback) .vidstuck-exit{display:none}
+html.vidstuck-playing,body.vidstuck-playing{overflow:hidden!important}
+
 
 
 @media(min-width:801px){
@@ -3230,9 +3245,14 @@ body[data-more-theme="light"] #view-more .settings-row select{
   <button class="vidstuck-watch" id="vidstuck-watch" type="button">▶ Watch Full Movie</button>
 </div>
 <div class="vidstuck-wrap" id="vidstuck-wrap" hidden>
+  <button class="vidstuck-exit" id="vidstuck-exit" type="button" aria-label="Exit full screen" onclick="exitVidstuckFullscreen()">×</button>
   <iframe class="vidstuck-frame" id="vidstuck-frame"
-    title="Full movie player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-    allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    title="Full movie player"
+    <!-- Sandbox intentionally omits allow-popups and top-navigation permissions. -->
+    sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
+    allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+    allowfullscreen="true" webkitallowfullscreen="true" loading="eager"
+    referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </div>
 
 </div>
@@ -3848,22 +3868,18 @@ function tmdbYear(item,type){const date=type==='tv'?item.first_air_date:item.rel
 // This lets the tap handler assign the iframe URL synchronously during the
 // user's click gesture, which is important for mobile autoplay permissions.
 const tmdbTrailerPreloadCache=new Map();
-function preloadTmdbTrailer(id,type,releaseItem=null){
+function preloadTmdbTrailer(id,type){
   const key=(type==='tv'?'tv':'movie')+':'+Number(id);
   if(tmdbTrailerPreloadCache.has(key)||!tmdbConfigured())return;
   const entry={ready:false,clip:null,promise:null};
   entry.promise=tmdbFetch('/'+(type==='tv'?'tv':'movie')+'/'+Number(id)+'?append_to_response=videos')
-    .then(data=>{
-      const statusItem=releaseItem||data;
-      entry.clip=selectTmdbTrailer(data.videos?.results,!tmdbIsOfficiallyReleased(statusItem,type));
-      entry.ready=true;return entry.clip;
-    })
+    .then(data=>{entry.clip=selectTmdbTrailer(data.videos?.results);entry.ready=true;return entry.clip;})
     .catch(error=>{entry.ready=true;entry.error=error;return null;});
   tmdbTrailerPreloadCache.set(key,entry);
 }
 function tmdbCard(item,type,recentlyAdded=false,rank=null){
   if(type==='all') type=item.media_type==='tv'?'tv':'movie';
-  preloadTmdbTrailer(item.id,type,item);
+  preloadTmdbTrailer(item.id,type);
   const title=escapeHTML(tmdbTitle(item,type)||'Untitled');
   const poster=item.poster_path?TMDB_IMAGE+'w342'+item.poster_path:'https://placehold.co/400x600/19191f/ffffff?text=No+Poster';
   const rating=Number(item.vote_average||0).toFixed(1);
@@ -4238,24 +4254,8 @@ async function loadTmdbCatalog(){
 }
 let ss3CurrentDetail=null;
 let tmdbDetailRequestToken=0;
-function tmdbIsOfficiallyReleased(item,type){
-  const releaseDate=type==='tv'?(item?.first_air_date||''):(item?.release_date||'');
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(releaseDate)) return false;
-  // Compare calendar dates (not timestamps) to avoid timezone boundary errors.
-  const today=new Date();
-  const todayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
-  return releaseDate<=todayKey;
-}
-function selectTmdbTrailer(videos,unreleased=false){
+function selectTmdbTrailer(videos){
   const clips=(videos||[]).filter(v=>v.site==='YouTube'&&v.key);
-  if(unreleased){
-    // Before release, prefer a teaser; only fall back when TMDB has no teaser.
-    return clips.find(v=>v.type==='Teaser'&&v.official) ||
-      clips.find(v=>v.type==='Teaser') ||
-      clips.find(v=>v.type==='Trailer'&&v.official) ||
-      clips.find(v=>v.type==='Trailer') || clips[0] || null;
-  }
-  // Once released, use the official full movie/series trailer where available.
   return clips.find(v=>v.type==='Trailer'&&v.official) ||
     clips.find(v=>v.type==='Trailer') ||
     clips.find(v=>v.type==='Teaser') || clips[0] || null;
@@ -4304,13 +4304,42 @@ function setTmdbDetailTrailer(clip,title){
   setTimeout(requestPlayback,500);
 }
 
+let vidstuckPlaceholder=null;
+function restoreVidstuckWrap(wrap){
+  if(vidstuckPlaceholder && vidstuckPlaceholder.parentNode){
+    vidstuckPlaceholder.parentNode.insertBefore(wrap,vidstuckPlaceholder);
+    vidstuckPlaceholder.remove();
+  }
+  vidstuckPlaceholder=null;
+}
+async function exitVidstuckFullscreen(){
+  const wrap=document.getElementById('vidstuck-wrap');
+  try{if(screen.orientation?.unlock) screen.orientation.unlock();}catch(e){}
+  if(document.fullscreenElement && document.exitFullscreen){
+    try{await document.exitFullscreen();}catch(e){}
+  }else if(document.webkitFullscreenElement && document.webkitExitFullscreen){
+    try{document.webkitExitFullscreen();}catch(e){}
+  }
+  if(wrap){
+    wrap.classList.remove('vidstuck-fullscreen-fallback');
+    restoreVidstuckWrap(wrap);
+  }
+  document.documentElement.classList.remove('vidstuck-playing');
+  document.body.classList.remove('vidstuck-playing');
+}
 function resetVidstuckPlayer(){
   const wrap=document.getElementById('vidstuck-wrap');
   const frame=document.getElementById('vidstuck-frame');
   const actions=document.getElementById('vidstuck-actions');
   const button=document.getElementById('vidstuck-watch');
   if(frame) frame.src='about:blank';
-  if(wrap) wrap.hidden=true;
+  if(wrap){
+    wrap.hidden=true;
+    wrap.classList.remove('vidstuck-fullscreen-fallback');
+    restoreVidstuckWrap(wrap);
+  }
+  document.documentElement.classList.remove('vidstuck-playing');
+  document.body.classList.remove('vidstuck-playing');
   if(actions) actions.hidden=true;
   if(button) button.textContent='▶ Watch Full Movie';
 }
@@ -4321,8 +4350,8 @@ function openVidstuckPlayer(id,type,season=1,episode=1){
   const frame=document.getElementById('vidstuck-frame');
   const wrap=document.getElementById('vidstuck-wrap');
   const button=document.getElementById('vidstuck-watch');
-  // VidStuck uses /movie/{TMDB_ID} for films and
-  // /tv/{TMDB_ID}/{SEASON}/{EPISODE} for series episodes.
+  if(!frame||!wrap) return;
+
   const safeSeason=Math.max(1,Math.floor(Number(season)||1));
   const safeEpisode=Math.max(1,Math.floor(Number(episode)||1));
   const route=normalizedType==='tv'
@@ -4332,9 +4361,40 @@ function openVidstuckPlayer(id,type,season=1,episode=1){
   embedUrl.searchParams.set('branding','StreameX');
   embedUrl.searchParams.set('loading','2');
   embedUrl.searchParams.set('back','true');
-  frame.src=embedUrl.toString();
+
+  // Move the player outside the scrolling details modal so its fixed viewport
+  // layer cannot be clipped by the modal's overflow or transformed ancestors.
+  if(wrap.parentNode!==document.body){
+    vidstuckPlaceholder=document.createComment('VidStuck player position');
+    wrap.parentNode.insertBefore(vidstuckPlaceholder,wrap);
+    document.body.appendChild(wrap);
+  }
   wrap.hidden=false;
-  button.textContent=normalizedType==='tv'?'↻ Reload Episode':'↻ Reload Movie';
+  wrap.classList.add('vidstuck-fullscreen-fallback');
+  document.documentElement.classList.add('vidstuck-playing');
+  document.body.classList.add('vidstuck-playing');
+  if(button) button.textContent=normalizedType==='tv'?'Opening episode…':'Opening movie…';
+
+  // Start iframe navigation during the tap. The provider controls its own
+  // playback; a parent page cannot force-play a cross-origin iframe.
+  frame.src=embedUrl.toString();
+
+  // Best-effort native fullscreen + landscape lock. These APIs require a
+  // browser-supported user gesture; iOS Safari may reject orientation locking.
+  try{
+    const request=wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+    if(request){
+      const result=request.call(wrap);
+      if(result && typeof result.then==='function'){
+        result.then(()=>{
+          try{if(screen.orientation?.lock) screen.orientation.lock('landscape').catch(()=>{});}catch(e){}
+        }).catch(()=>{});
+      } else {
+        try{if(screen.orientation?.lock) screen.orientation.lock('landscape').catch(()=>{});}catch(e){}
+      }
+    }
+  }catch(error){ /* CSS full-viewport mode remains active as fallback. */ }
+  if(button) button.textContent=normalizedType==='tv'?'↻ Reload Episode':'↻ Reload Movie';
 }
 
 async function openTmdbDetails(id,type,initialVideo=null){
@@ -4417,7 +4477,7 @@ async function openTmdbDetails(id,type,initialVideo=null){
     castEl.textContent='Cast: '+((data.credits?.cast||[]).slice(0,5).map(x=>x.name).join(', ')||'Not available');
     const backdrop=data.backdrop_path?TMDB_IMAGE+'w1280'+data.backdrop_path:(data.poster_path?TMDB_IMAGE+'w500'+data.poster_path:(initialVideo?.tmdb_backdrop_url||initialVideo?.tmdb_poster_url||''));
     backdropEl.style.backgroundImage=backdrop?`url("${backdrop}")`:'none';
-    const detailClip=selectTmdbTrailer(data.videos?.results,!tmdbIsOfficiallyReleased(data,normalizedType));
+    const detailClip=selectTmdbTrailer(data.videos?.results);
     const currentClip=preloadEntry?.clip;
     if(detailClip && !trailerStarted){
       setTmdbDetailTrailer(detailClip,title);
