@@ -358,28 +358,34 @@ header{
 .tmdb-credit{padding:20px;text-align:center;color:#888;font-size:10px;line-height:1.5}
 .tmdb-credit img{width:90px;vertical-align:middle;margin:0 5px}
 
-/* VidStuck full-movie player integration */
-.vidstuck-actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 12px}
-.vidstuck-watch{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:0;border-radius:9px;background:#fff;color:#09090b;font-size:13px;font-weight:800;cursor:pointer}
-.vidstuck-watch:active{transform:scale(.98)}
-.vidstuck-wrap{position:relative;width:100%;aspect-ratio:16/9;max-height: min(58vw,460px);margin:12px 0 4px;background:#000;border-radius:11px;overflow:hidden}
-.vidstuck-frame{display:block;width:100%;height:100%;border:0;background:#000}
-.vidstuck-wrap[hidden],.vidstuck-actions[hidden]{display:none!important}
-@media(max-width:600px){.vidstuck-wrap{max-height:none;aspect-ratio:16/9;margin:10px 0 4px}.vidstuck-watch{width:100%;min-height:43px}}
+/* VidLink full-movie player integration */
+.vidlink-actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 12px}
+.vidlink-watch{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:0;border-radius:9px;background:#fff;color:#09090b;font-size:13px;font-weight:800;cursor:pointer}
+.vidlink-watch:active{transform:scale(.98)}
+.vidlink-wrap{position:relative;width:100%;aspect-ratio:16/9;max-height: min(58vw,460px);margin:12px 0 4px;background:#000;border-radius:11px;overflow:hidden}
+.vidlink-frame{display:block;width:100%;height:100%;border:0;background:#000}
+.vidlink-wrap[hidden],.vidlink-actions[hidden]{display:none!important}
+.vidlink-anime{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px;padding:11px;border-radius:11px;background:rgba(255,255,255,.07)}
+.vidlink-anime[hidden]{display:none!important}
+.vidlink-anime-label{flex:1 1 100%;font-size:12px;font-weight:700;opacity:.8}
+.vidlink-anime input{width:76px;min-height:40px;padding:8px 10px;border:1px solid rgba(255,255,255,.25);border-radius:9px;background:rgba(0,0,0,.35);color:#fff;font-size:14px}
+.vidlink-anime button{min-height:40px;padding:8px 14px;border:0;border-radius:9px;background:#fff;color:#09090b;font-size:13px;font-weight:800;cursor:pointer}
+.vidlink-anime button.alt{background:rgba(255,255,255,.16);color:#fff}
+@media(max-width:600px){.vidlink-wrap{max-height:none;aspect-ratio:16/9;margin:10px 0 4px}.vidlink-watch{width:100%;min-height:43px}}
 /* Full-viewport fallback for browsers that do not grant iframe fullscreen. */
-.vidstuck-wrap.vidstuck-fullscreen-fallback{
+.vidlink-wrap.vidlink-fullscreen-fallback{
   position:fixed!important;inset:0!important;z-index:2147483000!important;
   width:100vw!important;width:100dvw!important;height:100vh!important;height:100dvh!important;
   max-width:none!important;max-height:none!important;min-height:0!important;
   aspect-ratio:auto!important;margin:0!important;padding:0!important;border:0!important;
   border-radius:0!important;background:#000!important;overflow:hidden!important;
 }
-.vidstuck-wrap.vidstuck-fullscreen-fallback .vidstuck-frame{
+.vidlink-wrap.vidlink-fullscreen-fallback .vidlink-frame{
   position:absolute;inset:0;width:100%;height:100%;min-height:100%;
 }
-.vidstuck-exit{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(25,25,28,.82);color:#fff;font-size:23px;line-height:1;display:grid;place-items:center}
-.vidstuck-wrap:not(.vidstuck-fullscreen-fallback) .vidstuck-exit{display:none}
-html.vidstuck-playing,body.vidstuck-playing{overflow:hidden!important}
+.vidlink-exit{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(25,25,28,.82);color:#fff;font-size:23px;line-height:1;display:grid;place-items:center}
+.vidlink-wrap:not(.vidlink-fullscreen-fallback) .vidlink-exit{display:none}
+html.vidlink-playing,body.vidlink-playing{overflow:hidden!important}
 
 
 
@@ -2028,48 +2034,14 @@ body[data-more-theme="light"] #movie-more-menu .ss3-grid select{background:#fff!
 body[data-more-theme="light"] #movie-more-menu .ss3-close{background:#e5e5ea!important;color:#1c1c1e!important;border-color:#d1d1d6!important}
 
 
-/* StarStream dual-source player: scoped styles, isolated from the rest of the site. */
-.ss-player{position:relative;width:100%;aspect-ratio:16/9;max-height:70vh;background:#000;border-radius:10px;overflow:hidden;user-select:none;margin:0 0 10px}
-.ss-player:fullscreen{max-height:none;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
-.ss-player video{display:block;width:100%;height:100%;background:#000;object-fit:contain}
-.ss-player .ss-embed{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;display:none}
-.ss-player.ss-embed-mode video,.ss-player.ss-embed-mode .ss-spin,.ss-player.ss-embed-mode .ss-big,.ss-player.ss-embed-mode .ss-controls,.ss-player.ss-embed-mode .ss-toast{display:none!important}
-.ss-player.ss-embed-mode .ss-embed{display:block}
-.ss-player .ss-big{position:absolute;inset:0;display:grid;place-items:center;border:0;background:none;cursor:pointer}
-.ss-player .ss-big span{width:76px;height:76px;border-radius:50%;background:#f5c518;color:#09090b;display:grid;place-items:center;transition:transform .15s}
-.ss-player .ss-big:active span{transform:scale(.95)}
-.ss-player .ss-big svg{width:34px;height:34px;fill:currentColor;margin-left:4px}
-.ss-player:not(.ss-paused) .ss-big{display:none}
-.ss-player .ss-spin{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border:4px solid #fff3;border-top-color:#f5c518;border-radius:50%;animation:ss-spin 1s linear infinite;display:none;pointer-events:none}
-.ss-player.ss-loading .ss-spin{display:block}
-@keyframes ss-spin{to{transform:rotate(360deg)}}
-.ss-player .ss-controls{position:absolute;left:0;right:0;bottom:0;padding:25px 12px 8px;background:linear-gradient(transparent,rgba(0,0,0,.9));transition:opacity .25s}
-.ss-player.ss-idle:not(.ss-paused) .ss-controls{opacity:0;pointer-events:none}
-.ss-player .ss-seek{position:relative;height:20px;display:flex;align-items:center;cursor:pointer;touch-action:pan-y}
-.ss-player .ss-track{position:relative;width:100%;height:4px;background:#ffffff55;border-radius:3px}
-.ss-player .ss-buffer,.ss-player .ss-current{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
-.ss-player .ss-buffer{background:#ffffff70}.ss-player .ss-current{background:#f5c518}
-.ss-player .ss-knob{position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;background:#fff;border-radius:50%;transform:scale(0)}
-.ss-player .ss-seek:hover .ss-knob,.ss-player .ss-seek:focus-within .ss-knob{transform:scale(1)}
-.ss-player .ss-controls-row{display:flex;align-items:center;gap:4px}
-.ss-player .ss-spacer{flex:1}
-.ss-player button.ss-btn{background:none;border:0;color:#fff;width:36px;height:36px;border-radius:6px;cursor:pointer;display:grid;place-items:center;padding:0}
-.ss-player button.ss-btn:active{background:#ffffff24}
-.ss-player button.ss-btn svg{width:22px;height:22px;fill:currentColor}
-.ss-player .ss-time{font-size:12px;font-variant-numeric:tabular-nums;color:#ddd;margin:0 5px;white-space:nowrap}
-.ss-player .ss-volume{width:0;opacity:0;transition:width .2s,opacity .2s;accent-color:#f5c518}
-.ss-player .ss-volume-box{display:flex;align-items:center}
-.ss-player .ss-volume-box:hover .ss-volume,.ss-player .ss-volume:focus{width:68px;opacity:1}
-.ss-player .ss-menu{position:absolute;right:10px;bottom:62px;background:#19191f;border:1px solid #ffffff30;border-radius:9px;padding:10px 12px;display:none;gap:9px;flex-direction:column;min-width:170px;color:#fff}
-.ss-player .ss-menu.open{display:flex}
-.ss-player .ss-menu label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
-.ss-player .ss-menu select{background:#09090b;color:#fff;border:1px solid #ffffff40;border-radius:5px;padding:5px;max-width:105px}
-.ss-player .ss-toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#000c;padding:5px 12px;border-radius:6px;font-size:13px;color:#fff;opacity:0;transition:opacity .2s;pointer-events:none}
-.ss-player .ss-toast.on{opacity:1}
-.ss-player button:focus-visible,.ss-player select:focus-visible,.ss-player input:focus-visible{outline:2px solid #f5c518;outline-offset:2px}
-@media(max-width:600px){.ss-player{max-height:none}.ss-player .ss-time{font-size:11px;margin:0 2px}.ss-player button.ss-btn{width:33px;height:34px}.ss-player .ss-volume-box:hover .ss-volume{width:48px}}
-@media(prefers-reduced-motion:reduce){.ss-player *{transition:none!important}}
-
+/* Anime page */
+#view-anime{padding:38px 12px 120px;min-height:100vh}
+@media(min-width:701px){#view-anime{padding:38px 28px 120px;max-width:1000px;margin:0 auto}}
+.anime-tabs{display:flex;gap:8px;margin:0 0 16px}
+.anime-tab{min-height:36px;padding:7px 16px;border:0;border-radius:999px;background:#28282c;color:#d4d4d8;font-size:13px;font-weight:700;cursor:pointer}
+.anime-tab.active{background:#fff;color:#09090b}
+.anime-more{display:block;margin:22px auto 0;min-height:42px;padding:10px 22px;border:0;border-radius:10px;background:#28282c;color:#fff;font-size:13px;font-weight:800;cursor:pointer}
+.anime-more[hidden]{display:none!important}
 </style>
 
 <style id="system-inspired-movies-more">
@@ -3173,6 +3145,14 @@ body[data-more-theme="light"] #view-more .settings-row select{
 <div class="section-head"><h2 class="section-title">Series</h2><div class="arrows"><button class="arrow" aria-label="Scroll Series left" onclick="scrollRow('tmdb-tv-row',-330)">‹</button><button class="arrow" aria-label="Scroll Series right" onclick="scrollRow('tmdb-tv-row',330)">›</button></div></div>
 <div class="row" id="tmdb-tv-row"><p class="empty">Loading popular series…</p></div>
 </section>
+<section class="section tmdb-section">
+<div class="section-head"><h2 class="section-title">Anime Series</h2><div class="arrows"><button class="arrow" aria-label="Scroll Anime Series left" onclick="scrollRow('tmdb-anime-tv-row',-330)">‹</button><button class="arrow" aria-label="Scroll Anime Series right" onclick="scrollRow('tmdb-anime-tv-row',330)">›</button></div></div>
+<div class="row" id="tmdb-anime-tv-row"><p class="empty">Loading anime series…</p></div>
+</section>
+<section class="section tmdb-section">
+<div class="section-head"><h2 class="section-title">Anime Movies</h2><div class="arrows"><button class="arrow" aria-label="Scroll Anime Movies left" onclick="scrollRow('tmdb-anime-movie-row',-330)">‹</button><button class="arrow" aria-label="Scroll Anime Movies right" onclick="scrollRow('tmdb-anime-movie-row',330)">›</button></div></div>
+<div class="row" id="tmdb-anime-movie-row"><p class="empty">Loading anime movies…</p></div>
+</section>
 <div id="discovery-shelves"></div>
 <div id="category-sections"></div>
 <div class="status" id="home-status">Connecting to StarStream…</div>
@@ -3189,6 +3169,16 @@ body[data-more-theme="light"] #view-more .settings-row select{
 </div>
 <div class="grid" id="search-grid"></div>
 <div id="search-movie-groups" class="search-movie-groups" aria-label="Browse movies by category"></div>
+</section>
+<section class="page hide" id="view-anime" aria-label="Anime">
+<h1 class="page-title">Anime</h1>
+<p class="all-subtitle">Mga anime series at pelikula. Pindutin ang isa para manood (Sub / Dub).</p>
+<div class="anime-tabs" role="tablist" aria-label="Anime category">
+  <button type="button" class="anime-tab active" role="tab" aria-selected="true" data-anime-kind="tv">Series</button>
+  <button type="button" class="anime-tab" role="tab" aria-selected="false" data-anime-kind="movie">Movies</button>
+</div>
+<div class="grid" id="anime-grid"><p class="empty">Loading anime…</p></div>
+<button type="button" class="anime-more" id="anime-more" hidden>Load more</button>
 </section>
 <section class="page hide" id="view-all">
 <h1 class="page-title" id="all-title">Movies</h1>
@@ -3258,42 +3248,15 @@ body[data-more-theme="light"] #view-more .settings-row select{
 <button type="button" class="nav-item" data-nav="search" onclick="navigate('search')"><svg viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"></circle><path d="m16.2 16.2 5 5"></path></svg>Search</button>
 <button type="button" class="nav-item" data-nav="movies" onclick="navigate('movies')"><span class="nav-movies-emoji" aria-hidden="true">🎬</span><span>Movies</span></button>
 <button type="button" class="nav-item" data-nav="series" onclick="navigate('series')"><svg viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m8 2 4 3 4-3"></path></svg>Series</button>
+<button type="button" class="nav-item" data-nav="anime" onclick="navigate('anime')"><span class="nav-movies-emoji" aria-hidden="true">🍥</span><span>Anime</span></button>
 <button type="button" class="nav-item" data-nav="more" onclick="navigate('more')"><svg viewbox="0 0 24 24"><circle cx="5" cy="12" fill="currentColor" r="1.5"></circle><circle cx="12" cy="12" fill="currentColor" r="1.5"></circle><circle cx="19" cy="12" fill="currentColor" r="1.5"></circle></svg>More</button>
 </nav>
 </div>
 <div aria-label="Video player" aria-modal="true" class="modal" id="player-modal" role="dialog">
 <div class="modal-box">
 <div class="modal-head"><b class="modal-title" id="player-title">Now Playing</b><button class="close" id="player-close">✕ Close</button></div>
-<div class="ss-player ss-paused" id="ss-player" tabindex="0" aria-label="StarStream video player">
-  <video id="ss-video" playsinline preload="metadata" crossorigin="anonymous" x-webkit-airplay="allow"></video>
-  <iframe class="ss-embed" id="ss-embed" title="External video player"
-    allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-    allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  <div class="ss-spin"></div>
-  <div class="ss-toast" id="ss-toast"></div>
-  <button class="ss-big" id="ss-big" type="button" aria-label="Play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
-  <div class="ss-menu" id="ss-menu">
-    <label>Speed <select id="ss-speed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
-    <label>Quality <select id="ss-quality"><option value="-1">Auto</option></select></label>
-    <label>Subtitles <select id="ss-subs"><option value="-1">Off</option></select></label>
-  </div>
-  <div class="ss-controls">
-    <div class="ss-seek" id="ss-seek" role="slider" tabindex="0" aria-label="Seek video">
-      <div class="ss-track"><div class="ss-buffer" id="ss-buffer"></div><div class="ss-current" id="ss-current"></div><div class="ss-knob" id="ss-knob"></div></div>
-    </div>
-    <div class="ss-controls-row">
-      <button class="ss-btn" id="ss-play" type="button" aria-label="Play/Pause"></button>
-      <button class="ss-btn" id="ss-back" type="button" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 11-6 6H4a8 8 0 108-8z"/></svg></button>
-      <button class="ss-btn" id="ss-forward" type="button" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7a6 6 0 106 6h2a8 8 0 11-8-8z"/></svg></button>
-      <div class="ss-volume-box"><button class="ss-btn" id="ss-mute" type="button" aria-label="Mute"></button><input class="ss-volume" id="ss-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume"></div>
-      <span class="ss-time" id="ss-time">0:00 / 0:00</span>
-      <span class="ss-spacer"></span>
-      <button class="ss-btn" id="ss-settings" type="button" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg></button>
-      <button class="ss-btn" id="ss-pip" type="button" aria-label="Picture in picture"><svg viewBox="0 0 24 24"><path d="M19 7h-8v6h8zm4 12V4.9C23 3.8 22.1 3 21 3H3C1.9 3 1 3.8 1 4.9V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .1H3V4.9h18z"/></svg></button>
-      <button class="ss-btn" id="ss-fullscreen" type="button" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7zm-2-4h2V7h3V5H5zm12 7h-3v2h5v-5h-2zM14 5v2h3v3h2V5z"/></svg></button>
-    </div>
-  </div>
-</div>
+<video class="player hide" controls="" id="video-player" playsinline="" preload="metadata" x-webkit-airplay="allow"></video>
+<iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="" class="player hide" id="iframe-player" referrerpolicy="strict-origin-when-cross-origin" title="Video player"></iframe>
 <p class="player-note" id="player-description"></p>
 </div>
 </div>
@@ -3312,12 +3275,19 @@ body[data-more-theme="light"] #view-more .settings-row select{
 <p id="tmdb-detail-overview"></p>
 <p class="tmdb-detail-cast" id="tmdb-detail-cast"></p>
 
-<div class="vidstuck-actions" id="vidstuck-actions" hidden>
-  <button class="vidstuck-watch" id="vidstuck-watch" type="button">▶ Watch Full Movie</button>
+<div class="vidlink-actions" id="vidlink-actions" hidden>
+  <button class="vidlink-watch" id="vidlink-watch" type="button">▶ Watch Full Movie</button>
 </div>
-<div class="vidstuck-wrap" id="vidstuck-wrap" hidden>
-  <button class="vidstuck-exit" id="vidstuck-exit" type="button" aria-label="Exit full screen" onclick="exitVidstuckFullscreen()">×</button>
-  <iframe class="vidstuck-frame" id="vidstuck-frame"
+<div class="vidlink-anime" id="vidlink-anime" hidden>
+  <div class="vidlink-anime-label" id="vidlink-anime-label">Anime</div>
+  <input id="vidlink-anime-ep" type="number" min="1" value="1" inputmode="numeric" aria-label="Episode number">
+  <button type="button" id="vidlink-anime-sub">▶ Sub</button>
+  <button type="button" id="vidlink-anime-dub">▶ Dub</button>
+  <button type="button" class="alt" id="vidlink-anime-fb">Fallback</button>
+</div>
+<div class="vidlink-wrap" id="vidlink-wrap" hidden>
+  <button class="vidlink-exit" id="vidlink-exit" type="button" aria-label="Exit full screen" onclick="exitVidlinkFullscreen()">×</button>
+  <iframe class="vidlink-frame" id="vidlink-frame"
     title="Full movie player"
     allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
     allowfullscreen="true" webkitallowfullscreen="true" loading="eager"
@@ -3501,13 +3471,15 @@ function navigate(view) {
 
   document.getElementById('view-home').classList.toggle('hide', destination !== 'home');
   document.getElementById('view-search').classList.toggle('hide', destination !== 'search');
+  document.getElementById('view-anime').classList.toggle('hide', destination !== 'anime');
   document.getElementById('view-all').classList.toggle('hide', !(isBrowse || (isList && false)));
   document.getElementById('view-more').classList.toggle('hide', !isMore);
 
   // Animate the newly selected page with a short directional slide.
-  const pageOrder = {home:0, search:1, movies:2, series:3, more:4, list:4};
+  const pageOrder = {home:0, search:1, movies:2, series:3, anime:4, more:5, list:5};
   const activePage = isMore ? document.getElementById('view-more')
     : (isBrowse ? document.getElementById('view-all')
+    : destination === 'anime' ? document.getElementById('view-anime')
     : document.getElementById(destination === 'search' ? 'view-search' : 'view-home'));
   if (activePage && previousDestination !== destination) {
     activePage.classList.remove('ss-page-enter-forward','ss-page-enter-back');
@@ -3548,6 +3520,8 @@ function navigate(view) {
     document.getElementById('movie-results-head').classList.remove('hide');
     activeCategory = 'all';
     loadSeriesBrowse('/tv/popular','Popular Series');
+  } else if (destination === 'anime') {
+    loadAnimePage(animeKind,1);
   } else if (isList) {
     document.getElementById('all-title').textContent = 'My Saved List';
     document.getElementById('all-subtitle').classList.add('hide');
@@ -3856,229 +3830,71 @@ async function loadMovieBrowse(endpoint,label){
   }
 }
 
-// StarStream dual-source player controller.
-let ssHlsInstance = null;
-let ssIdleTimer = null;
-let ssToastTimer = null;
-let ssPositionKey = null;
-
-function ss$(id){return document.getElementById(id);}
-const SS_ICON = {
-  play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
-  pause:'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
-  volume:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0014 8v8a4.5 4.5 0 002.5-4z"/></svg>',
-  mute:'<svg viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0014 8v2.2l2.4 2.4c.1-.2.1-.4.1-.6zM19 12c0 .9-.2 1.8-.5 2.6l1.5 1.5A8.8 8.8 0 0021 12c0-4.3-3-7.9-7-8.8v2.1c2.9.9 5 3.5 5 6.7zM4.3 3 3 4.3 7.7 9H3v6h4l5 5v-6.7l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 003.69-1.81L19.7 21 21 19.7l-9-9zM12 4 9.9 6.1 12 8.2z"/></svg>'
-};
-ss$('ss-play').innerHTML=SS_ICON.play;
-ss$('ss-mute').innerHTML=SS_ICON.volume;
-
-function ssFormatTime(t){
-  if(!Number.isFinite(t))return '0:00';
-  const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=Math.floor(t%60);
-  return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0');
+function stopPlayback() {
+  const video = document.getElementById('video-player');
+  const frame = document.getElementById('iframe-player');
+  if (hlsInstance) { hlsInstance.destroy(); hlsInstance=null; }
+  video.pause(); video.removeAttribute('src'); video.load();
+  frame.src='about:blank';
+  video.classList.add('hide'); frame.classList.add('hide');
 }
-function ssToast(message){
-  const el=ss$('ss-toast');el.textContent=message;el.classList.add('on');
-  clearTimeout(ssToastTimer);ssToastTimer=setTimeout(()=>el.classList.remove('on'),1100);
-}
-function ssToggle(){
-  const video=ss$('ss-video');
-  if(video.paused)video.play().catch(()=>ssToast('Tap Play to start the video'));
-  else video.pause();
-}
-function ssSeekBy(delta){
-  const video=ss$('ss-video');
-  if(!Number.isFinite(video.duration))return;
-  video.currentTime=Math.max(0,Math.min(video.duration,video.currentTime+delta));
-  ssToast((delta>0?'+':'')+delta+'s');
-}
-function ssSetVolume(value){
-  const video=ss$('ss-video');
-  video.volume=Math.max(0,Math.min(1,value));video.muted=video.volume===0;
-  ss$('ss-volume').value=video.volume;
-  ssToast('Volume '+Math.round(video.volume*100)+'%');
-}
-function ssStopEmbed(){
-  ss$('ss-embed').src='about:blank';
-  ss$('ss-player').classList.remove('ss-embed-mode');
-}
-function ssResetMenus(){
-  ss$('ss-quality').innerHTML='<option value="-1">Auto</option>';
-  ss$('ss-subs').innerHTML='<option value="-1">Off</option>';
-  const video=ss$('ss-video');
-  Array.from(video.querySelectorAll('track')).forEach(track=>track.remove());
-  try{Array.from(video.textTracks).forEach(track=>track.mode='disabled');}catch(e){}
-}
-function ssLoadSource(raw){
-  const stream=safeURL(raw);
-  if(!stream){ssToast('Hindi valid ang video URL');return false;}
-  const video=ss$('ss-video');
-  ssStopEmbed();
-  if(ssHlsInstance){ssHlsInstance.destroy();ssHlsInstance=null;}
-  video.pause();video.removeAttribute('src');video.load();
-  ssPositionKey='starstream_player_pos:'+stream;
-  ssResetMenus();
-  const path=new URL(stream).pathname.toLowerCase();
-  const isHls=path.endsWith('.m3u8');
-  const isDirect=/\.(mp4|webm|ogg|ogv|m4v)$/.test(path);
-  if(isHls && !video.canPlayType('application/vnd.apple.mpegurl') && window.Hls && Hls.isSupported()){
-    ssHlsInstance=new Hls({enableWorker:true,capLevelToPlayerSize:true});
-    ssHlsInstance.loadSource(stream);ssHlsInstance.attachMedia(video);
-    ssHlsInstance.on(Hls.Events.MANIFEST_PARSED,(_,data)=>{
-      const quality=ss$('ss-quality');
-      data.levels.forEach((level,index)=>{
-        const option=document.createElement('option');option.value=index;
-        option.textContent=level.height?level.height+'p':Math.round(level.bitrate/1000)+'k';
-        quality.appendChild(option);
-      });
-    });
-    ssHlsInstance.on(Hls.Events.ERROR,(_,data)=>{
-      if(data.fatal)ssToast('Hindi ma-load ang video stream');
-    });
-  }else if(isHls || isDirect){
-    video.src=stream;
-  }else{
-    // Non-file URLs are treated as external player embed URLs.
-    video.pause();video.removeAttribute('src');video.load();
-    ss$('ss-embed').src=stream;
-    ss$('ss-player').classList.add('ss-embed-mode');
-    return true;
-  }
-  try{
-    const saved=parseFloat(localStorage.getItem(ssPositionKey));
-    if(saved>5)video.addEventListener('loadedmetadata',()=>{video.currentTime=saved;},{once:true});
-  }catch(e){}
-  return true;
-}
-function ssUpdateUI(){
-  const video=ss$('ss-video'),duration=video.duration||0,current=video.currentTime||0;
-  const percent=duration?current/duration*100:0;
-  ss$('ss-current').style.width=percent+'%';
-  ss$('ss-knob').style.left=percent+'%';
-  ss$('ss-time').textContent=ssFormatTime(current)+' / '+ssFormatTime(duration);
-  if(video.buffered.length){
-    ss$('ss-buffer').style.width=(duration?video.buffered.end(video.buffered.length-1)/duration*100:0)+'%';
-  }
-}
-function ssWake(){
-  const player=ss$('ss-player');player.classList.remove('ss-idle');
-  clearTimeout(ssIdleTimer);
-  ssIdleTimer=setTimeout(()=>{if(!ss$('ss-video').paused)player.classList.add('ss-idle');},2600);
-}
-function ssFullscreen(){
-  const player=ss$('ss-player');
-  if(document.fullscreenElement)document.exitFullscreen?.();
-  else if(player.requestFullscreen)player.requestFullscreen().catch(()=>ss$('ss-video').webkitEnterFullscreen?.());
-  else ss$('ss-video').webkitEnterFullscreen?.();
-}
-function stopPlayback(){
-  const video=ss$('ss-video');
-  if(ssHlsInstance){ssHlsInstance.destroy();ssHlsInstance=null;}
-  video.pause();video.removeAttribute('src');video.load();
-  ss$('ss-embed').src='about:blank';
-  ss$('ss-player').classList.remove('ss-embed-mode','ss-loading','ss-idle');
-  ss$('ss-player').classList.add('ss-paused');
-  ss$('ss-menu').classList.remove('open');
-  ssPositionKey=null;
-  clearTimeout(ssIdleTimer);
-}
-async function openPlayer(item){
-  if(!item)return;
-  ss$('player-title').textContent=item.title||'Now Playing';
-  ss$('player-description').textContent=item.description||'';
-  ss$('player-modal').classList.add('open');
+async function openPlayer(v) {
+  if (!v) return;
+  const stream = safeURL(v.video_stream_url);
+  document.getElementById('player-title').textContent = v.title || 'Now Playing';
+  document.getElementById('player-description').textContent = v.description || '';
+  document.getElementById('player-modal').classList.add('open');
   stopPlayback();
-  currentVideo=item;
-  const stream=safeURL(item.video_stream_url);
-  if(!stream){
-    ss$('player-description').textContent='A valid HTTPS video_stream_url is not configured for this title.';
+  currentVideo = v;
+  if (!stream) {
+    document.getElementById('player-description').textContent = 'A valid HTTPS video_stream_url is not configured for this title.';
     return;
   }
-  const loaded=ssLoadSource(stream);
-  if(loaded && !ss$('ss-player').classList.contains('ss-embed-mode')){
-    const prefs=(()=>{try{return JSON.parse(localStorage.getItem('StarStream_more_settings_v1')||'{}');}catch(e){return {};}})();
-    ss$('ss-video').volume=Math.max(0,Math.min(100,Number(prefs.volume??100)))/100;
-    if(prefs.autoplay!==false){try{await ss$('ss-video').play();}catch(e){}}
+  const video = document.getElementById('video-player');
+  const frame = document.getElementById('iframe-player');
+  const path = new URL(stream).pathname.toLowerCase();
+  const isHls = path.endsWith('.m3u8') || /\.m3u8($|\?)/i.test(stream);
+  const isMp4 = path.endsWith('.mp4') || /\.mp4($|\?)/i.test(stream);
+  if (isHls || isMp4) {
+    video.classList.remove('hide');
+    if (isHls && !video.canPlayType('application/vnd.apple.mpegurl') && window.Hls && Hls.isSupported()) {
+      hlsInstance = new Hls({
+        enableWorker: true,
+        lowLatencyMode: false,
+        capLevelToPlayerSize: true,
+        startLevel: -1,
+        maxBufferLength: 30,
+        maxMaxBufferLength: 60,
+        backBufferLength: 30,
+        abrEwmaDefaultEstimate: 500000,
+        abrBandWidthFactor: 0.85,
+        abrBandWidthUpFactor: 0.7
+      });
+      hlsInstance.loadSource(stream);
+      hlsInstance.attachMedia(video);
+      hlsInstance.on(Hls.Events.ERROR, (_,data) => {
+        if (data.fatal) document.getElementById('player-description').textContent='Unable to load this stream. Check the video URL and CORS settings.';
+      });
+    } else {
+      video.src=stream;
+    }
+    const savedPrefs = (()=>{try{return JSON.parse(localStorage.getItem('StarStream_more_settings_v1')||'{}')}catch{return {}}})();
+    video.volume = Math.max(0, Math.min(100, Number(savedPrefs.volume ?? 100))) / 100;
+    if (savedPrefs.autoplay !== false) { try { await video.play(); } catch { /* Browser may require the user to press Play. */ } }
+  } else {
+    frame.classList.remove('hide');
+    frame.src=stream;
   }
-  if(db && item.video_id!=null){
-    try{await db.from('videos').update({views_count:Number(item.views_count||0)+1}).eq('video_id',item.video_id);}
-    catch(error){console.warn('View count was not updated:',error);}
+  // Best-effort view counter update. The page remains usable if RLS blocks updates.
+  if (db && v.video_id != null) {
+    try { await db.from('videos').update({views_count:Number(v.views_count||0)+1}).eq('video_id',v.video_id); } catch(e) { console.warn('View count was not updated:',e); }
   }
 }
-function closePlayer(){
+function closePlayer() {
   stopPlayback();
-  ss$('player-modal').classList.remove('open');
+  document.getElementById('player-modal').classList.remove('open');
   currentVideo=null;
 }
-
-// Player media events and controls.
-const ssVideo=ss$('ss-video'),ssPlayer=ss$('ss-player');
-['timeupdate','progress','loadedmetadata','durationchange'].forEach(event=>ssVideo.addEventListener(event,ssUpdateUI));
-ssVideo.addEventListener('play',()=>{ssPlayer.classList.remove('ss-paused');ss$('ss-play').innerHTML=SS_ICON.pause;ssWake();});
-ssVideo.addEventListener('pause',()=>{ssPlayer.classList.add('ss-paused');ss$('ss-play').innerHTML=SS_ICON.play;ssPlayer.classList.remove('ss-loading');});
-ssVideo.addEventListener('waiting',()=>ssPlayer.classList.add('ss-loading'));
-['playing','canplay','canplaythrough'].forEach(event=>ssVideo.addEventListener(event,()=>ssPlayer.classList.remove('ss-loading')));
-ssVideo.addEventListener('ended',()=>{try{if(ssPositionKey)localStorage.removeItem(ssPositionKey);}catch(e){}});
-ssVideo.addEventListener('volumechange',()=>ss$('ss-mute').innerHTML=(ssVideo.muted||ssVideo.volume===0)?SS_ICON.mute:SS_ICON.volume);
-ssVideo.addEventListener('error',()=>{if(ssVideo.currentSrc||ssHlsInstance)ssToast('Hindi ma-play ang video na ito');});
-ss$('ss-play').addEventListener('click',ssToggle);
-ss$('ss-big').addEventListener('click',ssToggle);
-ssVideo.addEventListener('click',ssToggle);
-ssVideo.addEventListener('dblclick',ssFullscreen);
-ss$('ss-back').addEventListener('click',()=>ssSeekBy(-10));
-ss$('ss-forward').addEventListener('click',()=>ssSeekBy(10));
-ss$('ss-mute').addEventListener('click',()=>ssVideo.muted=!ssVideo.muted);
-ss$('ss-volume').addEventListener('input',event=>{ssVideo.volume=Number(event.target.value);ssVideo.muted=ssVideo.volume===0;});
-ss$('ss-settings').addEventListener('click',()=>ss$('ss-menu').classList.toggle('open'));
-ss$('ss-speed').addEventListener('change',event=>{ssVideo.playbackRate=parseFloat(event.target.value);ssToast(event.target.value+'x');});
-ss$('ss-quality').addEventListener('change',event=>{if(ssHlsInstance)ssHlsInstance.currentLevel=parseInt(event.target.value,10);});
-ss$('ss-subs').addEventListener('change',event=>{
-  const index=parseInt(event.target.value,10);
-  Array.from(ssVideo.textTracks).forEach((track,i)=>track.mode=(i===index?'showing':'disabled'));
-});
-ss$('ss-fullscreen').addEventListener('click',ssFullscreen);
-ss$('ss-pip').addEventListener('click',()=>{
-  if(document.pictureInPictureElement)document.exitPictureInPicture().catch(()=>{});
-  else if(document.pictureInPictureEnabled && ssVideo.requestPictureInPicture)ssVideo.requestPictureInPicture().catch(()=>ssToast('PiP is not supported'));
-  else ssToast('PiP is not supported');
-});
-const ssSeek=ss$('ss-seek');let ssDragging=false;
-function ssSeekPosition(event){
-  const rect=ssSeek.getBoundingClientRect();
-  return Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
-}
-ssSeek.addEventListener('pointerdown',event=>{
-  if(!Number.isFinite(ssVideo.duration))return;
-  ssDragging=true;ssSeek.setPointerCapture(event.pointerId);
-  ssVideo.currentTime=ssSeekPosition(event)*ssVideo.duration;
-});
-ssSeek.addEventListener('pointermove',event=>{
-  if(ssDragging && Number.isFinite(ssVideo.duration))ssVideo.currentTime=ssSeekPosition(event)*ssVideo.duration;
-});
-ssSeek.addEventListener('pointerup',()=>ssDragging=false);
-ssSeek.addEventListener('pointercancel',()=>ssDragging=false);
-ssVideo.addEventListener('timeupdate',()=>{
-  if(ssPositionKey && ssVideo.currentTime>5){
-    try{localStorage.setItem(ssPositionKey,String(ssVideo.currentTime));}catch(e){}
-  }
-});
-['mousemove','touchstart','keydown'].forEach(event=>ssPlayer.addEventListener(event,ssWake));
-ssPlayer.addEventListener('keydown',event=>{
-  if(event.target.matches('select,input'))return;
-  const key=event.key.toLowerCase();let handled=true;
-  if(key===' '||key==='k')ssToggle();
-  else if(key==='arrowleft')ssSeekBy(-5);
-  else if(key==='arrowright')ssSeekBy(5);
-  else if(key==='j')ssSeekBy(-10);
-  else if(key==='l')ssSeekBy(10);
-  else if(key==='arrowup')ssSetVolume(ssVideo.volume+.1);
-  else if(key==='arrowdown')ssSetVolume(ssVideo.volume-.1);
-  else if(key==='m')ssVideo.muted=!ssVideo.muted;
-  else if(key==='f')ssFullscreen();
-  else if(/^[0-9]$/.test(key) && Number.isFinite(ssVideo.duration))ssVideo.currentTime=ssVideo.duration*Number(key)/10;
-  else handled=false;
-  if(handled)event.preventDefault();
-});
 
 function tmdbConfigured(){return TMDB_API_KEY && !TMDB_API_KEY.includes('PASTE_YOUR_');}
 async function tmdbFetch(path){
@@ -4125,6 +3941,42 @@ async function loadTmdbRow(endpoint,rowId,type,showRecentlyAdded=false){
     row.innerHTML=`<p class="empty">${escapeHTML(error.message)} Check that the deployed index.html contains your TMDB v3 API key, then reload the page.</p>`;
   }
 }
+// Anime page (TMDB: Animation genre + Japanese original language)
+let animeKind='tv',animePage=1,animeToken=0;
+async function loadAnimePage(kind=animeKind,page=1){
+  animeKind=kind==='movie'?'movie':'tv';
+  animePage=page;
+  const token=++animeToken;
+  const grid=document.getElementById('anime-grid');
+  const more=document.getElementById('anime-more');
+  if(!grid) return;
+  document.querySelectorAll('.anime-tab').forEach(t=>{
+    const on=t.dataset.animeKind===animeKind;
+    t.classList.toggle('active',on);t.setAttribute('aria-selected',String(on));
+  });
+  if(page===1) grid.innerHTML='<p class="empty">Loading anime…</p>';
+  if(more) more.hidden=true;
+  if(!tmdbConfigured()){grid.innerHTML='<p class="empty">Add your TMDB v3 API Key to load anime.</p>';return;}
+  try{
+    const data=await tmdbFetch(`/discover/${animeKind}?with_genres=16&with_original_language=ja&sort_by=popularity.desc&page=${page}`);
+    if(token!==animeToken) return;
+    const items=(data.results||[]).filter(x=>x.poster_path);
+    const html=items.map(x=>tmdbCard(x,animeKind)).join('');
+    if(page===1) grid.innerHTML=html||'<p class="empty">No anime found.</p>';
+    else grid.insertAdjacentHTML('beforeend',html);
+    if(more) more.hidden=!(data.page<data.total_pages);
+  }catch(error){
+    if(token!==animeToken) return;
+    grid.innerHTML=`<p class="empty">${escapeHTML(error.message||'Hindi ma-load ang anime.')}</p>`;
+  }
+}
+function setupAnimePage(){
+  document.querySelectorAll('.anime-tab').forEach(t=>t.addEventListener('click',()=>loadAnimePage(t.dataset.animeKind,1)));
+  const more=document.getElementById('anime-more');
+  if(more) more.addEventListener('click',()=>loadAnimePage(animeKind,animePage+1));
+}
+document.addEventListener('DOMContentLoaded',setupAnimePage);
+
 let top10CurrentType='all';
 async function loadTop10Movies(type=top10CurrentType){
   const row=document.getElementById('tmdb-top10-row');
@@ -4168,6 +4020,8 @@ const searchMovieShelves = [
   {id:'search-tv-comedy-row',title:'TV Comedy',path:'/discover/tv?with_genres=35&sort_by=popularity.desc',type:'tv'},
   {id:'search-tv-drama-row',title:'TV Drama',path:'/discover/tv?with_genres=18&sort_by=popularity.desc',type:'tv'},
   {id:'search-related-row',title:'Top Related Movies',related:true,type:'movie'},
+  {id:'search-anime-tv-row',title:'Anime Series',path:'/discover/tv?with_genres=16&with_original_language=ja&sort_by=popularity.desc',type:'tv'},
+  {id:'search-anime-movie-row',title:'Anime Movies',path:'/discover/movie?with_genres=16&with_original_language=ja&sort_by=popularity.desc',type:'movie'},
   {id:'search-popular-week-row',title:'Popular This Week',path:'/trending/movie/week',type:'movie'},
   {id:'search-recent-movies-row',title:'Recent Movies',path:'/movie/now_playing',type:'movie',recent:true},
   {id:'search-recent-tv-row',title:'Recent TV',path:'/tv/airing_today',type:'tv'},
@@ -4465,7 +4319,7 @@ async function loadTmdbCatalog(){
   setupTop10Tabs();
   setupTmdbHero();
   if(!tmdbConfigured()){
-    ['tmdb-top10-row','tmdb-trending-row','tmdb-movies-row','tmdb-tv-row'].forEach(id=>document.getElementById(id).innerHTML='<p class="empty">Add your TMDB v3 API Key in the code to enable automatic movie and series updates.</p>');
+    ['tmdb-top10-row','tmdb-trending-row','tmdb-movies-row','tmdb-tv-row','tmdb-anime-tv-row','tmdb-anime-movie-row'].forEach(id=>document.getElementById(id).innerHTML='<p class="empty">Add your TMDB v3 API Key in the code to enable automatic movie and series updates.</p>');
     renderDiscoveryShelves();
     discoveryShelves.forEach(s=>document.getElementById(s.id).innerHTML='<p class="empty">Add your TMDB v3 API Key to load this section.</p>');
     return;
@@ -4475,7 +4329,9 @@ async function loadTmdbCatalog(){
     loadTop10Movies(),
     loadTmdbRow('/trending/all/week','tmdb-trending-row','all'),
     loadTmdbRow('/movie/now_playing','tmdb-movies-row','movie',true),
-    loadTmdbRow('/tv/popular','tmdb-tv-row','tv')
+    loadTmdbRow('/tv/popular','tmdb-tv-row','tv'),
+    loadTmdbRow('/discover/tv?with_genres=16&with_original_language=ja&sort_by=popularity.desc','tmdb-anime-tv-row','tv'),
+    loadTmdbRow('/discover/movie?with_genres=16&with_original_language=ja&sort_by=popularity.desc','tmdb-anime-movie-row','movie')
   ]);
   await loadAllDiscoveryShelves();
 }
@@ -4531,16 +4387,16 @@ function setTmdbDetailTrailer(clip,title){
   setTimeout(requestPlayback,500);
 }
 
-let vidstuckPlaceholder=null;
-function restoreVidstuckWrap(wrap){
-  if(vidstuckPlaceholder && vidstuckPlaceholder.parentNode){
-    vidstuckPlaceholder.parentNode.insertBefore(wrap,vidstuckPlaceholder);
-    vidstuckPlaceholder.remove();
+let vidlinkPlaceholder=null;
+function restoreVidlinkWrap(wrap){
+  if(vidlinkPlaceholder && vidlinkPlaceholder.parentNode){
+    vidlinkPlaceholder.parentNode.insertBefore(wrap,vidlinkPlaceholder);
+    vidlinkPlaceholder.remove();
   }
-  vidstuckPlaceholder=null;
+  vidlinkPlaceholder=null;
 }
-async function exitVidstuckFullscreen(){
-  const wrap=document.getElementById('vidstuck-wrap');
+async function exitVidlinkFullscreen(){
+  const wrap=document.getElementById('vidlink-wrap');
   try{if(screen.orientation?.unlock) screen.orientation.unlock();}catch(e){}
   if(document.fullscreenElement && document.exitFullscreen){
     try{await document.exitFullscreen();}catch(e){}
@@ -4548,63 +4404,49 @@ async function exitVidstuckFullscreen(){
     try{document.webkitExitFullscreen();}catch(e){}
   }
   if(wrap){
-    wrap.classList.remove('vidstuck-fullscreen-fallback');
-    restoreVidstuckWrap(wrap);
+    wrap.classList.remove('vidlink-fullscreen-fallback');
+    restoreVidlinkWrap(wrap);
   }
-  document.documentElement.classList.remove('vidstuck-playing');
-  document.body.classList.remove('vidstuck-playing');
+  document.documentElement.classList.remove('vidlink-playing');
+  document.body.classList.remove('vidlink-playing');
 }
-function resetVidstuckPlayer(){
-  const wrap=document.getElementById('vidstuck-wrap');
-  const frame=document.getElementById('vidstuck-frame');
-  const actions=document.getElementById('vidstuck-actions');
-  const button=document.getElementById('vidstuck-watch');
+function resetVidlinkPlayer(){
+  const wrap=document.getElementById('vidlink-wrap');
+  const frame=document.getElementById('vidlink-frame');
+  const actions=document.getElementById('vidlink-actions');
+  const button=document.getElementById('vidlink-watch');
   if(frame) frame.src='about:blank';
   if(wrap){
     wrap.hidden=true;
-    wrap.classList.remove('vidstuck-fullscreen-fallback');
-    restoreVidstuckWrap(wrap);
+    wrap.classList.remove('vidlink-fullscreen-fallback');
+    restoreVidlinkWrap(wrap);
   }
-  document.documentElement.classList.remove('vidstuck-playing');
-  document.body.classList.remove('vidstuck-playing');
+  document.documentElement.classList.remove('vidlink-playing');
+  document.body.classList.remove('vidlink-playing');
   if(actions) actions.hidden=true;
+  const animeBox=document.getElementById('vidlink-anime');
+  if(animeBox) animeBox.hidden=true;
   if(button) button.textContent='▶ Watch Full Movie';
 }
-function openVidstuckPlayer(id,type,season=1,episode=1){
-  const normalizedType=type==='tv'?'tv':'movie';
-  const numericId=Number(id);
-  if(!Number.isSafeInteger(numericId)||numericId<=0) return;
-  const frame=document.getElementById('vidstuck-frame');
-  const wrap=document.getElementById('vidstuck-wrap');
-  const button=document.getElementById('vidstuck-watch');
+function launchVidlinkFrame(url){
+  const frame=document.getElementById('vidlink-frame');
+  const wrap=document.getElementById('vidlink-wrap');
   if(!frame||!wrap) return;
-
-  const safeSeason=Math.max(1,Math.floor(Number(season)||1));
-  const safeEpisode=Math.max(1,Math.floor(Number(episode)||1));
-  const route=normalizedType==='tv'
-    ? `tv/${numericId}/${safeSeason}/${safeEpisode}`
-    : `movie/${numericId}`;
-  const embedUrl=new URL(`https://vidstuck.cc/embed/${route}`);
-  embedUrl.searchParams.set('branding','StreameX');
-  embedUrl.searchParams.set('loading','2');
-  embedUrl.searchParams.set('back','true');
-
   // Move the player outside the scrolling details modal so its fixed viewport
   // layer cannot be clipped by the modal's overflow or transformed ancestors.
   if(wrap.parentNode!==document.body){
-    vidstuckPlaceholder=document.createComment('VidStuck player position');
-    wrap.parentNode.insertBefore(vidstuckPlaceholder,wrap);
+    vidlinkPlaceholder=document.createComment('VidLink player position');
+    wrap.parentNode.insertBefore(vidlinkPlaceholder,wrap);
     document.body.appendChild(wrap);
   }
   wrap.hidden=false;
-  wrap.classList.add('vidstuck-fullscreen-fallback');
-  document.documentElement.classList.add('vidstuck-playing');
-  document.body.classList.add('vidstuck-playing');
-  if(button) button.textContent=normalizedType==='tv'?'Opening episode…':'Opening movie…';
+  wrap.classList.add('vidlink-fullscreen-fallback');
+  document.documentElement.classList.add('vidlink-playing');
+  document.body.classList.add('vidlink-playing');
 
   // Start iframe navigation during the tap. The provider controls its own
   // playback; a parent page cannot force-play a cross-origin iframe.
-  frame.src=embedUrl.toString();
+  frame.src=url;
 
   // Request orientation immediately during the original tap gesture.
   // iOS Safari may still reject orientation locking; the CSS full-screen
@@ -4622,7 +4464,74 @@ function openVidstuckPlayer(id,type,season=1,episode=1){
       if(result && typeof result.catch==='function') result.catch(()=>{});
     }
   }catch(error){ /* CSS full-viewport mode remains active as fallback. */ }
+}
+function openVidlinkPlayer(id,type,season=1,episode=1){
+  const normalizedType=type==='tv'?'tv':'movie';
+  const numericId=Number(id);
+  if(!Number.isSafeInteger(numericId)||numericId<=0) return;
+  const frame=document.getElementById('vidlink-frame');
+  const wrap=document.getElementById('vidlink-wrap');
+  const button=document.getElementById('vidlink-watch');
+  if(!frame||!wrap) return;
+
+  const safeSeason=Math.max(1,Math.floor(Number(season)||1));
+  const safeEpisode=Math.max(1,Math.floor(Number(episode)||1));
+  // vidlink.pro sources
+  //   Movie: https://vidlink.pro/movie/{tmdbId}
+  //   TV:    https://vidlink.pro/tv/{tmdbId}/{season}/{episode}
+  const embedUrl=normalizedType==='tv'
+    ? `https://vidlink.pro/tv/${numericId}/${safeSeason}/${safeEpisode}`
+    : `https://vidlink.pro/movie/${numericId}`;
+
+  launchVidlinkFrame(embedUrl);
   if(button) button.textContent=normalizedType==='tv'?'↻ Reload Episode':'↻ Reload Movie';
+}
+
+// Anime player (needs a MyAnimeList id, not a TMDB id)
+//   https://vidlink.pro/anime/{MALid}/{number}/{subOrDub}
+//   https://vidlink.pro/anime/{MALid}/{number}/{subOrDub}?fallback=true
+function openVidlinkAnime(malId,number=1,subOrDub='sub',fallback=false){
+  const id=Number(malId);
+  if(!Number.isSafeInteger(id)||id<=0) return;
+  const ep=Math.max(1,Math.floor(Number(number)||1));
+  const lang=subOrDub==='dub'?'dub':'sub';
+  launchVidlinkFrame(`https://vidlink.pro/anime/${id}/${ep}/${lang}${fallback?'?fallback=true':''}`);
+}
+
+// Find the MyAnimeList id for a title using the Jikan API.
+const malIdCache=new Map();
+async function findMalId(titles,type){
+  const names=[...new Set((titles||[]).filter(Boolean))];
+  const key=type+'|'+names.join('|');
+  if(malIdCache.has(key)) return malIdCache.get(key);
+  const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  let found=null;
+  for(const name of names){
+    try{
+      const r=await fetch('https://api.jikan.moe/v4/anime?limit=8&q='+encodeURIComponent(name));
+      if(!r.ok) continue;
+      const list=(await r.json()).data||[];
+      const wanted=names.map(norm);
+      const typeOk=x=>type==='movie'?x.type==='Movie':x.type!=='Movie';
+      const exact=list.filter(typeOk).find(x=>[x.title,x.title_english,x.title_japanese,...(x.titles||[]).map(t=>t.title)].some(t=>wanted.includes(norm(t))));
+      found=exact||list.filter(typeOk)[0]||null;
+      if(found) break;
+    }catch(e){}
+  }
+  const result=found?{id:found.mal_id,title:found.title_english||found.title}:null;
+  malIdCache.set(key,result);
+  return result;
+}
+function showVidlinkAnime(mal){
+  const box=document.getElementById('vidlink-anime');
+  if(!box||!mal) return;
+  const ep=document.getElementById('vidlink-anime-ep');
+  document.getElementById('vidlink-anime-label').textContent='Anime: '+mal.title+' (MAL #'+mal.id+')';
+  const go=(lang,fb)=>openVidlinkAnime(mal.id,ep.value,lang,fb);
+  document.getElementById('vidlink-anime-sub').onclick=()=>go('sub',false);
+  document.getElementById('vidlink-anime-dub').onclick=()=>go('dub',false);
+  document.getElementById('vidlink-anime-fb').onclick=()=>go('sub',true);
+  box.hidden=false;
 }
 
 async function openTmdbDetails(id,type,initialVideo=null){
@@ -4639,13 +4548,13 @@ async function openTmdbDetails(id,type,initialVideo=null){
   const trailerFrame=document.getElementById('tmdb-trailer-player');
   const trailerLoading=document.getElementById('tmdb-trailer-loading');
 
-  resetVidstuckPlayer();
-  const vidstuckActions=document.getElementById('vidstuck-actions');
-  const vidstuckButton=document.getElementById('vidstuck-watch');
-  if(vidstuckActions) vidstuckActions.hidden=false;
-  if(vidstuckButton){
-    vidstuckButton.textContent=normalizedType==='tv'?'▶ Watch Episode 1':'▶ Watch Full Movie';
-    vidstuckButton.onclick=()=>openVidstuckPlayer(id,normalizedType,1,1);
+  resetVidlinkPlayer();
+  const vidlinkActions=document.getElementById('vidlink-actions');
+  const vidlinkButton=document.getElementById('vidlink-watch');
+  if(vidlinkActions) vidlinkActions.hidden=false;
+  if(vidlinkButton){
+    vidlinkButton.textContent=normalizedType==='tv'?'▶ Watch Episode 1':'▶ Watch Full Movie';
+    vidlinkButton.onclick=()=>openVidlinkPlayer(id,normalizedType,1,1);
   }
 
 
@@ -4705,6 +4614,12 @@ async function openTmdbDetails(id,type,initialVideo=null){
     castEl.textContent='Cast: '+((data.credits?.cast||[]).slice(0,5).map(x=>x.name).join(', ')||'Not available');
     const backdrop=data.backdrop_path?TMDB_IMAGE+'w1280'+data.backdrop_path:(data.poster_path?TMDB_IMAGE+'w500'+data.poster_path:(initialVideo?.tmdb_backdrop_url||initialVideo?.tmdb_poster_url||''));
     backdropEl.style.backgroundImage=backdrop?`url("${backdrop}")`:'none';
+    if((data.genres||[]).some(g=>g.id===16)&&(data.original_language==='ja'||(data.origin_country||[]).includes('JP'))){
+      findMalId([data.original_name||data.original_title,title,data.name||data.title],normalizedType).then(mal=>{
+        if(requestToken!==tmdbDetailRequestToken||!mal) return;
+        showVidlinkAnime(mal);
+      });
+    }
     const detailClip=selectTmdbTrailer(data.videos?.results);
     const currentClip=preloadEntry?.clip;
     if(detailClip && !trailerStarted){
@@ -4721,7 +4636,7 @@ async function openTmdbDetails(id,type,initialVideo=null){
   }
 }
 function closeTmdbDetails(){
-  resetVidstuckPlayer();
+  resetVidlinkPlayer();
   tmdbDetailRequestToken++;
   const modal=document.getElementById('tmdb-modal');
   modal.classList.remove('open');
