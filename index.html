@@ -3248,8 +3248,6 @@ body[data-more-theme="light"] #view-more .settings-row select{
   <button class="vidstuck-exit" id="vidstuck-exit" type="button" aria-label="Exit full screen" onclick="exitVidstuckFullscreen()">×</button>
   <iframe class="vidstuck-frame" id="vidstuck-frame"
     title="Full movie player"
-    <!-- Sandbox intentionally omits allow-popups and top-navigation permissions. -->
-    sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
     allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
     allowfullscreen="true" webkitallowfullscreen="true" loading="eager"
     referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -4379,19 +4377,20 @@ function openVidstuckPlayer(id,type,season=1,episode=1){
   // playback; a parent page cannot force-play a cross-origin iframe.
   frame.src=embedUrl.toString();
 
-  // Best-effort native fullscreen + landscape lock. These APIs require a
-  // browser-supported user gesture; iOS Safari may reject orientation locking.
+  // Request orientation immediately during the original tap gesture.
+  // iOS Safari may still reject orientation locking; the CSS full-screen
+  // layout remains as a fallback and the device can be rotated manually.
+  try{
+    if(screen.orientation?.lock){
+      const orientationRequest=screen.orientation.lock('landscape');
+      if(orientationRequest && typeof orientationRequest.catch==='function') orientationRequest.catch(()=>{});
+    }
+  }catch(error){}
   try{
     const request=wrap.requestFullscreen || wrap.webkitRequestFullscreen;
     if(request){
       const result=request.call(wrap);
-      if(result && typeof result.then==='function'){
-        result.then(()=>{
-          try{if(screen.orientation?.lock) screen.orientation.lock('landscape').catch(()=>{});}catch(e){}
-        }).catch(()=>{});
-      } else {
-        try{if(screen.orientation?.lock) screen.orientation.lock('landscape').catch(()=>{});}catch(e){}
-      }
+      if(result && typeof result.catch==='function') result.catch(()=>{});
     }
   }catch(error){ /* CSS full-viewport mode remains active as fallback. */ }
   if(button) button.textContent=normalizedType==='tv'?'↻ Reload Episode':'↻ Reload Movie';
