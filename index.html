@@ -6252,5 +6252,115 @@ for(const v of [$('video-player'),$('ss-local-player')]){
 })();
 </script>
 <script id="ss-audit-media-errors">(()=>{for(const id of ['video-player','ss-local-player']){const v=document.getElementById(id);if(!v)continue;const note=document.createElement('p');note.hidden=true;note.setAttribute('role','status');note.style.cssText='font-size:13px;line-height:1.5;color:inherit;margin:8px 0';v.after(note);v.addEventListener('error',()=>{if(v.hidden||v.classList.contains('hide')||!v.getAttribute('src'))return;note.textContent='Media playback unavailable. Check the source, network connection or supported format.';note.hidden=false;});for(const e of ['loadedmetadata','emptied'])v.addEventListener(e,()=>{note.hidden=true;note.textContent='';});}})();</script>
+
+<style id="ss-final-ui-fixes">
+body{max-width:none!important;margin:0!important;width:100%!important;overflow-x:hidden!important}
+@media (min-width:701px){
+  html,body{width:100%!important}
+  body>main,#view-home,#view-home>.tmdb-hero-wrap,#view-home #tmdb-hero,#view-home .section{max-width:none!important;width:100%!important;margin-inline:0!important}
+  #view-home>.tmdb-hero-wrap{padding-inline:0!important}
+  #view-home #tmdb-hero{border-radius:0!important}
+}
+#tmdb-modal #ss-preview-logo,
+#tmdb-modal #ss-preview-logo img,
+#tmdb-modal #tmdb-detail-title,
+#tmdb-modal #tmdb-detail-backdrop,
+#tmdb-modal #tmdb-trailer-wrap{transform:none!important}
+#tmdb-modal #ss-preview-logo{left:clamp(16px,3vw,24px)!important;right:clamp(16px,3vw,24px)!important;max-width:min(78%,440px)!important}
+#tmdb-modal #ss-preview-logo img{display:block;max-width:100%!important;max-height:128px!important;object-fit:contain!important;object-position:left center!important}
+#tmdb-modal #tmdb-trailer-wrap{background:#000!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#tmdb-modal #tmdb-trailer-wrap iframe,
+#tmdb-modal #tmdb-trailer-wrap video,
+#tmdb-modal #tmdb-trailer-wrap img,
+#tmdb-modal #tmdb-trailer-player{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important;background:#000!important}
+#tmdb-modal .tmdb-detail-meta,
+#tmdb-modal #tmdb-detail-overview,
+#tmdb-modal .tmdb-detail-content p:not(.tmdb-detail-cast){color:#f0f0f3!important;opacity:1!important}
+#tmdb-modal #tmdb-detail-overview{line-height:1.8!important}
+@media (orientation:landscape) and (max-width:980px){
+  #tmdb-modal.tmdb-modal{padding:0!important;align-items:stretch!important;background:rgba(0,0,0,.94)!important}
+  #tmdb-modal .tmdb-modal-box{width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important}
+  #tmdb-modal #tmdb-detail-backdrop{height:min(56dvh,58vw)!important;max-height:none!important}
+  #tmdb-modal #tmdb-trailer-wrap{height:min(56dvh,58vw)!important;max-height:none!important;aspect-ratio:auto!important;border-radius:0!important}
+  #tmdb-modal .tmdb-detail-content{padding:16px 18px 24px!important}
+  #tmdb-modal .vidmeth-actions{gap:10px!important;flex-wrap:wrap!important}
+}
+#view-more #more-settings #ss-audio-settings .settings-card,
+#view-more #more-settings #ss-playback-roadmap .settings-card,
+#view-more #more-updates .settings-card{border:1px solid rgba(255,255,255,.08)!important}
+#view-more #ss-playback-roadmap .ss-roadmap-status{color:#8af0a4!important}
+#view-more #more-updates .ss-roadmap-status{color:#f5c774!important}
+#view-more #ss-audio-settings label[for="ss-local-media"]{display:block;margin:0 0 8px;font-weight:600}
+#view-more #ss-audio-settings .ss-audio-settings-inner{padding:0 18px 18px!important}
+#view-more #ss-audio-settings .ss-audio-settings-inner p{line-height:1.65!important}
+</style>
+<script id="ss-final-cleanup">
+(()=>{
+function ready(fn){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fn,{once:true});}else{fn();}}
+ready(()=>{
+  const $ = (sel,root=document)=>root.querySelector(sel);
+  const $$ = (sel,root=document)=>Array.from(root.querySelectorAll(sel));
+
+  const moreSettings=document.getElementById('more-settings');
+  if(moreSettings){
+    $$('.settings-group',moreSettings).forEach(group=>{
+      const h=group.querySelector('h2');
+      if(h && h.textContent.trim().toLowerCase()==='my library') group.remove();
+    });
+  }
+
+  const audio=document.getElementById('ss-audio-settings');
+  if(audio){
+    const topP=$(':scope > p',audio); if(topP) topP.textContent='Simple audio controls for features that currently work in StarStream.';
+    const rowSmall=$('.settings-row .settings-copy small',audio); if(rowSmall) rowSmall.textContent='Applies to local media only.';
+    const inner=$('.ss-audio-settings-inner',audio);
+    if(inner){
+      const paras=Array.from(inner.querySelectorAll(':scope > p'));
+      if(paras[0]) paras[0].textContent='Online trailers and embedded players keep their original source audio. Extra sound processing is available only for local audio and video files you test here.';
+      const availTitle=$('.ss-audio-available b',inner); if(availTitle) availTitle.textContent='Working now';
+      const availP=$('.ss-audio-available p',inner); if(availP) availP.textContent='Stereo mode, virtual spatial effect, dialogue enhancement and volume leveling are available when you test your own local media file.';
+      const label=$('label[for="ss-local-media"]',inner); if(label) label.textContent='Test with your own audio or video file';
+      if(paras.length>1){ paras[paras.length-1].textContent='Local files stay on your device. Use this test area to preview supported sound modes safely.'; }
+    }
+  }
+
+  const playback=document.getElementById('ss-playback-roadmap');
+  if(playback){
+    const intro=$(':scope > p',playback); if(intro) intro.textContent='Controls appear in the native player when supported. Embedded players manage their own controls.';
+    const card=$('.settings-card',playback);
+    if(card){
+      card.innerHTML=''
+        + '<div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Picture-in-Picture</b><small>Works with compatible native video playback. When supported, the PiP button appears below the player.</small><span class="ss-roadmap-status">Available on supported browsers</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><rect x="12" y="11" width="6" height="5" rx="1"></rect></svg></div>'
+        + '<div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Fullscreen</b><small>Expand compatible native video to a larger immersive view during playback.</small><span class="ss-roadmap-status">Available in native player</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"></path></svg></div>'
+        + '<div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Playback Speed</b><small>Adjust speed for compatible native video playback.</small><span class="ss-roadmap-status">Available in native player</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"></path><path d="M12 10v4l3 2"></path></svg></div>'
+        + '<div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Subtitles</b><small>Use subtitle tracks when the current video provides them.</small><span class="ss-roadmap-status">Working when tracks are available</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M7 10h4M7 14h10M14 10h3"></path></svg></div>'
+        + '<div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>AirPlay / Remote Playback</b><small>Send compatible native video to another screen or device when your browser and device support it.</small><span class="ss-roadmap-status">Available on supported devices</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14"></path><path d="M8 13l4-4 4 4"></path><rect x="3" y="5" width="18" height="12" rx="2"></rect></svg></div>';
+    }
+  }
+
+  const updates=document.getElementById('ss-future-roadmap');
+  if(updates && !document.getElementById('ss-planned-playback-updates')){
+    const group=document.createElement('div');
+    group.className='settings-group';
+    group.id='ss-planned-playback-updates';
+    group.innerHTML='\n      <h2>Playback Updates</h2>\n      <p>These features need broader source support, browser support or extra integration before they can work reliably in StarStream.</p>\n      <div class="settings-card ss-roadmap-card">\n        <div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Adaptive Video Quality</b><small>Automatic and manual quality switching for more streaming sources.</small><span class="ss-roadmap-status">For update</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg></div>\n        <div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Intelligent Audio Selection</b><small>Cleaner switching between multiple online audio tracks.</small><span class="ss-roadmap-status">For update</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg></div>\n        <div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Audio Output Selection</b><small>Choose a browser audio output device directly from StarStream.</small><span class="ss-roadmap-status">For update</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg></div>\n      </div>';
+    updates.appendChild(group);
+  }
+});
+})();
+</script>
+
+<style id="ss-production-layout">
+#tmdb-modal #tmdb-trailer-player.hide{display:none!important}
+#tmdb-modal #tmdb-trailer-player{inset:0!important;transform:none!important;object-fit:contain!important}
+#tmdb-modal #ss-preview-logo{left:50%!important;right:auto!important;bottom:16px!important;width:min(72%,440px)!important;max-width:none!important;transform:translateX(-50%)!important;text-align:center;overflow-wrap:anywhere}
+#tmdb-modal #ss-preview-logo img{margin:auto;max-height:clamp(48px,18vh,128px)!important;object-position:center!important}
+@media (orientation:landscape) and (max-height:600px){
+ #tmdb-modal.tmdb-modal{padding:0!important;align-items:center!important;justify-content:center!important}
+ #tmdb-modal .tmdb-modal-box{width:min(100%,calc(100dvh * 16 / 9))!important;max-width:100%!important;height:100dvh!important;max-height:100dvh!important;margin:auto!important;border:0!important;border-radius:0!important}
+ #tmdb-modal #tmdb-detail-backdrop{width:100%!important;height:auto!important;aspect-ratio:16/9!important;padding:0!important;min-height:0!important;max-height:none!important}
+}
+@media(min-width:701px){html:not(.vidmeth-playing){scrollbar-width:none!important;scrollbar-gutter:auto!important}html:not(.vidmeth-playing)::-webkit-scrollbar{width:0;height:0}body>main,#view-home,#view-home>.tmdb-hero-wrap,#view-home #tmdb-hero{width:100%!important;max-width:none!important;margin-inline:0!important}body:not(.vidmeth-playing):not(.ss-flat-dialog-active){overflow-y:visible!important;overflow-x:clip!important}}
+</style>
 </body>
 </html>
