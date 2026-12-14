@@ -4095,7 +4095,7 @@ function setupTmdbHero(){
  if(motionQuery.addEventListener)motionQuery.addEventListener('change',syncHero);else if(motionQuery.addListener)motionQuery.addListener(syncHero);
  if('MutationObserver' in window){const observer=new MutationObserver(syncHero);[document.documentElement,document.body,document.getElementById('view-home'),document.getElementById('tmdb-modal'),document.getElementById('player-modal')].filter(Boolean).forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['class']}));}
  let startX=0,startY=0,pointerId=null,mouseSwipe=false,horizontalSwipe=false;
- let touchStartX=0,touchStartY=0,touchActive=false,touchMoved=false,suppressHeroClickUntil=0;
+ let touchStartX=0,touchStartY=0,touchActive=false,touchMoved=false,touchAxis=null,suppressHeroClickUntil=0;
  const finishSwipe=(dx)=>{
   if(Math.abs(dx)>=26){
    if(dx<0)nextTmdbHero();else previousTmdbHero();
@@ -4106,25 +4106,24 @@ function setupTmdbHero(){
  };
  // Native touch handlers are used on phones/tablets for reliable iOS Safari swiping.
  hero.addEventListener('touchstart',event=>{
-  if(!event.touches||event.touches.length!==1)return;
-  const t=event.touches[0];touchStartX=t.clientX;touchStartY=t.clientY;touchActive=true;touchMoved=false;
+  if(!event.touches||event.touches.length!==1){touchActive=false;touchMoved=false;touchAxis=null;hero.classList.remove('is-dragging');startTmdbHeroTimer();return;}
+  const t=event.touches[0];touchStartX=t.clientX;touchStartY=t.clientY;touchActive=true;touchMoved=false;touchAxis=null;
   clearInterval(tmdbHeroTimer);tmdbHeroTimer=null;
  },{passive:true,capture:true});
  hero.addEventListener('touchmove',event=>{
-  if(!touchActive||!event.touches||event.touches.length!==1)return;
+  if(!touchActive)return;if(!event.touches||event.touches.length!==1){touchActive=false;touchMoved=false;touchAxis=null;hero.classList.remove('is-dragging');startTmdbHeroTimer();return;}
   const t=event.touches[0],dx=t.clientX-touchStartX,dy=t.clientY-touchStartY;
-  if(!touchMoved&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.08){touchMoved=true;hero.classList.add('is-dragging');}
-  if(touchMoved&&event.cancelable)event.preventDefault();
- },{passive:false,capture:true});
+  if(!touchAxis&&Math.max(Math.abs(dx),Math.abs(dy))>=8){touchAxis=Math.abs(dx)>Math.abs(dy)*1.15?'x':'y';if(touchAxis==='x'){touchMoved=true;hero.classList.add('is-dragging');}}
+ },{passive:true,capture:true});
  hero.addEventListener('touchend',event=>{
   if(!touchActive)return;
   const t=event.changedTouches&&event.changedTouches[0];
   const dx=t?t.clientX-touchStartX:0,dy=t?t.clientY-touchStartY:0;
   const didSwipe=touchMoved&&Math.abs(dx)>=26&&Math.abs(dx)>Math.abs(dy)*1.05;
-  touchActive=false;touchMoved=false;
+  touchActive=false;touchMoved=false;touchAxis=null;
   if(didSwipe)finishSwipe(dx);else{hero.classList.remove('is-dragging');startTmdbHeroTimer();}
  },{passive:true,capture:true});
- hero.addEventListener('touchcancel',()=>{touchActive=false;touchMoved=false;hero.classList.remove('is-dragging');startTmdbHeroTimer();},{passive:true,capture:true});
+ hero.addEventListener('touchcancel',()=>{touchActive=false;touchMoved=false;touchAxis=null;hero.classList.remove('is-dragging');startTmdbHeroTimer();},{passive:true,capture:true});
  // Pointer handling remains for mouse/trackpad drag on desktop; touch is handled above.
  hero.addEventListener('pointerdown',event=>{
   if(event.pointerType==='touch'||(event.pointerType==='mouse'&&event.button!==0))return;
@@ -6060,8 +6059,7 @@ html.ss-network-constrained #tmdb-hero .tmdb-hero-bg{transform:none!important}
 
 <style id="ss-desktop-edge-to-edge">
 @media (min-width: 701px) {
-  html { width:100%; scrollbar-gutter:auto; scrollbar-width:none; overflow-y:auto; }
-  html::-webkit-scrollbar { width:0; height:0; }
+  html { width:100%; scrollbar-gutter:auto; scrollbar-width:auto; overflow-y:auto; }
   body { width:100%!important; max-width:none!important; margin-inline:0!important; }
   body > main, #view-home, #view-home > .tmdb-hero-wrap, #view-home #tmdb-hero { width:100%!important; max-width:none!important; margin-inline:0!important; min-width:0; }
   #view-home > .tmdb-hero-wrap { padding-inline:0!important; }
@@ -6094,6 +6092,38 @@ body[data-more-theme] #tmdb-modal #ss-preview-related .card-meta{color:#c5c5cc!i
 #tmdb-modal #tmdb-trailer-player{width:100%!important;height:100%!important;transform:none!important;}
 }
 @media(max-width:600px) and (orientation:portrait){#tmdb-modal .tmdb-modal-box{border-radius:18px 18px 0 0!important;}}
+</style>
+<style id="ss-desktop-scroll-repair">
+@media(min-width:701px){
+ html:not(.vidmeth-playing){overflow-y:auto!important;overflow-x:clip;scrollbar-width:auto!important;scroll-behavior:auto;}
+ body:not(.vidmeth-playing):not(.ss-flat-dialog-active){height:auto!important;max-height:none!important;overflow-y:visible!important;overflow-x:clip!important;overscroll-behavior-y:auto;}
+ body > main{height:auto!important;max-height:none!important;min-width:0;overflow:visible;}
+ body > main > .page, #view-home{max-width:100%;min-width:0;}
+ .row,.top10-row,.ss-preview-cast{overscroll-behavior-y:auto;}
+ #tmdb-modal .tmdb-modal-box{overflow-y:auto!important;overscroll-behavior-y:contain;scrollbar-width:auto;}
+}
+</style>
+<script id="ss-scroll-lock-recovery">
+(()=>{function recover(){const w=document.getElementById('vidmeth-wrap');if(!w||w.hidden||!w.classList.contains('vidmeth-fullscreen-fallback')){document.documentElement.classList.remove('vidmeth-playing');document.body.classList.remove('vidmeth-playing');}if(!document.querySelector('.ss-flat-dialog-backdrop.is-open'))document.body.classList.remove('ss-flat-dialog-active');}window.addEventListener('pageshow',recover);document.addEventListener('visibilitychange',()=>{if(!document.hidden)recover()});document.addEventListener('click',()=>requestAnimationFrame(recover));})();
+</script>
+<style id="ss-native-touch-response">
+/* Keep native scroll physics and browser refresh synchronization, including hybrid devices. */
+html {scroll-behavior:auto;}
+.row,.top10-row,.ss-preview-cast{touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-y:auto;scroll-behavior:auto;-webkit-overflow-scrolling:touch;}
+#tmdb-hero{touch-action:pan-y pinch-zoom;}
+#tmdb-modal .tmdb-modal-box{touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch;}
+@media(any-pointer:coarse){
+ :is(button,a[href],[role="button"]):not(input):not(select){touch-action:manipulation;}
+ #tmdb-hero :is(button,a[href]){touch-action:pan-y pinch-zoom;}
+ .bottom-nav .nav-item{min-height:44px;}
+ html:not(.vidmeth-playing) body:not(.vidmeth-playing):not(.ss-flat-dialog-active){overscroll-behavior-y:auto;}
+}
+@media(hover:none),(pointer:coarse){
+ .btn,.bottom-nav .nav-item,.more-tab,.library-filter button,.tmdb-hero-dot,.tmdb-hero-next{transition-property:transform,opacity,background-color;transition-duration:110ms;transition-timing-function:cubic-bezier(.2,.7,.3,1);}
+ .btn:active,.bottom-nav .nav-item:active,.more-tab:active,.library-filter button:active{opacity:.78;}
+ .tmdb-card:hover .poster,.card:hover .poster{transform:none!important;}
+}
+@media(prefers-reduced-motion:reduce){.btn,.bottom-nav .nav-item,.more-tab,.library-filter button{transition:none!important;}}
 </style>
 </body>
 </html>
