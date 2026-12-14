@@ -2859,7 +2859,7 @@ body[data-more-theme="light"] #view-more .settings-row select{
 </style>
 
 
-<style>#ss-trailer-sound{position:absolute;right:12px;bottom:12px;z-index:20;background:#111d;color:white;border:1px solid #ffffff55;border-radius:6px;padding:9px 13px;font-size:12px}#ss-trailer-sound[hidden]{display:none!important}</style>
+<style>#ss-trailer-sound{position:absolute;right:12px;bottom:12px;z-index:20;display:grid;place-items:center;width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;background:rgba(15,15,17,.92);color:#fff;border:1px solid rgba(255,255,255,.24);box-shadow:0 8px 24px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-appearance:none;appearance:none;outline:none;font-size:0;line-height:0}#ss-trailer-sound[hidden]{display:none!important}#ss-trailer-sound svg{width:24px;height:24px;display:block;stroke:#fff;fill:none;pointer-events:none}</style>
 
 <style id="ss-original-play-restore">
 #tmdb-hero-play.btn, #tmdb-modal #vidmeth-watch.vidmeth-watch {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif!important;}
@@ -3055,7 +3055,7 @@ html:not(.ss-reduced-motion) #tmdb-hero.is-dragging .tmdb-hero-bg{transition:opa
 </div>
 <div aria-label="Movie details" aria-modal="true" class="tmdb-modal" id="tmdb-modal" role="dialog">
 <div class="tmdb-modal-box">
-<button aria-label="Close details" class="tmdb-modal-close" id="tmdb-modal-close">×</button>
+<button aria-label="Close details" class="tmdb-modal-close" id="tmdb-modal-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="tmdb-detail-backdrop" id="tmdb-detail-backdrop"><iframe id="tmdb-trailer-player" class="hide" title="Trailer" allow="autoplay *; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div id="tmdb-trailer-loading" hidden></div><div id="ss-preview-logo"></div><button id="ss-trailer-sound" type="button" hidden onclick="ssToggleTrailerSound()" aria-pressed="true" aria-label="Mute trailer"></button></div>
 <div class="tmdb-detail-content">
 <h2 id="tmdb-detail-title">Title</h2>
@@ -4188,7 +4188,7 @@ function ssToggleTrailerSound(){
   ssSoundOn=!ssSoundOn;
   ssUpdateSoundButton(); ssRequestTrailerPlay();
 }
-function ssUpdateSoundButton(){const b=document.getElementById('ss-trailer-sound');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/>'+ (ssSoundOn?'<path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>':'<path d="m16 9 6 6m0-6-6 6"/>')+'</svg>';b.setAttribute('aria-label',ssSoundOn?'Mute trailer':'Unmute trailer');b.title=ssSoundOn?'Mute trailer':'Unmute trailer';b.setAttribute('aria-pressed',String(ssSoundOn));}
+function ssUpdateSoundButton(){const b=document.getElementById('ss-trailer-sound');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/>'+(ssSoundOn?'<path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 6a8 8 0 0 1 0 12"/>':'<path d="m16 9 6 6"/><path d="m22 9-6 6"/>')+'</svg>';b.setAttribute('aria-label',ssSoundOn?'Mute trailer':'Unmute trailer');b.title=ssSoundOn?'Mute trailer':'Unmute trailer';b.setAttribute('aria-pressed',String(ssSoundOn));}
 
 function ssRequestTrailerPlay(){
   const f=document.getElementById('tmdb-trailer-player');
@@ -5650,14 +5650,15 @@ body[data-more-theme="light"] #view-more #click-sound-settings{--cs-track:#d1d1d
 </style>
 <style id="ss-preview-edge-fix">
 #tmdb-modal .tmdb-modal-box{position:relative;isolation:isolate}
-#tmdb-modal .tmdb-modal-close{position:absolute!important;float:none!important;top:10px!important;right:10px!important;margin:0!important;z-index:30;background:#0f0f11;color:#fff;border:1px solid rgba(255,255,255,.22);}
+#tmdb-modal .tmdb-modal-close{position:absolute!important;float:none!important;top:12px!important;right:12px!important;margin:0!important;z-index:30;display:grid!important;place-items:center;width:52px!important;height:52px!important;padding:0;border-radius:50%;background:rgba(15,15,17,.92)!important;color:#fff!important;border:1px solid rgba(255,255,255,.24)!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-appearance:none;appearance:none;outline:none;font-size:0;line-height:0;}
+#tmdb-modal .tmdb-modal-close svg{width:22px;height:22px;display:block;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none;pointer-events:none}
 #tmdb-modal #tmdb-detail-backdrop{width:100%!important;max-width:100%!important;clear:both;margin:0!important;aspect-ratio:16/9; background-size:cover!important;background-position:center!important}
 #tmdb-modal #tmdb-trailer-player{inset:0!important;width:100%!important;height:100%!important;margin:0!important}
-#tmdb-modal #ss-trailer-sound{position:absolute;right:12px;bottom:12px;z-index:20;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:#111113;border:1px solid rgba(255,255,255,.28);color:#fff;box-shadow:0 3px 14px #0004;transition:background .18s,transform .18s}
+#tmdb-modal #ss-trailer-sound{position:absolute!important;right:12px!important;bottom:12px!important;z-index:20;display:grid!important;place-items:center;width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;background:rgba(15,15,17,.92)!important;border:1px solid rgba(255,255,255,.24)!important;color:#fff!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .18s,transform .18s;-webkit-appearance:none;appearance:none;outline:none;font-size:0;line-height:0}
 #tmdb-modal #ss-trailer-sound[hidden]{display:none!important}
-#ss-trailer-sound svg{width:22px;height:22px;pointer-events:none}
-#ss-trailer-sound:active{transform:scale(.92)}
-@media(hover:hover){#tmdb-modal #ss-trailer-sound:hover{background:#3a3a3e}}
+#ss-trailer-sound svg{width:24px;height:24px;display:block;stroke:#fff!important;fill:none!important;pointer-events:none}
+#ss-trailer-sound:active,#tmdb-modal .tmdb-modal-close:active{transform:scale(.94)}
+@media(hover:hover){#tmdb-modal #ss-trailer-sound:hover,#tmdb-modal .tmdb-modal-close:hover{background:rgba(34,34,38,.96)!important}}
 #tmdb-modal #tmdb-detail-overview{color:#a1a1aa!important}#tmdb-modal .tmdb-detail-cast,#tmdb-modal h3{color:#e5e5e7!important}
 </style>
 
@@ -5735,7 +5736,7 @@ body[data-more-theme] #movie-more-menu button,body[data-more-theme] #movie-more-
 body[data-more-theme] #movie-more-menu .ss3-primary{background:var(--ss-accent, #e50914)!important;color:#fff!important}
 body[data-more-theme] #view-more .library-link,body[data-more-theme] #view-more .install-card{border-radius:4px!important;box-shadow:none!important}
 .ss-flat-dialog-backdrop{background:rgba(0,0,0,.8)!important}.ss-flat-dialog{background:var(--panel)!important;border:1px solid #444!important;border-radius:6px!important;box-shadow:none!important}.ss-flat-dialog-actions button{background:var(--line)!important;border-radius:4px!important}.ss-flat-dialog-actions button.primary,.ss-flat-dialog-actions button.danger{background:#e50914!important;color:#fff!important}
-#tmdb-modal .tmdb-modal-close,#tmdb-modal #ss-trailer-sound{background:var(--panel)!important;border:1px solid #555!important;box-shadow:none!important}
+#tmdb-modal .tmdb-modal-close,#tmdb-modal #ss-trailer-sound{background:rgba(15,15,17,.92)!important;color:#fff!important;border:1px solid rgba(255,255,255,.24)!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ss-accent, #e50914);outline-offset:3px}
 </style>
 <style id="notice-liquid-glass-buttons">
@@ -5970,5 +5971,146 @@ html.ss-network-constrained #tmdb-hero .tmdb-hero-bg{transform:none!important}
  document.addEventListener('visibilitychange',drain);
 })();
 </script>
+
+
+<!-- STARSTREAM LANDSCAPE TRAILER + DESCRIPTION READABILITY FIX START -->
+<style id="starstream-landscape-description-fix">
+/* Make trailer preview fill better in landscape mobile and improve dark-mode readability. */
+#tmdb-modal #tmdb-detail-overview,
+#tmdb-modal .tmdb-detail-content p:not(.tmdb-detail-cast),
+#tmdb-modal #player-description{
+  color:#d7d7de!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+#tmdb-modal #tmdb-detail-cast,
+#tmdb-modal .tmdb-detail-cast{
+  color:#c7c7cf!important;
+  opacity:1!important;
+}
+#tmdb-modal #tmdb-detail-overview{
+  font-size:15px!important;
+  line-height:1.72!important;
+  margin-bottom:16px!important;
+}
+#tmdb-modal .tmdb-detail-content p:not(.tmdb-detail-cast){
+  font-size:15px!important;
+  line-height:1.72!important;
+}
+#tmdb-modal .tmdb-detail-content{
+  background:#0a0a0d!important;
+}
+#tmdb-modal #tmdb-trailer-wrap,
+#tmdb-modal #tmdb-detail-backdrop{
+  background:#000!important;
+}
+@media (max-width: 900px) and (orientation: landscape){
+  #tmdb-modal.tmdb-modal{
+    padding:4px!important;
+    align-items:flex-start!important;
+  }
+  #tmdb-modal .tmdb-modal-box{
+    width:calc(100vw - 8px)!important;
+    max-width:calc(100vw - 8px)!important;
+    max-height:calc(100dvh - 8px)!important;
+    border-radius:20px!important;
+    overflow-y:auto!important;
+    background:#0a0a0d!important;
+  }
+  #tmdb-modal #tmdb-trailer-wrap{
+    width:100%!important;
+    height:min(48dvh, 360px)!important;
+    max-height:min(48dvh, 360px)!important;
+    min-height:180px!important;
+    aspect-ratio:auto!important;
+    overflow:hidden!important;
+    border-radius:18px 18px 0 0!important;
+    background:#000!important;
+  }
+  #tmdb-modal #tmdb-trailer-player{
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    transform:scale(1.14)!important;
+    transform-origin:center center!important;
+    border:0!important;
+    background:#000!important;
+  }
+  #tmdb-modal .tmdb-detail-content{
+    padding:14px 18px 24px!important;
+    margin-top:0!important;
+    background:#0a0a0d!important;
+  }
+  #tmdb-modal #tmdb-detail-overview,
+  #tmdb-modal .tmdb-detail-content p:not(.tmdb-detail-cast){
+    font-size:16px!important;
+    line-height:1.75!important;
+  }
+}
+@media (max-width: 600px){
+  #tmdb-modal #tmdb-detail-overview,
+  #tmdb-modal .tmdb-detail-content p:not(.tmdb-detail-cast){
+    font-size:15px!important;
+    line-height:1.7!important;
+  }
+}
+</style>
+<!-- STARSTREAM LANDSCAPE TRAILER + DESCRIPTION READABILITY FIX END -->
+
+
+<style id="ss-desktop-edge-to-edge">
+@media (min-width: 701px) {
+  html { width:100%; scrollbar-gutter:auto; scrollbar-width:none; overflow-y:auto; }
+  html::-webkit-scrollbar { width:0; height:0; }
+  body { width:100%!important; max-width:none!important; margin-inline:0!important; }
+  body > main, #view-home, #view-home > .tmdb-hero-wrap, #view-home #tmdb-hero { width:100%!important; max-width:none!important; margin-inline:0!important; min-width:0; }
+  #view-home > .tmdb-hero-wrap { padding-inline:0!important; }
+  #view-home #tmdb-hero { border-radius:0!important; }
+}
+</style>
+<style id="ss-premium-preview-refinement">
+#tmdb-modal.tmdb-modal{background:rgba(0,0,0,.62)}
+#tmdb-modal .tmdb-modal-box{background:#141414!important;color:#f5f5f5!important;border:1px solid #333!important;border-radius:18px!important;box-shadow:0 18px 56px #0007!important;overflow-x:hidden!important;}
+#tmdb-modal .tmdb-detail-content{background:#141414!important;color:#f5f5f5!important;gap:20px;padding:18px clamp(16px,3vw,32px) 32px!important;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))!important;}
+body[data-more-theme] #tmdb-modal .tmdb-detail-content #tmdb-detail-overview{color:#dedee3!important;opacity:1!important;line-height:1.72!important;font-size:clamp(15px,1.5vw,17px)!important;overflow-wrap:anywhere;}
+#tmdb-modal #tmdb-detail-cast,#tmdb-modal .tmdb-detail-cast,#tmdb-modal .tmdb-detail-content h3{color:#f5f5f5!important;opacity:1!important;}
+#tmdb-modal .tmdb-detail-content h3{font-size:18px!important;font-weight:650!important;margin:8px 0 16px;}
+#tmdb-modal .ss-preview-cast{gap:14px;align-items:flex-start;padding-bottom:8px;}
+#tmdb-modal .ss-preview-cast>div{flex:0 0 88px;overflow:visible;}
+#tmdb-modal .ss-preview-cast img,#tmdb-modal .ss-cast-placeholder{width:76px;height:76px;}
+#tmdb-modal .ss-preview-cast span{color:#dedee3!important;white-space:normal;overflow-wrap:anywhere;line-height:1.35;font-size:13px;}
+#tmdb-modal .ss-preview-more{color:#ff6977!important;min-height:44px;padding:6px;}
+#tmdb-modal #ss-preview-related{border-color:#353535!important;padding-top:18px;}
+#tmdb-modal #ss-preview-row{gap:12px;padding-bottom:10px;}
+#tmdb-modal #ss-preview-related .tmdb-card{flex:0 0 clamp(108px,30%,180px);width:clamp(108px,30%,180px);}
+body[data-more-theme] #tmdb-modal #ss-preview-related .card-title{color:#f5f5f5!important;}
+body[data-more-theme] #tmdb-modal #ss-preview-related .card-meta{color:#c5c5cc!important;}
+#tmdb-modal #tmdb-detail-backdrop{background-color:#000!important;background-size:cover!important;background-position:center!important;}
+#tmdb-modal #tmdb-trailer-player{transform:none!important;}
+@media (orientation:landscape) and (max-height:600px){
+#tmdb-modal.tmdb-modal{padding:4px!important;align-items:center!important;}
+#tmdb-modal .tmdb-modal-box{width:min(calc(100vw - 8px),calc((100dvh - 8px)*16/9))!important;max-width:calc(100vw - 8px)!important;height:auto!important;max-height:calc(100dvh - 8px)!important;border-radius:12px!important;}
+#tmdb-modal #tmdb-detail-backdrop{width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:16/9!important;padding:0!important;}
+#tmdb-modal #tmdb-trailer-player{width:100%!important;height:100%!important;transform:none!important;}
+}
+@media(max-width:600px) and (orientation:portrait){#tmdb-modal .tmdb-modal-box{border-radius:18px 18px 0 0!important;}}
+</style>
+
+<style id="ss-cinematic-home-hero">
+/* Scoped visual refinement: retain carousel logic, buttons and page order. */
+#view-home #tmdb-hero{isolation:isolate;box-sizing:border-box;background:#101010;min-height:0!important;height:clamp(450px,76vh,900px)!important;padding:0 clamp(28px,5vw,96px) clamp(58px,8vh,100px)!important;}
+#view-home #tmdb-hero .tmdb-hero-bg{background-position:center 38%;background-size:cover;}
+body #view-home #tmdb-hero:before{z-index:1;pointer-events:none;background:linear-gradient(0deg,#080809 0%,rgba(8,8,9,.87) 12%,rgba(8,8,9,.34) 43%,transparent 78%),linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.38) 35%,transparent 77%),linear-gradient(180deg,rgba(0,0,0,.18),transparent 25%)!important;}
+#view-home #tmdb-hero .tmdb-hero-info{max-width:min(680px,66%);}
+body #view-home #tmdb-hero .tmdb-hero-title{color:#fff!important;font-size:clamp(38px,5.4vw,86px);font-weight:900;letter-spacing:-.035em;line-height:1.02;text-wrap:balance;overflow-wrap:anywhere;margin-bottom:16px;text-shadow:0 3px 18px #0009;}
+body #view-home #tmdb-hero .tmdb-hero-meta{color:#eee!important;font-size:clamp(13px,1.2vw,17px);gap:14px;margin-bottom:12px;}
+body #view-home #tmdb-hero .tmdb-hero-desc{color:#e4e4e7!important;line-height:1.55;font-size:clamp(14px,1.25vw,18px);max-width:58ch;margin-bottom:22px;-webkit-line-clamp:3;}
+#view-home #tmdb-hero .tmdb-hero-next{right:clamp(10px,2.5vw,40px);width:44px;height:44px;border:1px solid #ffffff35;border-radius:50%;background:#0005;color:white;font-size:34px;line-height:1;}
+#view-home #tmdb-hero .tmdb-hero-dots{bottom:24px;right:clamp(20px,5vw,96px);}
+@media(max-width:700px){#view-home #tmdb-hero{height:clamp(440px,72vh,650px)!important;padding:0 22px 60px!important;}#view-home #tmdb-hero .tmdb-hero-info{max-width:100%;}#view-home #tmdb-hero .tmdb-hero-bg{background-position:center top;}body #view-home #tmdb-hero:before{background:linear-gradient(0deg,#080809 0%,rgba(8,8,9,.93) 18%,rgba(8,8,9,.48) 48%,transparent 82%)!important;}body #view-home #tmdb-hero .tmdb-hero-title{font-size:clamp(30px,8.5vw,50px);}#view-home #tmdb-hero .tmdb-hero-dots{right:22px;bottom:20px;}#view-home #tmdb-hero .tmdb-hero-next{width:38px;height:38px;}}
+@media(orientation:landscape) and (max-height:500px){#view-home #tmdb-hero{height:clamp(300px,96vh,480px)!important;padding:0 30px 40px!important;}#view-home #tmdb-hero .tmdb-hero-info{max-width:75%;}body #view-home #tmdb-hero .tmdb-hero-title{font-size:clamp(26px,5vw,46px);margin-bottom:8px;}body #view-home #tmdb-hero .tmdb-hero-desc{-webkit-line-clamp:2;margin-bottom:12px;}#view-home #tmdb-hero .tmdb-hero-dots{bottom:12px;}}
+@supports(height:1svh){@media(max-width:700px) and (orientation:portrait){#view-home #tmdb-hero{height:clamp(440px,72svh,650px)!important;}}}
+</style>
+
 </body>
 </html>
