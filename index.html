@@ -3082,7 +3082,7 @@ body[data-more-theme="light"] #view-more .settings-row select{
 </style>
 
 
-</head>
+<style>#ss-trailer-sound{position:absolute;right:12px;bottom:12px;z-index:20;background:#111d;color:white;border:1px solid #ffffff55;border-radius:24px;padding:9px 13px;font-size:12px}#ss-trailer-sound[hidden]{display:none!important}</style></head>
 <body>
 <header aria-hidden="true"></header>
 <main>
@@ -3262,7 +3262,7 @@ body[data-more-theme="light"] #view-more .settings-row select{
 <div aria-label="Movie details" aria-modal="true" class="tmdb-modal" id="tmdb-modal" role="dialog">
 <div class="tmdb-modal-box">
 <button aria-label="Close details" class="tmdb-modal-close" id="tmdb-modal-close">×</button>
-<div class="tmdb-detail-backdrop" id="tmdb-detail-backdrop"><iframe id="tmdb-trailer-player" class="hide" title="Trailer" allow="autoplay *; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div id="tmdb-trailer-loading" hidden></div><div id="ss-preview-logo"></div></div>
+<div class="tmdb-detail-backdrop" id="tmdb-detail-backdrop"><iframe id="tmdb-trailer-player" class="hide" title="Trailer" allow="autoplay *; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div id="tmdb-trailer-loading" hidden></div><div id="ss-preview-logo"></div><button id="ss-trailer-sound" type="button" hidden onclick="ssToggleTrailerSound()" aria-pressed="true" aria-label="Mute trailer"></button></div>
 <div class="tmdb-detail-content">
 <h2 id="tmdb-detail-title">Title</h2>
 <div class="tmdb-detail-meta" id="tmdb-detail-meta"></div>
@@ -4331,16 +4331,33 @@ function selectTmdbTrailer(videos){
     clips.find(v=>v.type==='Teaser') || clips[0] || null;
 }
 let ssPreviewTimer, ssPreviewOpened=0, ssPreviewRetry;
+let ssSoundOn=true;
+let ssPreviewPlaying=false;
+function ssToggleTrailerSound(){
+  const f=document.getElementById('tmdb-trailer-player');
+  if(f.classList.contains('hide'))return;
+  ssSoundOn=!ssSoundOn;
+  ssUpdateSoundButton(); ssRequestTrailerPlay();
+}
+function ssUpdateSoundButton(){const b=document.getElementById('ss-trailer-sound');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/>'+ (ssSoundOn?'<path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>':'<path d="m16 9 6 6m0-6-6 6"/>')+'</svg>';b.setAttribute('aria-label',ssSoundOn?'Mute trailer':'Unmute trailer');b.title=ssSoundOn?'Mute trailer':'Unmute trailer';b.setAttribute('aria-pressed',String(ssSoundOn));}
+
 function ssRequestTrailerPlay(){
   const f=document.getElementById('tmdb-trailer-player');
   if(!f || f.classList.contains('hide') || document.hidden)return;
   const target='https://www.youtube-nocookie.com';
-  for(const [func,args] of [['mute',[]],['playVideo',[]]]){
+  for(const [func,args] of [[ssSoundOn?'unMute':'mute',[]],['playVideo',[]]]){
     f.contentWindow?.postMessage(JSON.stringify({event:'command',func,args}),target);
   }
 }
 
-function stopPreview(){clearTimeout(ssPreviewTimer);clearInterval(ssPreviewRetry);const f=document.getElementById('tmdb-trailer-player');f.classList.add('hide');f.src='about:blank';}
+window.addEventListener('message',e=>{
+ const f=document.getElementById('tmdb-trailer-player');
+ if(e.origin!=='https://www.youtube-nocookie.com'||e.source!==f?.contentWindow||f.classList.contains('hide'))return;
+ let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data;}catch{return;}
+ if(d?.event==='onStateChange' && d.info===1 || d?.event==='infoDelivery' && d.info?.playerState===1){ssPreviewPlaying=true;clearInterval(ssPreviewRetry);}
+ if(d?.event==='onAutoplayBlocked'&&ssSoundOn){ssSoundOn=false;ssUpdateSoundButton();ssRequestTrailerPlay();}
+});
+function stopPreview(){ssPreviewPlaying=false;clearTimeout(ssPreviewTimer);clearInterval(ssPreviewRetry);const f=document.getElementById('tmdb-trailer-player');f.classList.add('hide');document.getElementById('ss-trailer-sound').hidden=true;f.src='about:blank';}
 function setTmdbDetailTrailer(clip,title){
   if(!clip || !/^[\w-]{11}$/.test(clip.key))return;
   clearTimeout(ssPreviewTimer);
@@ -4348,14 +4365,15 @@ function setTmdbDetailTrailer(clip,title){
   ssPreviewTimer=setTimeout(()=>{
     if(token!==tmdbDetailRequestToken || !document.getElementById('tmdb-modal').classList.contains('open') || document.hidden || document.body.classList.contains('vidmeth-playing'))return;
     const f=document.getElementById('tmdb-trailer-player');f.title=title+' trailer';
-    const params=new URLSearchParams({autoplay:'1',mute:'1',playsinline:'1',rel:'0',controls:'0',enablejsapi:'1'});
+    const params=new URLSearchParams({autoplay:'1',mute:ssSoundOn?'0':'1',playsinline:'1',rel:'0',controls:'0',enablejsapi:'1'});
     if(/^https?:$/.test(location.protocol))params.set('origin',location.origin);
-    f.onload=()=>{ssRequestTrailerPlay();};
+    f.onload=()=>{f.contentWindow?.postMessage(JSON.stringify({event:'listening'}),'https://www.youtube-nocookie.com');f.contentWindow?.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onAutoplayBlocked']}),'https://www.youtube-nocookie.com');ssRequestTrailerPlay();};
     f.src='https://www.youtube-nocookie.com/embed/'+clip.key+'?'+params;
     f.classList.remove('hide');
+    document.getElementById('ss-trailer-sound').hidden=false;ssUpdateSoundButton();
     clearInterval(ssPreviewRetry);
     let attempts=0;
-    ssPreviewRetry=setInterval(()=>{if(++attempts>12){clearInterval(ssPreviewRetry);return;}ssRequestTrailerPlay();},500);
+    ssPreviewRetry=setInterval(()=>{if(ssPreviewPlaying||++attempts>20){clearInterval(ssPreviewRetry);return;}if(attempts===5&&ssSoundOn){ssSoundOn=false;ssUpdateSoundButton();}ssRequestTrailerPlay();},500);
   },Math.max(0,3000-(Date.now()-ssPreviewOpened)));
 }
 let vidmethPlaceholder=null;
@@ -4775,6 +4793,9 @@ document.getElementById('player-modal').addEventListener('click',e=>{if(e.target
 /* 🔒 LOCKED NOTICE BEHAVIOR END */
 
 document.addEventListener('visibilitychange',()=>{
+ const f=document.getElementById('tmdb-trailer-player');
+ if(!f||f.classList.contains('hide'))return;
+ if(document.hidden){f.contentWindow?.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'https://www.youtube-nocookie.com');}else if(document.getElementById('tmdb-modal').classList.contains('open'))ssRequestTrailerPlay();
 });
 
 setupProviderCards();
@@ -5899,6 +5920,33 @@ body[data-more-theme="light"] #view-more #click-sound-settings{--cs-track:#d1d1d
 .ss-preview-cast{display:flex;gap:5px;overflow-x:auto;align-items:center}.ss-preview-cast>div{flex:0 0 65px;text-align:center;font-size:13px;overflow:hidden}.ss-preview-cast img,.ss-cast-placeholder{width:65px;height:65px;border-radius:50%;object-fit:cover;background:#222}.ss-preview-cast span{display:block;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ss-preview-related{border-top:1px solid #25252a;padding-top:10px}#ss-preview-related .tmdb-card{flex:0 0 30%;width:30%}
 #tmdb-modal .tmdb-modal-close{position:sticky;top:7px;float:right;margin:7px 8px -49px 0;z-index:9;width:34px;height:34px;font-size:24px}
+</style>
+<style id="ss-cross-platform">
+#tmdb-modal .tmdb-modal-box{height:80vh!important;max-height:80vh!important;height:80dvh!important;max-height:80dvh!important;-webkit-overflow-scrolling:touch;scrollbar-width:thin;min-width:0}
+#tmdb-modal .tmdb-detail-content{padding:14px 16px 28px!important;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important;min-width:0}
+#tmdb-modal #tmdb-detail-backdrop{height:auto!important;aspect-ratio:16/9;min-height:0!important;max-height:none!important}
+#tmdb-modal .tmdb-detail-meta{flex-wrap:wrap}
+#tmdb-modal .vidmeth-actions{flex-wrap:wrap}
+#tmdb-modal .vidmeth-actions button,#ss-trailer-sound{min-height:44px;touch-action:manipulation}
+#tmdb-modal .tmdb-modal-close{width:44px;height:44px}
+#ss-preview-related .tmdb-card{flex:0 0 clamp(100px,30%,180px);width:clamp(100px,30%,180px)}
+#tmdb-modal button:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(min-width:701px){#tmdb-modal.tmdb-modal{align-items:center!important;padding:20px!important}#tmdb-modal .tmdb-modal-box{width:min(900px,94vw)!important;max-width:900px!important;height:auto!important;max-height:90vh!important;max-height:90dvh!important;border-radius:16px}#tmdb-modal .tmdb-detail-content{padding:20px 26px 32px!important}#tmdb-modal #tmdb-detail-overview{font-size:17px}.ss-preview-cast>div{flex-basis:88px}.ss-preview-cast img,.ss-cast-placeholder{width:78px;height:78px}}
+@media(max-height:520px) and (orientation:landscape){#tmdb-modal .tmdb-modal-box{height:96vh!important;max-height:96vh!important;height:96dvh!important;max-height:96dvh!important}#tmdb-modal #tmdb-detail-backdrop{max-height:65vh!important}#ss-preview-logo img{max-height:65px}}
+@media(max-width:360px){#tmdb-modal .vidmeth-actions button{flex:1 1 120px;padding:8px}#tmdb-modal .tmdb-detail-content{padding-left:10px!important;padding-right:10px!important}}
+@media(prefers-reduced-motion:reduce){#tmdb-modal .tmdb-modal-box{animation:none!important}}
+</style>
+<style id="ss-preview-edge-fix">
+#tmdb-modal .tmdb-modal-box{position:relative;isolation:isolate}
+#tmdb-modal .tmdb-modal-close{position:absolute!important;float:none!important;top:10px!important;right:10px!important;margin:0!important;z-index:30;background:rgba(12,12,15,.65);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#tmdb-modal #tmdb-detail-backdrop{width:100%!important;max-width:100%!important;clear:both;margin:0!important;aspect-ratio:16/9; background-size:cover!important;background-position:center!important}
+#tmdb-modal #tmdb-trailer-player{inset:0!important;width:100%!important;height:100%!important;margin:0!important}
+#tmdb-modal #ss-trailer-sound{position:absolute;right:12px;bottom:12px;z-index:20;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:rgba(15,15,18,.68);border:1px solid rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 3px 14px #0004;transition:background .18s,transform .18s}
+#tmdb-modal #ss-trailer-sound[hidden]{display:none!important}
+#ss-trailer-sound svg{width:22px;height:22px;pointer-events:none}
+#ss-trailer-sound:active{transform:scale(.92)}
+@media(hover:hover){#tmdb-modal #ss-trailer-sound:hover{background:rgba(65,65,70,.85)}}
+#tmdb-modal #tmdb-detail-overview{color:#a1a1aa!important}#tmdb-modal .tmdb-detail-cast,#tmdb-modal h3{color:#e5e5e7!important}
 </style>
 </body>
 </html>
