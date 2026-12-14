@@ -358,34 +358,34 @@ header{
 .tmdb-credit{padding:20px;text-align:center;color:#888;font-size:10px;line-height:1.5}
 .tmdb-credit img{width:90px;vertical-align:middle;margin:0 5px}
 
-/* VidLink full-movie player integration */
-.vidlink-actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 12px}
-.vidlink-watch{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:0;border-radius:9px;background:#fff;color:#09090b;font-size:13px;font-weight:800;cursor:pointer}
-.vidlink-watch:active{transform:scale(.98)}
-.vidlink-wrap{position:relative;width:100%;aspect-ratio:16/9;max-height: min(58vw,460px);margin:12px 0 4px;background:#000;border-radius:11px;overflow:hidden}
-.vidlink-frame{display:block;width:100%;height:100%;border:0;background:#000}
-.vidlink-wrap[hidden],.vidlink-actions[hidden]{display:none!important}
-.vidlink-anime{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px;padding:11px;border-radius:11px;background:rgba(255,255,255,.07)}
-.vidlink-anime[hidden]{display:none!important}
-.vidlink-anime-label{flex:1 1 100%;font-size:12px;font-weight:700;opacity:.8}
-.vidlink-anime input{width:76px;min-height:40px;padding:8px 10px;border:1px solid rgba(255,255,255,.25);border-radius:9px;background:rgba(0,0,0,.35);color:#fff;font-size:14px}
-.vidlink-anime button{min-height:40px;padding:8px 14px;border:0;border-radius:9px;background:#fff;color:#09090b;font-size:13px;font-weight:800;cursor:pointer}
-.vidlink-anime button.alt{background:rgba(255,255,255,.16);color:#fff}
-@media(max-width:600px){.vidlink-wrap{max-height:none;aspect-ratio:16/9;margin:10px 0 4px}.vidlink-watch{width:100%;min-height:43px}}
+/* VidMeth full-movie player integration */
+.vidmeth-actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 12px}
+.vidmeth-watch{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:0;border-radius:9px;background:#fff;color:#09090b;font-size:13px;font-weight:800;cursor:pointer}
+.vidmeth-watch:active{transform:scale(.98)}
+.vidmeth-wrap{position:relative;width:100%;aspect-ratio:16/9;max-height: min(58vw,460px);margin:12px 0 4px;background:#000;border-radius:11px;overflow:hidden}
+.vidmeth-frame{display:block;width:100%;height:100%;border:0;background:#000}
+.vidmeth-wrap[hidden],.vidmeth-actions[hidden]{display:none!important}
+.vidmeth-anime{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px;padding:11px;border-radius:11px;background:rgba(255,255,255,.07)}
+.vidmeth-anime[hidden]{display:none!important}
+.vidmeth-anime-label{flex:1 1 100%;font-size:12px;font-weight:700;opacity:.8}
+.vidmeth-anime input{width:76px;min-height:40px;padding:8px 10px;border:1px solid rgba(255,255,255,.25);border-radius:9px;background:rgba(0,0,0,.35);color:#fff;font-size:14px}
+.vidmeth-anime button{min-height:40px;padding:8px 14px;border:0;border-radius:9px;background:#fff;color:#09090b;font-size:13px;font-weight:800;cursor:pointer}
+.vidmeth-anime button.alt{background:rgba(255,255,255,.16);color:#fff}
+@media(max-width:600px){.vidmeth-wrap{max-height:none;aspect-ratio:16/9;margin:10px 0 4px}.vidmeth-watch{width:100%;min-height:43px}}
 /* Full-viewport fallback for browsers that do not grant iframe fullscreen. */
-.vidlink-wrap.vidlink-fullscreen-fallback{
+.vidmeth-wrap.vidmeth-fullscreen-fallback{
   position:fixed!important;inset:0!important;z-index:2147483000!important;
   width:100vw!important;width:100dvw!important;height:100vh!important;height:100dvh!important;
   max-width:none!important;max-height:none!important;min-height:0!important;
   aspect-ratio:auto!important;margin:0!important;padding:0!important;border:0!important;
   border-radius:0!important;background:#000!important;overflow:hidden!important;
 }
-.vidlink-wrap.vidlink-fullscreen-fallback .vidlink-frame{
+.vidmeth-wrap.vidmeth-fullscreen-fallback .vidmeth-frame{
   position:absolute;inset:0;width:100%;height:100%;min-height:100%;
 }
-.vidlink-exit{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(25,25,28,.82);color:#fff;font-size:23px;line-height:1;display:grid;place-items:center}
-.vidlink-wrap:not(.vidlink-fullscreen-fallback) .vidlink-exit{display:none}
-html.vidlink-playing,body.vidlink-playing{overflow:hidden!important}
+.vidmeth-exit{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(25,25,28,.82);color:#fff;font-size:23px;line-height:1;display:grid;place-items:center}
+.vidmeth-wrap:not(.vidmeth-fullscreen-fallback) .vidmeth-exit{display:none}
+html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
 
 
 
@@ -3256,7 +3256,6 @@ body[data-more-theme="light"] #view-more .settings-row select{
 <div class="modal-box">
 <div class="modal-head"><b class="modal-title" id="player-title">Now Playing</b><button class="close" id="player-close">✕ Close</button></div>
 <video class="player hide" controls="" id="video-player" playsinline="" preload="metadata" x-webkit-airplay="allow"></video>
-<iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="" class="player hide" id="iframe-player" referrerpolicy="strict-origin-when-cross-origin" title="Video player"></iframe>
 <p class="player-note" id="player-description"></p>
 </div>
 </div>
@@ -3264,30 +3263,19 @@ body[data-more-theme="light"] #view-more .settings-row select{
 <div class="tmdb-modal-box">
 <button aria-label="Close details" class="tmdb-modal-close" id="tmdb-modal-close">×</button>
 <div class="tmdb-detail-backdrop" id="tmdb-detail-backdrop"></div>
-<div class="tmdb-trailer-wrap" id="tmdb-trailer-wrap">
-  <div class="tmdb-trailer-loading" id="tmdb-trailer-loading">Loading official trailer…</div>
-  <iframe class="tmdb-trailer-player hide" id="tmdb-trailer-player"
-    title="Movie trailer" allow="autoplay; encrypted-media; picture-in-picture" webkit-playsinline playsinline loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-</div>
+<div hidden style="display:none!important"><div id="tmdb-trailer-loading"></div><div id="tmdb-trailer-player"></div></div>
 <div class="tmdb-detail-content">
 <h2 id="tmdb-detail-title">Title</h2>
 <div class="tmdb-detail-meta" id="tmdb-detail-meta"></div>
 <p id="tmdb-detail-overview"></p>
 <p class="tmdb-detail-cast" id="tmdb-detail-cast"></p>
 
-<div class="vidlink-actions" id="vidlink-actions" hidden>
-  <button class="vidlink-watch" id="vidlink-watch" type="button">▶ Watch Full Movie</button>
+<div class="vidmeth-actions" id="vidmeth-actions" hidden>
+  <button class="vidmeth-watch" id="vidmeth-watch" type="button">▶ Watch Full Movie</button>
 </div>
-<div class="vidlink-anime" id="vidlink-anime" hidden>
-  <div class="vidlink-anime-label" id="vidlink-anime-label">Anime</div>
-  <input id="vidlink-anime-ep" type="number" min="1" value="1" inputmode="numeric" aria-label="Episode number">
-  <button type="button" id="vidlink-anime-sub">▶ Sub</button>
-  <button type="button" id="vidlink-anime-dub">▶ Dub</button>
-  <button type="button" class="alt" id="vidlink-anime-fb">Fallback</button>
-</div>
-<div class="vidlink-wrap" id="vidlink-wrap" hidden>
-  <button class="vidlink-exit" id="vidlink-exit" type="button" aria-label="Exit full screen" onclick="exitVidlinkFullscreen()">×</button>
-  <iframe class="vidlink-frame" id="vidlink-frame"
+<div class="vidmeth-wrap" id="vidmeth-wrap" hidden>
+  <button class="vidmeth-exit" id="vidmeth-exit" type="button" aria-label="Exit full screen" onclick="exitVidlinkFullscreen()">×</button>
+  <iframe class="vidmeth-frame" id="vidmeth-frame"
     title="Full movie player"
     allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
     allowfullscreen="true" webkitallowfullscreen="true" loading="eager"
@@ -3832,14 +3820,16 @@ async function loadMovieBrowse(endpoint,label){
 
 function stopPlayback() {
   const video = document.getElementById('video-player');
-  const frame = document.getElementById('iframe-player');
   if (hlsInstance) { hlsInstance.destroy(); hlsInstance=null; }
   video.pause(); video.removeAttribute('src'); video.load();
-  frame.src='about:blank';
-  video.classList.add('hide'); frame.classList.add('hide');
+  video.classList.add('hide');
 }
 async function openPlayer(v) {
   if (!v) return;
+  if(Number.isSafeInteger(Number(v.tmdb_id)) && Number(v.tmdb_id)>0){
+    openVidlinkPlayer(v.tmdb_id, (v.tmdb_type==='tv'||v.media_type==='tv')?'tv':'movie',1,1);
+    return;
+  }
   const stream = safeURL(v.video_stream_url);
   document.getElementById('player-title').textContent = v.title || 'Now Playing';
   document.getElementById('player-description').textContent = v.description || '';
@@ -3851,7 +3841,6 @@ async function openPlayer(v) {
     return;
   }
   const video = document.getElementById('video-player');
-  const frame = document.getElementById('iframe-player');
   const path = new URL(stream).pathname.toLowerCase();
   const isHls = path.endsWith('.m3u8') || /\.m3u8($|\?)/i.test(stream);
   const isMp4 = path.endsWith('.mp4') || /\.mp4($|\?)/i.test(stream);
@@ -3882,8 +3871,7 @@ async function openPlayer(v) {
     video.volume = Math.max(0, Math.min(100, Number(savedPrefs.volume ?? 100))) / 100;
     if (savedPrefs.autoplay !== false) { try { await video.play(); } catch { /* Browser may require the user to press Play. */ } }
   } else {
-    frame.classList.remove('hide');
-    frame.src=stream;
+    document.getElementById('player-description').textContent='This title needs a valid TMDB ID for VidMeth playback.';
   }
   // Best-effort view counter update. The page remains usable if RLS blocks updates.
   if (db && v.video_id != null) {
@@ -4364,39 +4352,19 @@ function setTmdbDetailTrailer(clip,title){
   frame.classList.remove('hide');
   loading.classList.add('hide');
 
-  // Use YouTube's IFrame Player API commands as well as autoplay=1.
-  // Some embedded browsers ignore the URL autoplay flag unless playVideo()
-  // is explicitly sent after the player has initialized.
-  const origin=(location.origin && location.origin!=='null')?('&origin='+encodeURIComponent(location.origin)):'';
-  const playerUrl='https://www.youtube.com/embed/'+encodeURIComponent(clip.key)+
-    '?autoplay=1&mute=1&playsinline=1&controls=1&fs=0&rel=0&enablejsapi=1&widget_referrer='+encodeURIComponent(location.href)+origin;
-  let attempts=0;
-  const requestPlayback=()=>{
-    if(!frame.isConnected || frame.src==='about:blank' || frame.classList.contains('hide')) return;
-    try{
-      frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'mute',args:[]}), '*');
-      frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*');
-    }catch(e){}
-    attempts++;
-    if(attempts<5) setTimeout(requestPlayback,350);
-  };
-  frame.onload=()=>{attempts=0;requestPlayback();};
-  frame.src=playerUrl;
-  // A few delayed commands cover WebViews where the iframe load event fires
-  // before the YouTube player is ready to receive API messages.
-  setTimeout(requestPlayback,500);
+
 }
 
-let vidlinkPlaceholder=null;
+let vidmethPlaceholder=null;
 function restoreVidlinkWrap(wrap){
-  if(vidlinkPlaceholder && vidlinkPlaceholder.parentNode){
-    vidlinkPlaceholder.parentNode.insertBefore(wrap,vidlinkPlaceholder);
-    vidlinkPlaceholder.remove();
+  if(vidmethPlaceholder && vidmethPlaceholder.parentNode){
+    vidmethPlaceholder.parentNode.insertBefore(wrap,vidmethPlaceholder);
+    vidmethPlaceholder.remove();
   }
-  vidlinkPlaceholder=null;
+  vidmethPlaceholder=null;
 }
 async function exitVidlinkFullscreen(){
-  const wrap=document.getElementById('vidlink-wrap');
+  const wrap=document.getElementById('vidmeth-wrap');
   try{if(screen.orientation?.unlock) screen.orientation.unlock();}catch(e){}
   if(document.fullscreenElement && document.exitFullscreen){
     try{await document.exitFullscreen();}catch(e){}
@@ -4404,45 +4372,45 @@ async function exitVidlinkFullscreen(){
     try{document.webkitExitFullscreen();}catch(e){}
   }
   if(wrap){
-    wrap.classList.remove('vidlink-fullscreen-fallback');
+    wrap.classList.remove('vidmeth-fullscreen-fallback');
     restoreVidlinkWrap(wrap);
   }
-  document.documentElement.classList.remove('vidlink-playing');
-  document.body.classList.remove('vidlink-playing');
+  document.documentElement.classList.remove('vidmeth-playing');
+  document.body.classList.remove('vidmeth-playing');
 }
 function resetVidlinkPlayer(){
-  const wrap=document.getElementById('vidlink-wrap');
-  const frame=document.getElementById('vidlink-frame');
-  const actions=document.getElementById('vidlink-actions');
-  const button=document.getElementById('vidlink-watch');
+  const wrap=document.getElementById('vidmeth-wrap');
+  const frame=document.getElementById('vidmeth-frame');
+  const actions=document.getElementById('vidmeth-actions');
+  const button=document.getElementById('vidmeth-watch');
   if(frame) frame.src='about:blank';
   if(wrap){
     wrap.hidden=true;
-    wrap.classList.remove('vidlink-fullscreen-fallback');
+    wrap.classList.remove('vidmeth-fullscreen-fallback');
     restoreVidlinkWrap(wrap);
   }
-  document.documentElement.classList.remove('vidlink-playing');
-  document.body.classList.remove('vidlink-playing');
+  document.documentElement.classList.remove('vidmeth-playing');
+  document.body.classList.remove('vidmeth-playing');
   if(actions) actions.hidden=true;
-  const animeBox=document.getElementById('vidlink-anime');
+  const animeBox=document.getElementById('vidmeth-anime');
   if(animeBox) animeBox.hidden=true;
   if(button) button.textContent='▶ Watch Full Movie';
 }
 function launchVidlinkFrame(url){
-  const frame=document.getElementById('vidlink-frame');
-  const wrap=document.getElementById('vidlink-wrap');
+  const frame=document.getElementById('vidmeth-frame');
+  const wrap=document.getElementById('vidmeth-wrap');
   if(!frame||!wrap) return;
   // Move the player outside the scrolling details modal so its fixed viewport
   // layer cannot be clipped by the modal's overflow or transformed ancestors.
   if(wrap.parentNode!==document.body){
-    vidlinkPlaceholder=document.createComment('VidLink player position');
-    wrap.parentNode.insertBefore(vidlinkPlaceholder,wrap);
+    vidmethPlaceholder=document.createComment('VidMeth player position');
+    wrap.parentNode.insertBefore(vidmethPlaceholder,wrap);
     document.body.appendChild(wrap);
   }
   wrap.hidden=false;
-  wrap.classList.add('vidlink-fullscreen-fallback');
-  document.documentElement.classList.add('vidlink-playing');
-  document.body.classList.add('vidlink-playing');
+  wrap.classList.add('vidmeth-fullscreen-fallback');
+  document.documentElement.classList.add('vidmeth-playing');
+  document.body.classList.add('vidmeth-playing');
 
   // Start iframe navigation during the tap. The provider controls its own
   // playback; a parent page cannot force-play a cross-origin iframe.
@@ -4469,69 +4437,19 @@ function openVidlinkPlayer(id,type,season=1,episode=1){
   const normalizedType=type==='tv'?'tv':'movie';
   const numericId=Number(id);
   if(!Number.isSafeInteger(numericId)||numericId<=0) return;
-  const frame=document.getElementById('vidlink-frame');
-  const wrap=document.getElementById('vidlink-wrap');
-  const button=document.getElementById('vidlink-watch');
+  const frame=document.getElementById('vidmeth-frame');
+  const wrap=document.getElementById('vidmeth-wrap');
+  const button=document.getElementById('vidmeth-watch');
   if(!frame||!wrap) return;
 
   const safeSeason=Math.max(1,Math.floor(Number(season)||1));
   const safeEpisode=Math.max(1,Math.floor(Number(episode)||1));
-  // vidlink.pro sources
-  //   Movie: https://vidlink.pro/movie/{tmdbId}
-  //   TV:    https://vidlink.pro/tv/{tmdbId}/{season}/{episode}
   const embedUrl=normalizedType==='tv'
-    ? `https://vidlink.pro/tv/${numericId}/${safeSeason}/${safeEpisode}`
-    : `https://vidlink.pro/movie/${numericId}`;
+    ? `https://vidmeth.pro/embed/tv/${numericId}/${safeSeason}/${safeEpisode}?branding=StreameX&loading=2&back=true`
+    : `https://vidmeth.pro/embed/movie/${numericId}?branding=StreameX&loading=2&back=true`;
 
   launchVidlinkFrame(embedUrl);
   if(button) button.textContent=normalizedType==='tv'?'↻ Reload Episode':'↻ Reload Movie';
-}
-
-// Anime player (needs a MyAnimeList id, not a TMDB id)
-//   https://vidlink.pro/anime/{MALid}/{number}/{subOrDub}
-//   https://vidlink.pro/anime/{MALid}/{number}/{subOrDub}?fallback=true
-function openVidlinkAnime(malId,number=1,subOrDub='sub',fallback=false){
-  const id=Number(malId);
-  if(!Number.isSafeInteger(id)||id<=0) return;
-  const ep=Math.max(1,Math.floor(Number(number)||1));
-  const lang=subOrDub==='dub'?'dub':'sub';
-  launchVidlinkFrame(`https://vidlink.pro/anime/${id}/${ep}/${lang}${fallback?'?fallback=true':''}`);
-}
-
-// Find the MyAnimeList id for a title using the Jikan API.
-const malIdCache=new Map();
-async function findMalId(titles,type){
-  const names=[...new Set((titles||[]).filter(Boolean))];
-  const key=type+'|'+names.join('|');
-  if(malIdCache.has(key)) return malIdCache.get(key);
-  const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  let found=null;
-  for(const name of names){
-    try{
-      const r=await fetch('https://api.jikan.moe/v4/anime?limit=8&q='+encodeURIComponent(name));
-      if(!r.ok) continue;
-      const list=(await r.json()).data||[];
-      const wanted=names.map(norm);
-      const typeOk=x=>type==='movie'?x.type==='Movie':x.type!=='Movie';
-      const exact=list.filter(typeOk).find(x=>[x.title,x.title_english,x.title_japanese,...(x.titles||[]).map(t=>t.title)].some(t=>wanted.includes(norm(t))));
-      found=exact||list.filter(typeOk)[0]||null;
-      if(found) break;
-    }catch(e){}
-  }
-  const result=found?{id:found.mal_id,title:found.title_english||found.title}:null;
-  malIdCache.set(key,result);
-  return result;
-}
-function showVidlinkAnime(mal){
-  const box=document.getElementById('vidlink-anime');
-  if(!box||!mal) return;
-  const ep=document.getElementById('vidlink-anime-ep');
-  document.getElementById('vidlink-anime-label').textContent='Anime: '+mal.title+' (MAL #'+mal.id+')';
-  const go=(lang,fb)=>openVidlinkAnime(mal.id,ep.value,lang,fb);
-  document.getElementById('vidlink-anime-sub').onclick=()=>go('sub',false);
-  document.getElementById('vidlink-anime-dub').onclick=()=>go('dub',false);
-  document.getElementById('vidlink-anime-fb').onclick=()=>go('sub',true);
-  box.hidden=false;
 }
 
 async function openTmdbDetails(id,type,initialVideo=null){
@@ -4549,12 +4467,12 @@ async function openTmdbDetails(id,type,initialVideo=null){
   const trailerLoading=document.getElementById('tmdb-trailer-loading');
 
   resetVidlinkPlayer();
-  const vidlinkActions=document.getElementById('vidlink-actions');
-  const vidlinkButton=document.getElementById('vidlink-watch');
-  if(vidlinkActions) vidlinkActions.hidden=false;
-  if(vidlinkButton){
-    vidlinkButton.textContent=normalizedType==='tv'?'▶ Watch Episode 1':'▶ Watch Full Movie';
-    vidlinkButton.onclick=()=>openVidlinkPlayer(id,normalizedType,1,1);
+  const vidmethActions=document.getElementById('vidmeth-actions');
+  const vidmethButton=document.getElementById('vidmeth-watch');
+  if(vidmethActions) vidmethActions.hidden=false;
+  if(vidmethButton){
+    vidmethButton.textContent=normalizedType==='tv'?'▶ Watch Episode 1':'▶ Watch Full Movie';
+    vidmethButton.onclick=()=>openVidlinkPlayer(id,normalizedType,1,1);
   }
 
 
@@ -4614,12 +4532,6 @@ async function openTmdbDetails(id,type,initialVideo=null){
     castEl.textContent='Cast: '+((data.credits?.cast||[]).slice(0,5).map(x=>x.name).join(', ')||'Not available');
     const backdrop=data.backdrop_path?TMDB_IMAGE+'w1280'+data.backdrop_path:(data.poster_path?TMDB_IMAGE+'w500'+data.poster_path:(initialVideo?.tmdb_backdrop_url||initialVideo?.tmdb_poster_url||''));
     backdropEl.style.backgroundImage=backdrop?`url("${backdrop}")`:'none';
-    if((data.genres||[]).some(g=>g.id===16)&&(data.original_language==='ja'||(data.origin_country||[]).includes('JP'))){
-      findMalId([data.original_name||data.original_title,title,data.name||data.title],normalizedType).then(mal=>{
-        if(requestToken!==tmdbDetailRequestToken||!mal) return;
-        showVidlinkAnime(mal);
-      });
-    }
     const detailClip=selectTmdbTrailer(data.videos?.results);
     const currentClip=preloadEntry?.clip;
     if(detailClip && !trailerStarted){
