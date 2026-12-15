@@ -8450,7 +8450,7 @@ function makeCard(v, rank = null) {
     <div class="poster-wrap"><img class="poster" loading="lazy" decoding="async" src="${image}" data-video-id="${id}" alt="${title} poster" onerror="handlePosterError(this)">${recentBadge}</div>
     <div class="card-title">${title}</div><div class="card-meta"><span class="star">★</span> ${escapeHTML(v.rating || '—')} &nbsp; ${year} &nbsp; <span>${escapeHTML(v.type || (v.is_series ? 'TV' : 'Movie'))}</span></div>
   </article>`;
-  return rank ? `<div class="top-card"><div class="rank">${rank}</div>${card}</div>` : card;
+  return rank ? `<div class="top-card"><div class="rank">${Number(rank) === 10 ? '<span class="rank-ten-one">1</span>0' : rank}</div>${card}</div>` : card;
 }
 
 function isTestLibraryTitle(v) {
@@ -8982,7 +8982,7 @@ function tmdbCard(item, type, recentlyAdded = false, rank = null) {
   const rating = Number(item.vote_average || 0).toFixed(1);
   const badge = recentlyAdded ? '<span class="badge"><span class="badge-text">Recently Added</span></span>' : '';
   const card = `<article class="tmdb-card" data-tmdb-id="${Number(item.id)}" data-tmdb-type="${type}" tabindex="0" role="button" aria-label="View details for ${title}"><div class="poster-wrap"><img class="poster" loading="lazy" decoding="async" src="${escapeHTML(poster)}" alt="${title} poster" onerror="this.onerror=null;this.src='https://placehold.co/400x600/19191f/ffffff?text=No+Poster'">${badge}</div><div class="card-title">${title}</div><div class="card-meta"><span class="star">★</span> ${rating} &nbsp; ${escapeHTML(tmdbYear(item, type))}</div></article>`;
-  return rank ? `<div class="top-card"><div class="rank">${rank}</div>${card}</div>` : card;
+  return rank ? `<div class="top-card"><div class="rank">${Number(rank) === 10 ? '<span class="rank-ten-one">1</span>0' : rank}</div>${card}</div>` : card;
 }
 async function loadTmdbRow(endpoint, rowId, type, showRecentlyAdded = false) {
   const row = document.getElementById(rowId);
@@ -9276,11 +9276,26 @@ function showTmdbHero(index = 0) {
       });
       return;
     }
+    const motion = !ssPrefersReducedMotion() && typeof heroBg.animate === 'function';
+    const hero = heroBg.parentElement;
+    hero.querySelectorAll('.ss-hero-outgoing').forEach(layer => layer.remove());
+    heroBg.getAnimations?.().forEach(animation => animation.cancel());
+    if (motion && loaded && heroBg.style.backgroundImage && heroBg.style.backgroundImage !== nextImage) {
+      const outgoing = heroBg.cloneNode(false);
+      outgoing.removeAttribute('id');
+      outgoing.classList.add('ss-hero-outgoing');
+      hero.insertBefore(outgoing, heroBg);
+      const animation = heroBg.animate([{opacity: 0}, {opacity: 1}], {
+        duration: 1800, easing: 'cubic-bezier(.22,.61,.36,1)'
+      });
+      animation.onfinish = animation.oncancel = () => outgoing.remove();
+    }
     heroBg.style.backgroundImage = loaded ? nextImage : '';
     heroBg.dataset.slideIndex = String(tmdbHeroIndex);
     heroInfo.classList.remove('is-changing');
     if (!document.documentElement.classList.contains('ss-reduced-motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      heroInfo.animate([{opacity: .65}, {opacity: 1}], {duration: 280, easing: 'ease-out'});
+      heroInfo.getAnimations?.().forEach(animation => animation.cancel());
+      heroInfo.animate([{opacity: .35, transform: 'translateY(8px)'}, {opacity: 1, transform: 'translateY(0)'}], {duration: 1350, easing: 'cubic-bezier(.22,.61,.36,1)'});
     }
     heroBg.style.setProperty('--art-ratio', preload.naturalHeight ? preload.naturalWidth / preload.naturalHeight : 16 / 9);
     document.getElementById('tmdb-hero-title').textContent = video.title;
@@ -14037,7 +14052,7 @@ body {
     padding-bottom: clamp(42px,5vw,64px);
     isolation: isolate;
   }
-  #view-home #tmdb-hero-bg {
+  #view-home :is(#tmdb-hero-bg,.ss-hero-outgoing) {
     container-type: size;
     background-size: 0 0!important;
     background-position: center center!important;
@@ -14045,7 +14060,7 @@ body {
     background-color: #141414!important;
     transform: none!important;
   }
-  #view-home #tmdb-hero-bg::before {
+  #view-home :is(#tmdb-hero-bg,.ss-hero-outgoing)::before {
     content: "";
     position: absolute;
     inset: -36px;
@@ -14055,7 +14070,7 @@ body {
     background-position: center;
     filter: blur(36px) brightness(.72);
   }
-  #view-home #tmdb-hero-bg::after {
+  #view-home :is(#tmdb-hero-bg,.ss-hero-outgoing)::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -14550,6 +14565,10 @@ body[data-more-theme] .bottom-nav .nav-item.active {
 #tmdb-top10-row .top-card:nth-child(10) .rank {
   right: calc(var(--poster-width) - var(--rank-size) * .42);
 }
+#tmdb-top10-row .rank-ten-one {
+  display: inline-block;
+  transform: translateX(.12em);
+}
 #tmdb-top10-row .tmdb-card {
   position: relative;
   z-index: 2;
@@ -14608,8 +14627,8 @@ body[data-more-theme] .bottom-nav .nav-item.active {
   isolation: isolate;
   background: #141414 !important;
 }
-#view-home #tmdb-hero-bg {
-  opacity: 1 !important;
+#view-home :is(#tmdb-hero-bg,.ss-hero-outgoing) {
+  opacity: 1;
   background-color: #141414 !important;
   z-index: 0;
 }
