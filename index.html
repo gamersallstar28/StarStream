@@ -1415,9 +1415,8 @@ header {
 .vidmeth-exit {
   position: absolute;
   z-index: 2;
-  top: 50%;
-  right: calc(env(safe-area-inset-right, 0px) + 14px);
-  transform: translateY(-50%);
+  top: calc(env(safe-area-inset-top,0px) + 12px);
+  right: 14px;
   width: 42px;
   height: 42px;
   border: 0;
@@ -8290,14 +8289,12 @@ body[data-more-theme] #view-more .more-subnav {
   <button class="vidmeth-watch" id="vidmeth-watch" type="button">▶ Watch Full Movie</button><button id="ss-preview-save" type="button">＋ Add to List</button>
 </div>
 <div class="vidmeth-wrap" id="vidmeth-wrap" hidden>
-  <div id="ss-player-stage">
   <button class="vidmeth-exit" id="vidmeth-exit" type="button" aria-label="Exit full screen" onclick="exitVidlinkFullscreen()">×</button>
   <iframe class="vidmeth-frame" id="vidmeth-frame"
     title="Full movie player"
-    allow="autoplay; encrypted-media; fullscreen *; picture-in-picture; screen-wake-lock"
+    allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
     allowfullscreen="true" webkitallowfullscreen="true" loading="eager"
     referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  </div>
 </div>
 
 </div>
@@ -9492,7 +9489,6 @@ function restoreVidlinkWrap(wrap) {
   vidmethPlaceholder = null;
 }
 async function exitVidlinkFullscreen() {
-  window.ssPlayerDisplay?.resetRotation();
   const wrap = document.getElementById('vidmeth-wrap');
   try { if (screen.orientation?.unlock) screen.orientation.unlock(); } catch (e) { }
   if (document.fullscreenElement && document.exitFullscreen) {
@@ -9508,16 +9504,10 @@ async function exitVidlinkFullscreen() {
   document.body.classList.remove('vidmeth-playing');
 }
 function resetVidlinkPlayer() {
-  window.ssPlayerDisplay?.resetRotation();
   const wrap = document.getElementById('vidmeth-wrap');
   const frame = document.getElementById('vidmeth-frame');
   const actions = document.getElementById('vidmeth-actions');
   const button = document.getElementById('vidmeth-watch');
-  const full = document.fullscreenElement || document.webkitFullscreenElement;
-  if (wrap && full && (full === wrap || wrap.contains(full))) {
-    try { const result = (document.exitFullscreen || document.webkitExitFullscreen)?.call(document); result?.catch?.(() => {}); } catch (e) {}
-  }
-  try { screen.orientation?.unlock?.(); } catch (e) {}
   if (frame) frame.src = 'about:blank';
   if (wrap) {
     wrap.hidden = true;
@@ -9550,10 +9540,24 @@ function launchVidlinkFrame(url) {
 
 
 
-  // Open mobile playback in portrait; fullscreen and rotation require a separate tap.
-  window.ssPlayerDisplay?.prepare();
   frame.src = url;
 
+
+
+
+  try {
+    if (screen.orientation?.lock) {
+      const orientationRequest = screen.orientation.lock('landscape');
+      if (orientationRequest && typeof orientationRequest.catch === 'function') orientationRequest.catch(() => { });
+    }
+  } catch (error) { }
+  try {
+    const request = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+    if (request) {
+      const result = request.call(wrap);
+      if (result && typeof result.catch === 'function') result.catch(() => { });
+    }
+  } catch (error) { }
 }
 function openVidlinkPlayer(id, type, season = 1, episode = 1) {
   const normalizedType = type === 'tv' ? 'tv' : 'movie';
@@ -14701,189 +14705,6 @@ body[data-more-theme] .bottom-nav .nav-item.active {
 body[data-more-theme="light"] #view-home #tmdb-hero::before {
   background: linear-gradient(90deg,rgba(0,0,0,.65),transparent 75%),linear-gradient(0deg,#141414 0%,rgba(20,20,20,.65) 18%,transparent 65%);
 }
-body[data-more-theme="dark"] #view-home #tmdb-hero::before {
-  background: linear-gradient(0deg, #000 0%, #000 2%, rgba(0,0,0,.97) 8%, rgba(0,0,0,.86) 16%, rgba(0,0,0,.62) 27%, rgba(0,0,0,.32) 40%, rgba(0,0,0,.08) 55%, transparent 70%), linear-gradient(90deg,rgba(8,8,10,.18) 0%,transparent 65%);
-}
-@media (min-width:701px), (orientation:landscape) and (max-height:600px) {
-  body[data-more-theme="dark"] #view-home #tmdb-hero::before {
-    background: linear-gradient(0deg, #000 0%, #000 2%, rgba(0,0,0,.97) 8%, rgba(0,0,0,.86) 16%, rgba(0,0,0,.62) 27%, rgba(0,0,0,.32) 40%, rgba(0,0,0,.08) 55%, transparent 70%), linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.15) 48%,transparent 72%,rgba(0,0,0,.32));
-  }
-}
 </style>
-<style id="ss-player-fullscreen-fix">
-html.vidmeth-playing, body.vidmeth-playing {
-  background: #000 !important;
-  overflow: hidden !important;
-}
-#vidmeth-wrap.vidmeth-fullscreen-fallback {
-  position: fixed !important;
-  /* Fill the layout viewport including browser-exposed display cutout areas. */
-  inset: 0 !important;
-  width: 100vw !important;
-  width: 100dvw !important;
-  height: 100vh !important;
-  height: 100dvh !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  max-width: none !important;
-  max-height: none !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  box-sizing: border-box !important;
-  transform: none !important;
-  background: #000 !important;
-  isolation: isolate;
-}
-#vidmeth-wrap:fullscreen {
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: #000 !important;
-}
-#vidmeth-wrap:-webkit-full-screen {
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: #000 !important;
-}
-#vidmeth-wrap::backdrop { background: #000; }
-#vidmeth-frame:fullscreen {
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-}
-#vidmeth-frame:-webkit-full-screen {
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-}
-#ss-player-stage { position:relative; width:100%; height:100%; }
-#vidmeth-wrap.vidmeth-fullscreen-fallback #ss-player-stage {
-  position: absolute;
-  top: 50%; left: 50%;
-  width: var(--ss-stage-w, 100%);
-  height: var(--ss-stage-h, 100%);
-  transform: translate(-50%, -50%) rotate(var(--ss-stage-angle, 0deg));
-  transform-origin: center;
-  background: #000;
-  overflow: hidden;
-}
-#vidmeth-wrap.vidmeth-fullscreen-fallback #vidmeth-frame {
-  position:absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  max-width: none !important;
-  max-height: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-}
-/* Keep site controls away from the embedded player's top-right cloud icon. */
-#vidmeth-wrap.vidmeth-fullscreen-fallback #vidmeth-exit {
-  position: absolute !important;
-  z-index: 5 !important;
-  left: auto !important;
-  right: max(14px, calc(env(safe-area-inset-right, 0px) + 8px)) !important;
-  bottom: auto !important;
-  width: 42px; height: 42px;
-  border: 0; border-radius: 50%; background: #18181b; color: #fff;
-  font-size: 23px; line-height: 1;
-  transform: translateY(-50%) !important;
-  display: grid; place-items: center;
-}
-#vidmeth-wrap.vidmeth-fullscreen-fallback #vidmeth-exit { top: 50% !important; }
-#vidmeth-wrap.ss-player-native-fullscreen #vidmeth-exit { display: none !important; }
-#vidmeth-wrap.ss-player-native-fullscreen #ss-player-stage {
-  top: 0; left: 0; width: 100%; height: 100%; transform: none;
-}
-</style>
-<script id="ss-player-display-controller">
-(() => {
-  const wrap = document.getElementById('vidmeth-wrap');
-  const frame = document.getElementById('vidmeth-frame');
-  const meta = document.querySelector('meta[name="theme-color"]');
-  const mobile = () => matchMedia('(any-pointer: coarse)').matches || navigator.maxTouchPoints > 0;
-  const active = () => !wrap.hidden && wrap.classList.contains('vidmeth-fullscreen-fallback');
-  const fullscreen = () => document.fullscreenElement || document.webkitFullscreenElement;
-  // Standard fullscreen propagates from a nested document to its containing iframe.
-  const playerFullscreen = () => {
-    const el = fullscreen();
-    return active() && !!el && (el === frame || frame.contains(el));
-  };
-  let wasNative = false, wasActive = false, savedTheme = null, raf = 0;
-  function resetRotation() {
-    if (wasNative) { try { screen.orientation?.unlock?.(); } catch (_) {} }
-    wasNative = false;
-    wrap.classList.remove('ss-player-native-fullscreen');
-  }
-  function update() {
-    raf = 0;
-    if (!active()) {
-      if (wasActive && meta && savedTheme !== null) meta.setAttribute('content', savedTheme);
-      savedTheme = null; wasActive = false; resetRotation();
-      for (const name of ['--ss-stage-w','--ss-stage-h','--ss-stage-angle']) wrap.style.removeProperty(name);
-      return;
-    }
-    if (!wasActive) { savedTheme = meta?.getAttribute('content') ?? null; wasActive = true; }
-    if (meta && meta.getAttribute('content') !== '#000000') meta.setAttribute('content', '#000000');
-    const native = playerFullscreen();
-    // Do not rotate or resize a native fullscreen iframe using CSS transforms.
-    // Its own player and browser control the fullscreen video surface.
-    wrap.classList.toggle('ss-player-native-fullscreen', native);
-    const cw = wrap.clientWidth || window.innerWidth;
-    const ch = wrap.clientHeight || window.innerHeight;
-    const a = ((Number(screen.orientation?.angle ?? window.orientation ?? 90) % 360) + 360) % 360;
-    const angle = !native && mobile() && cw > ch ? (a === 270 ? 90 : -90) : 0;
-    wrap.style.setProperty('--ss-stage-w', angle ? `${ch}px` : '100%');
-    wrap.style.setProperty('--ss-stage-h', angle ? `${cw}px` : '100%');
-    wrap.style.setProperty('--ss-stage-angle', `${angle}deg`);
-  }
-  function schedule() { if (!raf) raf = requestAnimationFrame(update); }
-  function fullChanged() {
-    const native = playerFullscreen();
-    if (native && !wasNative) {
-      wasNative = true;
-      // Enable both orientations only after the embedded player's own fullscreen action.
-      if (mobile()) {
-        try { screen.orientation?.lock?.('any')?.catch?.(() => {}); } catch (_) {}
-      }
-    } else if (!native && wasNative) {
-      resetRotation();
-    }
-    update();
-  }
-  window.ssPlayerDisplay = { prepare() { resetRotation(); update(); }, resetRotation };
-  window.addEventListener('resize', schedule, {passive:true});
-  window.addEventListener('orientationchange', schedule, {passive:true});
-  screen.orientation?.addEventListener?.('change', schedule);
-  window.visualViewport?.addEventListener('resize', schedule, {passive:true});
-  document.addEventListener('fullscreenchange', fullChanged);
-  document.addEventListener('webkitfullscreenchange', fullChanged);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) fullChanged(); });
-  new MutationObserver(schedule).observe(wrap, {attributes:true, attributeFilter:['class','hidden']});
-  update();
-})();
-</script>
 </body>
 </html>
