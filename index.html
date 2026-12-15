@@ -8302,7 +8302,6 @@ body[data-more-theme="light"] #ss-update-notice .ss-update-status { color:#80590
   <button class="vidmeth-watch" id="vidmeth-watch" type="button">▶ Watch Full Movie</button><button id="ss-preview-save" type="button">＋ Add to List</button>
 </div>
 <div class="vidmeth-wrap" id="vidmeth-wrap" hidden>
-  <button class="vidmeth-exit" id="vidmeth-exit" type="button" aria-label="Exit full screen" onclick="exitVidlinkFullscreen()">×</button>
   <iframe class="vidmeth-frame" id="vidmeth-frame"
     title="Full movie player"
     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
@@ -9517,6 +9516,7 @@ async function exitVidlinkFullscreen() {
   document.body.classList.remove('vidmeth-playing');
 }
 function resetVidlinkPlayer() {
+  if (history.state?.ssPlayback) { try { const state = {...history.state}; delete state.ssPlayback; history.replaceState(state, ''); } catch (_) {} }
   const wrap = document.getElementById('vidmeth-wrap');
   const frame = document.getElementById('vidmeth-frame');
   const actions = document.getElementById('vidmeth-actions');
@@ -9558,20 +9558,28 @@ function launchVidlinkFrame(url) {
 
 
 
-  try {
-    if (screen.orientation?.lock) {
-      const orientationRequest = screen.orientation.lock('landscape');
-      if (orientationRequest && typeof orientationRequest.catch === 'function') orientationRequest.catch(() => { });
-    }
-  } catch (error) { }
-  try {
-    const request = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
-    if (request) {
-      const result = request.call(wrap);
-      if (result && typeof result.catch === 'function') result.catch(() => { });
-    }
-  } catch (error) { }
+  // Native fullscreen is initiated only by the embedded player.
+  if (!history.state?.ssPlayback) {
+    try { history.pushState({...history.state, ssPlayback: true}, ''); } catch (_) {}
+  }
+
 }
+window.addEventListener('popstate', () => {
+  if (!history.state?.ssPlayback && document.body.classList.contains('vidmeth-playing')) {
+    exitVidlinkFullscreen();
+    resetVidlinkPlayer();
+  }
+});
+function ssNativePlayerOrientation() {
+  const frame = document.getElementById('vidmeth-frame');
+  const full = document.fullscreenElement || document.webkitFullscreenElement;
+  try {
+    if (full === frame) screen.orientation?.lock?.('any')?.catch?.(() => {});
+    else screen.orientation?.unlock?.();
+  } catch (_) {}
+}
+document.addEventListener('fullscreenchange', ssNativePlayerOrientation);
+document.addEventListener('webkitfullscreenchange', ssNativePlayerOrientation);
 function openVidlinkPlayer(id, type, season = 1, episode = 1) {
   const normalizedType = type === 'tv' ? 'tv' : 'movie';
   const numericId = Number(id);
