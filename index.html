@@ -5714,6 +5714,8 @@ body[data-more-theme="dark"] #view-more .more-tab.active {
     font-size: clamp(168px, 15vw, 210px);
     font-weight: 850;
     -webkit-text-stroke-width: 5px;
+    color: transparent;
+    transition: color 180ms ease;
   }
   .top10-row .top-card:nth-child(10) {
     flex: 0 0 auto;
@@ -5727,6 +5729,12 @@ body[data-more-theme="dark"] #view-more .more-tab.active {
     margin-left: 0;
     margin-right: -.28em;
     letter-spacing: -8px;
+  }
+}
+
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
+  .top10-row .top-card:hover .rank {
+    color: #fff;
   }
 }
 
