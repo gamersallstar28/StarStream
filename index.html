@@ -8290,13 +8290,15 @@ body[data-more-theme] #view-more .more-subnav {
   <button class="vidmeth-watch" id="vidmeth-watch" type="button">▶ Watch Full Movie</button><button id="ss-preview-save" type="button">＋ Add to List</button>
 </div>
 <div class="vidmeth-wrap" id="vidmeth-wrap" hidden>
+  <div id="ss-player-stage">
   <button class="vidmeth-exit" id="vidmeth-exit" type="button" aria-label="Exit full screen" onclick="exitVidlinkFullscreen()">×</button>
-  <button type="button" id="ss-player-fullscreen-retry" aria-label="Enter full screen" onclick="requestVidlinkFullscreen(document.getElementById('vidmeth-wrap'))" hidden>⛶</button>
+  <button type="button" id="ss-player-fullscreen-retry" aria-label="Enter full screen" onclick="ssPlayerRetryFullscreen()" hidden>⛶</button>
   <iframe class="vidmeth-frame" id="vidmeth-frame"
     title="Full movie player"
     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
     allowfullscreen="true" webkitallowfullscreen="true" loading="eager"
     referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
 </div>
 
 </div>
@@ -9510,6 +9512,11 @@ function resetVidlinkPlayer() {
   const frame = document.getElementById('vidmeth-frame');
   const actions = document.getElementById('vidmeth-actions');
   const button = document.getElementById('vidmeth-watch');
+  const full = document.fullscreenElement || document.webkitFullscreenElement;
+  if (wrap && full && (full === wrap || wrap.contains(full))) {
+    try { const result = (document.exitFullscreen || document.webkitExitFullscreen)?.call(document); result?.catch?.(() => {}); } catch (e) {}
+  }
+  try { screen.orientation?.unlock?.(); } catch (e) {}
   if (frame) frame.src = 'about:blank';
   if (wrap) {
     wrap.hidden = true;
@@ -9524,16 +9531,8 @@ function resetVidlinkPlayer() {
   if (button) button.textContent = '▶ Watch Full Movie';
 }
 function requestVidlinkFullscreen(wrap) {
-  const lock = () => {
-    if (document.fullscreenElement !== wrap && document.webkitFullscreenElement !== wrap) return;
-    try { const result = screen.orientation?.lock?.('landscape'); result?.catch?.(() => {}); } catch (e) {}
-  };
-  try {
-    const request = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
-    if (!request) return;
-    const result = wrap.requestFullscreen ? request.call(wrap, { navigationUI: 'hide' }) : request.call(wrap);
-    if (result?.then) result.then(lock).catch(() => {}); else lock();
-  } catch (e) {}
+  if (!wrap || wrap.hidden || !wrap.classList.contains('vidmeth-fullscreen-fallback')) return;
+  return window.ssPlayerDisplay?.request(wrap);
 }
 function launchVidlinkFrame(url) {
   stopPreview();
@@ -9559,6 +9558,7 @@ function launchVidlinkFrame(url) {
 
 
 
+  window.ssPlayerDisplay?.prepare();
   requestVidlinkFullscreen(wrap);
 
 }
@@ -14723,25 +14723,46 @@ html.vidmeth-playing, body.vidmeth-playing {
   overflow: hidden !important;
 }
 #vidmeth-wrap.vidmeth-fullscreen-fallback {
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
+  position: fixed !important;
+  inset: auto !important;
+  top: var(--ss-player-y, 0px) !important;
+  left: var(--ss-player-x, 0px) !important;
+  width: var(--ss-player-w, 100vw) !important;
+  height: var(--ss-player-h, 100vh) !important;
   max-width: none !important;
   max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
   box-sizing: border-box !important;
   transform: none !important;
+  background: #000 !important;
+  isolation: isolate;
 }
 #vidmeth-wrap:fullscreen {
+  inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
   background: #000 !important;
 }
 #vidmeth-wrap:-webkit-full-screen {
+  inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
   background: #000 !important;
 }
+#ss-player-stage { position:relative; width:100%; height:100%; }
+#vidmeth-wrap.vidmeth-fullscreen-fallback #ss-player-stage {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--ss-stage-w, 100%);
+  height: var(--ss-stage-h, 100%);
+  transform: translate(-50%, -50%) rotate(var(--ss-stage-angle, 0deg));
+  transform-origin: center;
+  background: #000;
+  overflow: hidden;
+}
 #vidmeth-wrap.vidmeth-fullscreen-fallback #vidmeth-frame {
+  position:absolute !important;
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
@@ -14753,20 +14774,135 @@ html.vidmeth-playing, body.vidmeth-playing {
   padding: 0 !important;
   border: 0 !important;
 }
+/* Keep site controls away from the embedded player's top-right cloud icon. */
+#vidmeth-wrap.vidmeth-fullscreen-fallback #vidmeth-exit,
+#ss-player-fullscreen-retry:not([hidden]) {
+  position: absolute !important;
+  z-index: 5 !important;
+  left: auto !important;
+  right: max(14px, calc(env(safe-area-inset-right, 0px) + 8px)) !important;
+  bottom: auto !important;
+  width: 42px; height: 42px;
+  border: 0; border-radius: 50%; background: #18181b; color: #fff;
+  font-size: 23px; line-height: 1;
+  transform: translateY(-50%) !important;
+  display: grid; place-items: center;
+}
+#vidmeth-wrap.vidmeth-fullscreen-fallback #vidmeth-exit { top: 50% !important; }
+#ss-player-fullscreen-retry:not([hidden]) { top: calc(50% + 50px) !important; }
+#ss-player-fullscreen-retry[hidden], #vidmeth-wrap:not(.vidmeth-fullscreen-fallback) #ss-player-fullscreen-retry { display:none !important; }
 </style>
-<style>
-#ss-player-fullscreen-retry:not([hidden]) { position:absolute; z-index:3; top:calc(env(safe-area-inset-top,0px) + 12px); right:64px; width:42px; height:42px; border:0; border-radius:50%; background:#18181b; color:white; font-size:23px; }
-#vidmeth-wrap:not(.vidmeth-fullscreen-fallback) #ss-player-fullscreen-retry { display:none; }
-</style>
-<script>
+<script id="ss-player-display-controller">
 (() => {
   const wrap = document.getElementById('vidmeth-wrap');
+  const stage = document.getElementById('ss-player-stage');
   const retry = document.getElementById('ss-player-fullscreen-retry');
-  const sync = () => { retry.hidden = !(wrap.requestFullscreen || wrap.webkitRequestFullscreen) || !wrap.classList.contains('vidmeth-fullscreen-fallback') || !!(document.fullscreenElement || document.webkitFullscreenElement); };
-  document.addEventListener('fullscreenchange', sync);
-  document.addEventListener('webkitfullscreenchange', sync);
-  new MutationObserver(sync).observe(wrap, {attributes:true, attributeFilter:['class','hidden']});
-  sync();
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const mobile = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 1;
+  const active = () => !wrap.hidden && wrap.classList.contains('vidmeth-fullscreen-fallback');
+  const fullscreen = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const ownsFullscreen = () => { const el = fullscreen(); return !!el && (el === wrap || wrap.contains(el)); };
+  const canFullscreen = () => !!(wrap.requestFullscreen || wrap.webkitRequestFullscreen) && (document.fullscreenEnabled !== false || !!wrap.webkitRequestFullscreen);
+  let physical = 0, candidate = 0, since = 0, lastMotion = 0, manual = null;
+  let pending = false, failed = false, permission = 'unknown', savedTheme = null, wasActive = false, raf = 0;
+  function update() {
+    raf = 0;
+    if (!active()) {
+      if (wasActive) {
+        if (meta && savedTheme !== null) meta.setAttribute('content', savedTheme);
+        savedTheme = null; physical = candidate = 0; since = lastMotion = 0; manual = null; failed = false;
+        for (const name of ['--ss-player-x','--ss-player-y','--ss-player-w','--ss-player-h','--ss-stage-w','--ss-stage-h','--ss-stage-angle']) wrap.style.removeProperty(name);
+      }
+      wasActive = false; retry.hidden = true; return;
+    }
+    if (!wasActive) { savedTheme = meta?.getAttribute('content') ?? null; wasActive = true; }
+    if (meta && meta.getAttribute('content') !== '#000000') meta.setAttribute('content', '#000000');
+    const vp = window.visualViewport;
+    const w = vp?.width || window.innerWidth, h = vp?.height || window.innerHeight;
+    wrap.style.setProperty('--ss-player-x', `${vp?.offsetLeft || 0}px`);
+    wrap.style.setProperty('--ss-player-y', `${vp?.offsetTop || 0}px`);
+    wrap.style.setProperty('--ss-player-w', `${w}px`);
+    wrap.style.setProperty('--ss-player-h', `${h}px`);
+    const cw = wrap.clientWidth || w, ch = wrap.clientHeight || h;
+    const childFull = ownsFullscreen() && fullscreen() !== wrap;
+    // Native orientation takes precedence. Simulate landscape only when the viewport remains portrait.
+    const angle = !childFull && mobile && ch > cw ? (manual ?? physical) : 0;
+    wrap.style.setProperty('--ss-stage-w', angle ? `${ch}px` : '100%');
+    wrap.style.setProperty('--ss-stage-h', angle ? `${cw}px` : '100%');
+    wrap.style.setProperty('--ss-stage-angle', `${angle}deg`);
+    const nativeRetry = !ownsFullscreen() && canFullscreen();
+    retry.hidden = ownsFullscreen() || (!nativeRetry && !mobile);
+    retry.textContent = nativeRetry ? '⛶' : '↻';
+    retry.setAttribute('aria-label', nativeRetry ? 'Enter full screen' : 'Rotate player');
+    retry.title = nativeRetry ? 'Enter full screen' : 'Rotate player';
+  }
+  function schedule() { if (!raf) raf = requestAnimationFrame(update); }
+  function requestMotion() {
+    if (!mobile || permission === 'granted' || permission === 'pending' || permission === 'denied') return;
+    const ask = window.DeviceOrientationEvent?.requestPermission;
+    if (typeof ask !== 'function') return;
+    if (navigator.userActivation && !navigator.userActivation.isActive) return;
+    permission = 'pending';
+    try { Promise.resolve(ask.call(window.DeviceOrientationEvent)).then(result => { permission = result; }).catch(() => { permission = 'unknown'; }); }
+    catch (_) { permission = 'unknown'; }
+  }
+  function unlockAutoOrientation() {
+    if (!mobile || !active() || fullscreen() !== wrap) return;
+    // Allow either physical orientation rather than forcing landscape indefinitely.
+    try { screen.orientation?.lock?.('any')?.catch?.(() => {}); } catch (_) {}
+  }
+  function request() {
+    if (!active() || pending || ownsFullscreen() || !canFullscreen()) { schedule(); return; }
+    if (navigator.userActivation && !navigator.userActivation.isActive) { schedule(); return; }
+    pending = true;
+    const done = ok => { pending = false; failed = !ok; if (ok) unlockAutoOrientation(); schedule(); };
+    try {
+      const result = wrap.requestFullscreen ? wrap.requestFullscreen({navigationUI:'hide'}) : wrap.webkitRequestFullscreen();
+      if (result?.then) result.then(() => done(true), () => done(false));
+      else { pending = false; schedule(); }
+    } catch (_) { done(false); }
+  }
+  function orientationChanged() {
+    if (!active()) return;
+    manual = null;
+    schedule();
+    // Rotation alone cannot grant browser fullscreen; use it only with a valid user gesture.
+    if (!ownsFullscreen() && navigator.userActivation?.isActive) request();
+  }
+  function motion(e) {
+    if (!mobile || !active() || !Number.isFinite(e.beta) || !Number.isFinite(e.gamma)) return;
+    const t = performance.now();
+    if (t - lastMotion < 50) return;
+    lastMotion = t;
+    const b = e.beta * Math.PI / 180, g = e.gamma * Math.PI / 180;
+    // Gravity projected onto the device's screen; ignore near-flat poses.
+    let x = Math.cos(b) * Math.sin(g), y = Math.sin(b);
+    if ((screen.orientation?.angle ?? window.orientation ?? 0) % 360 === 180) { x = -x; y = -y; }
+    if (Math.hypot(x,y) < .40) return;
+    let next = physical;
+    if (Math.abs(x) > Math.abs(y) * 1.35 && Math.abs(x) > .48) next = x > 0 ? -90 : 90;
+    else if (Math.abs(y) > Math.abs(x) * 1.35 && Math.abs(y) > .48) next = 0;
+    if (next !== candidate) { candidate = next; since = t; return; }
+    if (next !== physical && t - since >= 180) { physical = next; manual = null; schedule(); }
+  }
+  window.ssPlayerRetryFullscreen = () => {
+    requestMotion();
+    if (canFullscreen() && !ownsFullscreen()) request();
+    else if (mobile) { manual = (manual ?? physical) ? 0 : -90; schedule(); }
+  };
+  window.ssPlayerDisplay = { prepare() { requestMotion(); update(); }, request };
+  window.addEventListener('resize', schedule, {passive:true});
+  window.addEventListener('orientationchange', orientationChanged, {passive:true});
+  screen.orientation?.addEventListener?.('change', orientationChanged);
+  window.visualViewport?.addEventListener('resize', schedule, {passive:true});
+  window.visualViewport?.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('deviceorientation', motion, {passive:true});
+  function fullChanged() { if (fullscreen() === wrap) unlockAutoOrientation(); schedule(); }
+  document.addEventListener('fullscreenchange', fullChanged);
+  document.addEventListener('webkitfullscreenchange', fullChanged);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
+  new MutationObserver(schedule).observe(wrap, {attributes:true, attributeFilter:['class','hidden']});
+  update();
 })();
 </script>
 </body>
