@@ -9267,7 +9267,7 @@ function showTmdbHero(index = 0) {
     preload.src = backdrop;
     if (preload.complete) finish(preload.naturalWidth > 0);
   }) : Promise.resolve(false);
-  ready.then(async loaded => {
+  ready.then(loaded => {
     if (token !== tmdbHeroTransitionToken) return;
     if (!loaded && heroBg.style.backgroundImage) {
       tmdbHeroIndex = Number(heroBg.dataset.slideIndex || 0);
@@ -9278,31 +9278,35 @@ function showTmdbHero(index = 0) {
     }
     const motion = !ssPrefersReducedMotion() && typeof heroBg.animate === 'function';
     const hero = heroBg.parentElement;
-    const duration = 2200;
-    const easing = 'cubic-bezier(.45,0,.55,1)';
-    const changing = motion && loaded && heroBg.style.backgroundImage && heroBg.style.backgroundImage !== nextImage;
-    hero.querySelectorAll('.ss-hero-outgoing').forEach(layer => layer.remove());
+    hero.querySelectorAll('.ss-hero-outgoing,.ss-hero-info-outgoing').forEach(layer => layer.remove());
     heroBg.getAnimations?.().forEach(animation => animation.cancel());
     heroInfo.getAnimations?.().forEach(animation => animation.cancel());
-    heroInfo.classList.remove('is-changing');
-    if (changing) {
+    const timing = { duration: 1600, easing: 'cubic-bezier(.42,0,.58,1)' };
+    if (motion && loaded && heroBg.style.backgroundImage && heroBg.dataset.slideIndex !== String(tmdbHeroIndex)) {
       const outgoing = heroBg.cloneNode(false);
       outgoing.removeAttribute('id');
       outgoing.classList.add('ss-hero-outgoing');
       hero.insertBefore(outgoing, heroBg);
-      heroBg.style.backgroundImage = nextImage;
-      heroBg.style.setProperty('--art-ratio', preload.naturalHeight ? preload.naturalWidth / preload.naturalHeight : 16 / 9);
-      const crossfade = heroBg.animate([{opacity: 0}, {opacity: 1}], {duration, easing});
-      crossfade.onfinish = crossfade.oncancel = () => outgoing.remove();
-      const fadeOut = heroInfo.animate([{opacity: 1}, {opacity: 0}], {duration: duration / 2, easing, fill: 'forwards'});
-      try { await fadeOut.finished; } catch { return; }
-      if (token !== tmdbHeroTransitionToken) { fadeOut.cancel(); return; }
-      fadeOut.cancel();
+      const oldInfo = heroInfo.cloneNode(true);
+      oldInfo.classList.add('ss-hero-info-outgoing');
+      oldInfo.setAttribute('aria-hidden', 'true');
+      oldInfo.inert = true;
+      oldInfo.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+      oldInfo.querySelectorAll('button').forEach(el => el.tabIndex = -1);
+      const bounds = heroInfo.getBoundingClientRect();
+      const frame = hero.getBoundingClientRect();
+      Object.assign(oldInfo.style, {position: 'absolute', left: `${bounds.left - frame.left}px`, top: `${bounds.top - frame.top}px`, width: `${bounds.width}px`, margin: '0', pointerEvents: 'none'});
+      hero.insertBefore(oldInfo, heroInfo);
+      const backgroundFade = heroBg.animate([{opacity: 0}, {opacity: 1}], timing);
+      backgroundFade.onfinish = backgroundFade.oncancel = () => outgoing.remove();
+      const oldFade = oldInfo.animate([{opacity: 1}, {opacity: 0}], {...timing, fill: 'forwards'});
+      oldFade.onfinish = oldFade.oncancel = () => oldInfo.remove();
+      heroInfo.animate([{opacity: 0}, {opacity: 1}], timing);
     }
     heroBg.style.backgroundImage = loaded ? nextImage : '';
     heroBg.dataset.slideIndex = String(tmdbHeroIndex);
+    heroInfo.classList.remove('is-changing');
     heroBg.style.setProperty('--art-ratio', preload.naturalHeight ? preload.naturalWidth / preload.naturalHeight : 16 / 9);
-    if (motion) heroInfo.animate([{opacity: 0}, {opacity: 1}], {duration: changing ? duration / 2 : 700, easing});
     document.getElementById('tmdb-hero-title').textContent = video.title;
     document.getElementById('tmdb-hero-rating').textContent = '★ ' + video.rating + '/10';
     document.getElementById('tmdb-hero-year').textContent = video.release_year;
@@ -14524,7 +14528,6 @@ body[data-more-theme] .bottom-nav .nav-item.active {
 </style>
 
 <style id="ss-top10-ranking">
-@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
 #tmdb-top10-row {
   --rank-size: clamp(104px, 10vw, 146px);
   --poster-width: clamp(150px, 15vw, 210px);
@@ -14614,28 +14617,18 @@ body[data-more-theme] .bottom-nav .nav-item.active {
     opacity: 1;
   }
 }
-
+@media (max-width: 700px) {
+  #tmdb-top10-row {
+    --rank-size: clamp(70px, 15vw, 104px);
+    --poster-width: clamp(94px, 25vw, 155px);
+    gap: 11px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   #tmdb-top10-row .rank,
   #tmdb-top10-row .poster-wrap::before {
     transition: none;
   }
-}
-
-}
-@media (max-width: 700px), (hover: none) and (pointer: coarse) {
-.top10-row .top-card:nth-child(10) .rank {
-  position: relative;
-  z-index: 1;
-  white-space: nowrap;
-  overflow: visible;
-  width: 78px;
-  min-width: 78px;
-  flex: 0 0 78px;
-  margin-right: -32px;
-  letter-spacing: -8px;
-  left: -12px;
-}
 }
 </style>
 <style id="ss-hero-light-fix">
