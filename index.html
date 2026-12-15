@@ -5711,28 +5711,42 @@ body[data-more-theme="dark"] #view-more .more-tab.active {
 
 @media (min-width: 701px) {
   .top10-row {
+    --rank-size: clamp(168px, 15vw, 210px);
+    --rank-space: calc(var(--rank-size) * .92);
+    --poster-size: clamp(195px, 18vw, 240px);
     gap: 24px;
     padding-inline: 4px;
   }
-  .top10-row .top-card,
-  .top10-row .top-card:nth-child(10) {
-    flex: 0 0 auto;
-    width: max-content;
+  .top10-row .top-card {
+    flex: 0 0 calc(var(--rank-space) + var(--poster-size));
+    width: calc(var(--rank-space) + var(--poster-size));
+    padding-left: var(--rank-space);
     padding-right: 0;
+    box-sizing: border-box;
+  }
+  .top10-row .tmdb-card {
+    width: var(--poster-size);
+    flex: 0 0 var(--poster-size);
   }
   .top10-row .rank,
   .top10-row .top-card:nth-child(10) .rank {
-    font-size: clamp(168px, 15vw, 210px);
+    position: absolute;
+    left: auto;
+    right: calc(var(--poster-size) - .055em);
+    bottom: 75px;
+    font-size: var(--rank-size);
     font-weight: 850;
     -webkit-text-stroke-width: 5px;
     color: transparent;
     width: max-content;
-    min-width: max-content;
-    flex: 0 0 auto;
-    margin-left: 0;
-    margin-right: -.07em;
+    min-width: 0;
+    margin: 0;
     letter-spacing: -8px;
+    white-space: nowrap;
     transition: color 180ms ease;
+  }
+  .top10-row .top-card:nth-child(10) .rank {
+    right: calc(var(--poster-size) - .29em);
   }
 }
 
