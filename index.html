@@ -14508,6 +14508,8 @@ body[data-more-theme] .bottom-nav .nav-item.active {
 </style>
 
 <style id="ss-top10-ranking">
+@media (width > 700px) {
+
 #tmdb-top10-row {
   --rank-size: clamp(104px, 10vw, 146px);
   --poster-width: clamp(150px, 15vw, 210px);
@@ -14597,18 +14599,82 @@ body[data-more-theme] .bottom-nav .nav-item.active {
     opacity: 1;
   }
 }
-@media (max-width: 700px) {
-  #tmdb-top10-row {
-    --rank-size: clamp(70px, 15vw, 104px);
-    --poster-width: clamp(94px, 25vw, 155px);
-    gap: 11px;
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
   #tmdb-top10-row .rank,
   #tmdb-top10-row .poster-wrap::before {
     transition: none;
   }
+}
+
+}
+@media (max-width:700px) {
+.top10-section{padding-top:28px;padding-bottom:30px;overflow:hidden}
+.top10-head{justify-content:flex-start;gap:16px;margin-bottom:19px}
+.top10-head .section-title{font-size:36px;line-height:1;font-weight:850;letter-spacing:-1px;white-space:nowrap}
+.top10-tabs{display:flex;align-items:center;background:#17171b;border-radius:12px;padding:4px;gap:2px}
+.top10-tab{border:0;background:transparent;color:#a5a5ac;font:inherit;font-size:19px;line-height:1.1;font-weight:500;padding:10px 19px;border-radius:9px;min-width:68px;cursor:pointer}
+.top10-tab.active{background:#2b2b30;color:#fff}
+.top10-next{margin-left:auto;border:0;background:transparent;color:#55555d;font-size:48px;font-weight:200;line-height:1;width:30px;cursor:pointer}
+.top10-row{gap:0;padding:1px 0 20px;overflow-x:auto;scroll-snap-type:x proximity}
+.top10-row .top-card{position:relative;display:flex;align-items:flex-end;flex:0 0 315px;width:315px;scroll-snap-align:start}
+.top10-row .rank{font-size:150px;line-height:.72;font-weight:300;color:var(--bg);-webkit-text-stroke:4px #77777e;paint-order:stroke fill;letter-spacing:-8px;width:72px;flex:0 0 72px;margin:0 -10px 75px -12px;z-index:1}
+.top10-row .tmdb-card{position:relative;z-index:2;width:231px;flex:0 0 231px;min-width:0}
+.top10-row .poster-wrap{aspect-ratio:2/3;border-radius:10px;margin-bottom:10px}
+.top10-row .card-title{font-size:21px;font-weight:500}
+.top10-row .card-meta{font-size:18px;margin-top:5px}
+.top10-row .card-meta .star{color:#ffbd18;font-size:22px}
+
+#tmdb-top10-row .rank-ten-one{display:inline;transform:none}
+}
+@media(max-width:700px){
+ .top10-section{padding:28px 32px 28px}
+ .top10-head{gap:12px}
+ .top10-head .section-title{font-size:35px}
+ .top10-tab{font-size:18px;padding:10px 16px;min-width:64px}
+ .top10-row .top-card{flex-basis:315px;width:315px}
+ .top10-row .tmdb-card{width:231px;flex-basis:231px}
+ .top10-row .rank{font-size:150px;margin-bottom:75px}
+}
+@media(max-width:480px){
+ .top10-section{padding-left:20px;padding-right:20px}
+ .top10-head{gap:10px}
+ .top10-head .section-title{font-size:21px}
+ .top10-tabs{padding:3px}
+ .top10-tab{font-size:12px;padding:6px 8px;min-width:42px}
+ .top10-row{gap:0;overflow-x:auto;flex-wrap:nowrap}
+ 
+ .top10-row .top-card{display:flex;flex:0 0 calc((100vw - 56px)/2.6);width:calc((100vw - 56px)/2.6);min-width:0}
+ .top10-row .tmdb-card{width:calc((100vw - 56px)/2.6 - 32px);flex:0 0 calc((100vw - 56px)/2.6 - 32px);min-width:0}
+ .top10-row .rank{position:relative;left:auto;bottom:auto;transform:translateX(-4px);font-size:clamp(70px, 19vw, 82px);line-height:.76;font-weight:850;width:25px;flex:0 0 25px;margin:0 7px 58px 0;letter-spacing:-5px;-webkit-text-stroke:4px #77777e}
+ .top10-row .top-card:first-child .rank{margin-left:0;transform:translateX(-2px)}
+ .top10-row .poster-wrap{margin-bottom:8px;border-radius:8px}
+ .top10-row .card-title{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .top10-row .card-meta{font-size:13px;margin-top:3px;white-space:nowrap}
+ .top10-row .card-meta .star{font-size:15px}
+}
+
+
+
+
+@media (max-width:700px) {
+.top10-row .top-card:nth-child(10) .rank{
+  position:relative;
+  z-index:1;
+  white-space:nowrap;
+  overflow:visible;
+  width:78px;
+  min-width:78px;
+  flex:0 0 78px;
+  margin-right:-32px;
+  letter-spacing:-8px;
+}
+.top10-row .top-card:nth-child(10) .tmdb-card{
+  position:relative;
+  z-index:2;
+}
+
+
 }
 </style>
 <style id="ss-hero-light-fix">
