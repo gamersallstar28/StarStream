@@ -5710,25 +5710,29 @@ body[data-more-theme="dark"] #view-more .more-tab.active {
 }
 
 @media (min-width: 701px) {
-  .top10-row .rank {
+  .top10-row {
+    gap: 24px;
+    padding-inline: 4px;
+  }
+  .top10-row .top-card,
+  .top10-row .top-card:nth-child(10) {
+    flex: 0 0 auto;
+    width: max-content;
+    padding-right: 0;
+  }
+  .top10-row .rank,
+  .top10-row .top-card:nth-child(10) .rank {
     font-size: clamp(168px, 15vw, 210px);
     font-weight: 850;
     -webkit-text-stroke-width: 5px;
     color: transparent;
-    transition: color 180ms ease;
-  }
-  .top10-row .top-card:nth-child(10) {
-    flex: 0 0 auto;
-    width: max-content;
-    padding-right: 12px;
-  }
-  .top10-row .top-card:nth-child(10) .rank {
     width: max-content;
     min-width: max-content;
     flex: 0 0 auto;
     margin-left: 0;
-    margin-right: -.28em;
+    margin-right: -.07em;
     letter-spacing: -8px;
+    transition: color 180ms ease;
   }
 }
 
