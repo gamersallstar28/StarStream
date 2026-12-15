@@ -1415,8 +1415,9 @@ header {
 .vidmeth-exit {
   position: absolute;
   z-index: 2;
-  top: calc(env(safe-area-inset-top,0px) + 12px);
-  right: 14px;
+  top: 50%;
+  right: calc(env(safe-area-inset-right, 0px) + 14px);
+  transform: translateY(-50%);
   width: 42px;
   height: 42px;
   border: 0;
@@ -8290,6 +8291,7 @@ body[data-more-theme] #view-more .more-subnav {
 </div>
 <div class="vidmeth-wrap" id="vidmeth-wrap" hidden>
   <button class="vidmeth-exit" id="vidmeth-exit" type="button" aria-label="Exit full screen" onclick="exitVidlinkFullscreen()">×</button>
+  <button type="button" id="ss-player-fullscreen-retry" aria-label="Enter full screen" onclick="requestVidlinkFullscreen(document.getElementById('vidmeth-wrap'))" hidden>⛶</button>
   <iframe class="vidmeth-frame" id="vidmeth-frame"
     title="Full movie player"
     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
@@ -9521,6 +9523,18 @@ function resetVidlinkPlayer() {
   if (animeBox) animeBox.hidden = true;
   if (button) button.textContent = '▶ Watch Full Movie';
 }
+function requestVidlinkFullscreen(wrap) {
+  const lock = () => {
+    if (document.fullscreenElement !== wrap && document.webkitFullscreenElement !== wrap) return;
+    try { const result = screen.orientation?.lock?.('landscape'); result?.catch?.(() => {}); } catch (e) {}
+  };
+  try {
+    const request = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+    if (!request) return;
+    const result = wrap.requestFullscreen ? request.call(wrap, { navigationUI: 'hide' }) : request.call(wrap);
+    if (result?.then) result.then(lock).catch(() => {}); else lock();
+  } catch (e) {}
+}
 function launchVidlinkFrame(url) {
   stopPreview();
   const frame = document.getElementById('vidmeth-frame');
@@ -9545,19 +9559,8 @@ function launchVidlinkFrame(url) {
 
 
 
-  try {
-    if (screen.orientation?.lock) {
-      const orientationRequest = screen.orientation.lock('landscape');
-      if (orientationRequest && typeof orientationRequest.catch === 'function') orientationRequest.catch(() => { });
-    }
-  } catch (error) { }
-  try {
-    const request = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
-    if (request) {
-      const result = request.call(wrap);
-      if (result && typeof result.catch === 'function') result.catch(() => { });
-    }
-  } catch (error) { }
+  requestVidlinkFullscreen(wrap);
+
 }
 function openVidlinkPlayer(id, type, season = 1, episode = 1) {
   const normalizedType = type === 'tv' ? 'tv' : 'movie';
@@ -14714,5 +14717,57 @@ body[data-more-theme="dark"] #view-home #tmdb-hero::before {
   }
 }
 </style>
+<style id="ss-player-fullscreen-fix">
+html.vidmeth-playing, body.vidmeth-playing {
+  background: #000 !important;
+  overflow: hidden !important;
+}
+#vidmeth-wrap.vidmeth-fullscreen-fallback {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+}
+#vidmeth-wrap:fullscreen {
+  width: 100% !important;
+  height: 100% !important;
+  background: #000 !important;
+}
+#vidmeth-wrap:-webkit-full-screen {
+  width: 100% !important;
+  height: 100% !important;
+  background: #000 !important;
+}
+#vidmeth-wrap.vidmeth-fullscreen-fallback #vidmeth-frame {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+</style>
+<style>
+#ss-player-fullscreen-retry:not([hidden]) { position:absolute; z-index:3; top:calc(env(safe-area-inset-top,0px) + 12px); right:64px; width:42px; height:42px; border:0; border-radius:50%; background:#18181b; color:white; font-size:23px; }
+#vidmeth-wrap:not(.vidmeth-fullscreen-fallback) #ss-player-fullscreen-retry { display:none; }
+</style>
+<script>
+(() => {
+  const wrap = document.getElementById('vidmeth-wrap');
+  const retry = document.getElementById('ss-player-fullscreen-retry');
+  const sync = () => { retry.hidden = !(wrap.requestFullscreen || wrap.webkitRequestFullscreen) || !wrap.classList.contains('vidmeth-fullscreen-fallback') || !!(document.fullscreenElement || document.webkitFullscreenElement); };
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+  new MutationObserver(sync).observe(wrap, {attributes:true, attributeFilter:['class','hidden']});
+  sync();
+})();
+</script>
 </body>
 </html>
