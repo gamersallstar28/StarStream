@@ -7845,9 +7845,6 @@ body[data-more-theme="light"] #view-more .settings-row select {
     transition: opacity 1.35s cubic-bezier(.22,.61,.36,1),transform 1.5s cubic-bezier(.22,.61,.36,1);
     will-change: opacity,transform;
   }
-  html:not(.ss-reduced-motion) #tmdb-hero .tmdb-hero-bg.is-changing,html:not(.ss-reduced-motion) #tmdb-hero .tmdb-hero-info.is-changing {
-    transition-duration: 650ms,650ms;
-  }
   html:not(.ss-reduced-motion) #tmdb-hero.is-dragging .tmdb-hero-bg {
     transition: opacity 120ms linear,transform 120ms linear;
   }
@@ -9276,36 +9273,18 @@ function showTmdbHero(index = 0) {
       });
       return;
     }
-    const motion = !ssPrefersReducedMotion() && typeof heroBg.animate === 'function';
-    const hero = heroBg.parentElement;
-    hero.querySelectorAll('.ss-hero-outgoing,.ss-hero-info-outgoing').forEach(layer => layer.remove());
-    heroBg.getAnimations?.().forEach(animation => animation.cancel());
-    heroInfo.getAnimations?.().forEach(animation => animation.cancel());
-    const timing = { duration: 1600, easing: 'cubic-bezier(.42,0,.58,1)' };
-    if (motion && loaded && heroBg.style.backgroundImage && heroBg.dataset.slideIndex !== String(tmdbHeroIndex)) {
-      const outgoing = heroBg.cloneNode(false);
-      outgoing.removeAttribute('id');
-      outgoing.classList.add('ss-hero-outgoing');
-      hero.insertBefore(outgoing, heroBg);
-      const oldInfo = heroInfo.cloneNode(true);
-      oldInfo.classList.add('ss-hero-info-outgoing');
-      oldInfo.setAttribute('aria-hidden', 'true');
-      oldInfo.inert = true;
-      oldInfo.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
-      oldInfo.querySelectorAll('button').forEach(el => el.tabIndex = -1);
-      const bounds = heroInfo.getBoundingClientRect();
-      const frame = hero.getBoundingClientRect();
-      Object.assign(oldInfo.style, {position: 'absolute', left: `${bounds.left - frame.left}px`, top: `${bounds.top - frame.top}px`, width: `${bounds.width}px`, margin: '0', pointerEvents: 'none'});
-      hero.insertBefore(oldInfo, heroInfo);
-      const backgroundFade = heroBg.animate([{opacity: 0}, {opacity: 1}], timing);
-      backgroundFade.onfinish = backgroundFade.oncancel = () => outgoing.remove();
-      const oldFade = oldInfo.animate([{opacity: 1}, {opacity: 0}], {...timing, fill: 'forwards'});
-      oldFade.onfinish = oldFade.oncancel = () => oldInfo.remove();
-      heroInfo.animate([{opacity: 0}, {opacity: 1}], timing);
+    const motion = !ssPrefersReducedMotion() && !!heroBg.style.backgroundImage;
+    if (motion) {
+      heroBg.classList.add('is-changing');
+      heroInfo.classList.add('is-changing');
+      heroNext?.classList.add('is-changing');
+      heroNext?.setAttribute('aria-hidden', 'true');
+      heroNext?.setAttribute('tabindex', '-1');
     }
+    setTimeout(() => {
+      if (token !== tmdbHeroTransitionToken) return;
     heroBg.style.backgroundImage = loaded ? nextImage : '';
     heroBg.dataset.slideIndex = String(tmdbHeroIndex);
-    heroInfo.classList.remove('is-changing');
     heroBg.style.setProperty('--art-ratio', preload.naturalHeight ? preload.naturalWidth / preload.naturalHeight : 16 / 9);
     document.getElementById('tmdb-hero-title').textContent = video.title;
     document.getElementById('tmdb-hero-rating').textContent = '★ ' + video.rating + '/10';
@@ -9335,6 +9314,7 @@ function showTmdbHero(index = 0) {
       heroNext?.removeAttribute('aria-hidden');
       heroNext?.removeAttribute('tabindex');
     }));
+    }, motion ? 650 : 0);
   });
   const dots = document.getElementById('tmdb-hero-dots');
   dots.innerHTML = tmdbHeroItems.map((_, i) => `<button class="tmdb-hero-dot ${i === tmdbHeroIndex ? 'active' : ''}" type="button" aria-label="Show featured slide ${i + 1}" data-slide="${i}"></button>`).join('');
@@ -14637,7 +14617,6 @@ body[data-more-theme] .bottom-nav .nav-item.active {
   background: #141414 !important;
 }
 #view-home :is(#tmdb-hero-bg,.ss-hero-outgoing) {
-  opacity: 1;
   background-color: #141414 !important;
   z-index: 0;
 }
