@@ -9385,6 +9385,7 @@ function showTmdbHero(index = 0) {
   Promise.all([ready, new Promise(resolve => setTimeout(resolve, reduced() ? 0 : 650))]).then(() => {
     if (token !== tmdbHeroTransitionToken) return;
     heroBg.style.backgroundImage = nextImage;
+    heroBg.style.setProperty('--art-ratio', preload.naturalHeight ? preload.naturalWidth / preload.naturalHeight : 16 / 9);
     document.getElementById('tmdb-hero-title').textContent = video.title;
     document.getElementById('tmdb-hero-rating').textContent = '★ ' + video.rating + '/10';
     document.getElementById('tmdb-hero-year').textContent = video.release_year;
@@ -14140,6 +14141,7 @@ body {
     isolation: isolate;
   }
   #view-home #tmdb-hero-bg {
+    container-type: size;
     background-size: 0 0!important;
     background-position: center center!important;
     background-repeat: no-repeat!important;
@@ -14149,12 +14151,12 @@ body {
   #view-home #tmdb-hero-bg::before {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: -36px;
     z-index: 0;
     background-image: inherit;
     background-size: cover;
     background-position: center;
-    opacity: .20;
+    filter: blur(36px) brightness(.72);
   }
   #view-home #tmdb-hero-bg::after {
     content: "";
@@ -14162,14 +14164,18 @@ body {
     inset: 0;
     z-index: 1;
     background-image: inherit;
+    width: min(100%, calc(100cqh * var(--art-ratio, 1.7778)));
+    margin-inline: auto;
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
   }
   #view-home #tmdb-hero:before {
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(90deg,rgba(0,0,0,.69),rgba(0,0,0,.18) 48%,transparent 75%),linear-gradient(0deg,rgba(0,0,0,.73),transparent 48%);
+    background: linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.15) 48%,transparent 72%,rgba(0,0,0,.32)),linear-gradient(0deg,var(--bg,#141414),transparent 38%);
   }
   #view-home .tmdb-hero-info {
     max-width: min(660px,65%);
@@ -14566,6 +14572,37 @@ body[data-more-theme] .bottom-nav .nav-item.active {
     right: max(12px,env(safe-area-inset-right))!important;
     bottom: max(12px,env(safe-area-inset-bottom))!important;
   }
+}
+
+.poster-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(0,0,0,.18), transparent 24%);
+  z-index: 1;
+}
+
+#tmdb-modal #tmdb-detail-backdrop {
+  isolation: isolate;
+  background-size: 0 0!important;
+}
+
+#tmdb-modal #tmdb-detail-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: inherit;
+  background-position: center;
+  background-size: cover;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+#tmdb-modal #tmdb-detail-backdrop {
+  background-color: var(--bg,#141414);
 }
 </style>
 </body>
