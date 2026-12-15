@@ -2,18 +2,17 @@
 
 <html lang="en">
 <head>
-<!-- STARSTREAM BUILD: INLINE-TRAILER-DESCRIPTION-20261203 -->
-<!-- 🔒 NOTICE PROTECTION CONTRACT: Do not modify Notice markup, CSS, links, text, IDs, translation, storage, or close/dismiss behavior.
-     Only edit the Notice when the owner explicitly requests a Notice change. Keep all other site improvements outside protected Notice sections. -->
+
+
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#09090b" name="theme-color"/>
 <title>StarStream</title>
-<!-- Supabase JavaScript v2 -->
+
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
-<!-- Supabase is loaded and verified by initializeSupabase() below. -->
-<!-- HLS.js enables .m3u8 playback in browsers without native HLS support -->
+
+
 <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <style>
 :root{
@@ -36,9 +35,6 @@ body{
 button,input{font:inherit}
 button{cursor:pointer}
 .hide{display:none!important}
-
-/* Smooth, refresh-rate-agnostic interaction polish.
-   The browser controls actual display refresh; CSS does not force a Hz value. */
 html, body, button, a, .card, .provider, .poster, .tmdb-card, .arrow, .tmdb-hero-dot {
   -webkit-tap-highlight-color: transparent;
 }
@@ -71,7 +67,6 @@ body {
 @media (hover:hover) and (pointer:fine) {
   .btn:hover, .arrow:hover, .tmdb-hero-next:hover { transform: scale(1.035); }
 }
-/* 'update' describes input-device update capability, not the screen's Hz. */
 @media (update: fast) {
   .poster, .tmdb-card .poster { transition-duration: 150ms; }
   .btn, .arrow, .tmdb-hero-next, .tmdb-hero-dot { transition-duration: 125ms; }
@@ -88,9 +83,6 @@ body {
     transition-duration: .01ms !important;
   }
 }
-
-
-/* Reference-style mobile header / browser-safe top area */
 header{
   height:0;padding:0;border:0;background:transparent;position:relative;z-index:1;
   overflow:hidden;
@@ -98,11 +90,8 @@ header{
 .brand{display:none}
 .header-actions{display:none}
 .header-btn{display:none}
-
-/* TMDB featured hero */
 .hero-wrap{padding:0}
 .tmdb-hero{height:clamp(500px,65vh,680px);min-height:500px;border-radius:0;position:relative;overflow:hidden;background:#18181b;border:0;display:flex;align-items:flex-end;padding:0 30px 58px}
-/* Touch-friendly horizontal exploration for the featured hero */
 .tmdb-hero{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 .tmdb-hero{touch-action:pan-y pinch-zoom}
 .tmdb-hero-bg,.tmdb-hero-info{backface-visibility:hidden}
@@ -131,9 +120,6 @@ header{
 .tmdb-hero-next{position:absolute;right:22px;top:51%;z-index:4;transform:translateY(-50%);width:46px;height:60px;border:0;background:transparent;color:#fff;font-size:54px;font-weight:200;line-height:1}.tmdb-hero-dots{position:absolute;z-index:4;right:34px;bottom:28px;display:flex;gap:8px}.tmdb-hero-dot{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:#ffffff70;cursor:pointer}.tmdb-hero-dot.active{width:22px;border-radius:8px;background:#fff}
 @media(max-width:700px){.tmdb-hero{height:clamp(430px,62vh,540px);min-height:430px;padding:0 24px 52px}.tmdb-hero-title{font-size:clamp(36px,9vw,54px);letter-spacing:-2.4px}.tmdb-hero-meta{font-size:15px}.tmdb-hero-desc{font-size:16px;max-width:100%}}
 @media(max-width:480px){.tmdb-hero{min-height:420px;height:58vh;padding-left:22px;padding-right:22px;padding-bottom:48px}.tmdb-hero-title{font-size:40px;line-height:.95}.tmdb-hero-desc{font-size:15px;line-height:1.48}.tmdb-hero-meta{font-size:14px}}
-
-
-/* Sections */
 .section{padding:27px 29px 9px}
 .section-head{
   display:flex;justify-content:space-between;align-items:center;
@@ -155,8 +141,6 @@ header{
 .arrow:last-child{color:#fff}
 .top10-arrows{margin-left:auto;gap:8px}
 .top10-arrows .arrow{width:24px;font-size:30px}
-
-/* Top 10 reference layout */
 .top-card{display:flex;align-items:flex-end;flex:0 0 auto}
 .rank{
   font-size:92px;line-height:.72;font-weight:950;color:var(--bg);
@@ -189,8 +173,6 @@ header{
 }
 .card-meta{font-size:17px;color:#a1a1a8;margin-top:5px;white-space:nowrap}
 .card-meta .star{font-size:20px}
-
-/* Provider cards */
 .provider{width:325px;flex:0 0 325px;cursor:pointer;min-width:0}
 .provider-box{
   height:184px;border:1px solid rgba(255,255,255,.10);border-radius:6px;
@@ -209,9 +191,7 @@ header{
 .provider-box img{position:relative;z-index:1;max-width:90%;max-height:78%;width:auto;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55));}
 .provider-box img.logo-invert{filter:brightness(0) invert(1) drop-shadow(0 6px 16px rgba(0,0,0,.55))}
 .provider-box img.provider-banner{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;filter:none;border-radius:0;display:block}
-/* Restore the original darker provider-card treatment. Disney+ and Marvel Studios keep their supplied banners untouched. */
 .provider-box{background:#111114;}
-/* Professional white-logo treatment matching the supplied Apple TV+ / Blumhouse reference. */
 .provider:nth-child(5) .provider-box,
 .provider:nth-child(6) .provider-box,
 .provider:nth-child(7) .provider-box,
@@ -228,7 +208,6 @@ header{
   transform:scale(1.05);
   transform-origin:center;
 }
-/* HBO and A24: enlarge the white marks so they have the same visual weight as the reference. */
 .provider:nth-child(7) .provider-box img{
   width:58%;
   max-width:none;
@@ -248,8 +227,6 @@ header{
 #provider-results{margin-top:24px;padding-top:18px;border-top:1px solid #292930}
 #provider-results[hidden]{display:none}
 .provider-sub{font-size:18px;color:#a0a0a8;margin-top:4px}
-
-/* Category / TMDB rows */
 .tmdb-card{width:190px;flex:0 0 190px;cursor:pointer;min-width:0}
 .tmdb-card .poster-wrap{margin-bottom:10px;border-radius:7px}
 .tmdb-card .card-title{font-size:19px}
@@ -258,8 +235,6 @@ header{
 .discovery-shelf{border-top:1px solid #24242a;padding-top:24px;margin-top:22px}
 .discovery-shelf .section-head{margin-bottom:14px}
 .discovery-shelf .section-title{font-size:22px}
-
-/* Search/all pages */
 .page{padding:28px 29px;min-height:65vh}
 .page-title{font-size:30px;font-weight:900;margin-bottom:17px}
 #all-title{font-size:20px !important;line-height:1.2;margin:0 0 6px !important}
@@ -288,8 +263,6 @@ header{
 .grid .card{width:100%;min-width:0}
 .empty{color:#92929b;padding:20px 0;font-size:14px}
 .status{padding:12px 29px;color:#777;font-size:11px}
-
-/* Bottom navigation: floating pill, 5 items */
 .bottom-wrap{
   position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:7px;right:7px;
   z-index:80;display:flex;flex-direction:column;align-items:center;gap:7px;
@@ -311,8 +284,6 @@ header{
   width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round
 }
-
-/* Modals */
 .modal{position:fixed;inset:0;background:#000f;z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
 .modal-box{width:100%;max-width:900px}
@@ -321,8 +292,6 @@ header{
 .close{border:0;background:var(--ss-accent, #e50914);color:#fff;padding:8px 13px;border-radius:7px;font-weight:850}
 .player{width:100%;max-height:70vh;aspect-ratio:16/9;background:#080808;border-radius:10px;display:block;margin-bottom:10px}
 .player-note{font-size:12px;color:#aaa;line-height:1.5}
-
-/* 🔒 LOCKED NOTICE CSS — preserve exact values and selectors. */
 .notice{position:fixed;inset:0;background:#000d;backdrop-filter:blur(10px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px}
 .notice-box{position:relative;width:100%;max-width:360px;background:#19191f;border:1px solid #303038;border-radius:17px;padding:27px 22px 22px;text-align:center;box-shadow:0 25px 70px #000b}
 .notice-close{position:absolute;right:10px;top:8px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:#c7c7ce;font-size:42px;line-height:1;cursor:pointer}
@@ -332,7 +301,6 @@ header{
 .notice-links a{min-height:58px;padding:10px 8px;border:1px solid #34343c;border-radius:12px;background:#111116;color:#eee;text-decoration:none;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px}
 .notice-social-icon{width:25px;height:25px;flex:0 0 25px;display:block}
 .notice-check{display:flex;gap:9px;align-items:center;color:#aaa;font-size:12px;text-align:left}
-/* 🔒 END LOCKED BASE NOTICE CSS */
 
 .tmdb-modal{position:fixed;inset:0;background:#000e;z-index:300;display:none;align-items:center;justify-content:center;padding:16px}
 .tmdb-modal.open{display:flex}
@@ -347,7 +315,6 @@ header{
 .tmdb-detail-cast{color:#a1a1aa!important}
 .tmdb-trailer-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#050505;overflow:hidden}
 .tmdb-trailer-player{display:block;width:100%;height:100%;border:0;max-height:100%;}
-/* Keep the trailer embedded in the details card; never force fullscreen. */
 .tmdb-modal-box{max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
 .tmdb-trailer-wrap{flex:none;max-height: min(42vw, 360px)}
 .tmdb-trailer-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:13px;background:#141414}
@@ -356,8 +323,6 @@ header{
 @media(max-width:600px){.tmdb-modal{padding:8px;align-items:flex-start;overflow-y:auto}.tmdb-modal-box{max-height:calc(100dvh - 16px);width:100%;margin:auto 0}.tmdb-detail-backdrop{height:clamp(105px,30vw,150px)}.tmdb-trailer-wrap{height:auto;aspect-ratio:16/9;max-height:220px;border-radius:10px 10px 0 0}.tmdb-detail-content{padding:0 16px 22px;margin-top:-12px}.tmdb-detail-content h2{font-size:21px}.tmdb-detail-content p{font-size:13px;line-height:1.55}}
 .tmdb-credit{padding:20px;text-align:center;color:#888;font-size:10px;line-height:1.5}
 .tmdb-credit img{width:90px;vertical-align:middle;margin:0 5px}
-
-/* VidMeth full-movie player integration */
 .vidmeth-actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 12px}
 .vidmeth-watch{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:0;border-radius:9px;background:#fff;color:#09090b;font-size:13px;font-weight:800;cursor:pointer}
 .vidmeth-watch:active{transform:scale(.98)}
@@ -371,7 +336,6 @@ header{
 .vidmeth-anime button{min-height:40px;padding:8px 14px;border:0;border-radius:9px;background:#fff;color:#141414;font-size:13px;font-weight:800;cursor:pointer}
 .vidmeth-anime button.alt{background:#3a3a3a;color:#fff}
 @media(max-width:600px){.vidmeth-wrap{max-height:none;aspect-ratio:16/9;margin:10px 0 4px}.vidmeth-watch{width:100%;min-height:43px}}
-/* Full-viewport fallback for browsers that do not grant iframe fullscreen. */
 .vidmeth-wrap.vidmeth-fullscreen-fallback{
   position:fixed!important;inset:0!important;z-index:2147483000!important;
   width:100vw!important;width:100dvw!important;height:100vh!important;height:100dvh!important;
@@ -426,8 +390,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
   .nav-item{min-width:50px;font-size:13px}
   .nav-item svg{width:27px;height:27px}
 }
-
-/* Supplied provider banner artwork: use the uploaded banner images exactly as provided. */
 .provider-box:has(.provider-banner){
   padding:0!important;
   overflow:hidden;
@@ -448,9 +410,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
   border-radius:0!important;
   transform:none!important;
 }
-
-
-/* Extra zoom-out mobile movie rails: show three movie choices at once. */
 @media (max-width:480px){
   .row{gap:10px}
   .card,.tmdb-card{width:calc((100vw - 68px)/3);flex:0 0 calc((100vw - 68px)/3)}
@@ -462,11 +421,8 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
   .top-card .rank{position:absolute;left:-13px;bottom:48px;z-index:1;font-size:62px;line-height:.72;margin:0;color:var(--bg);-webkit-text-stroke:1.5px #74747b;pointer-events:none}
   .top-card .poster-wrap{margin-bottom:8px}
 }
-
-/* Mobile provider rail: show two provider cards at once, matching the compact movie browsing density. */
 @media(max-width:700px){
   .provider{
-    /* One full provider plus about 3/4 of the next card visible. */
     width:calc((100vw - 58px)/1.75);
     min-width:0;
     flex:0 0 calc((100vw - 58px)/1.75);
@@ -477,7 +433,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
 }
 @media(max-width:480px){
   .provider{
-    /* Mobile: roughly 1 full card + 3/4 of the following card. */
     width:calc((100vw - 58px)/1.75);
     min-width:0;
     flex-basis:calc((100vw - 58px)/1.75);
@@ -486,12 +441,7 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
   .provider-name{font-size:15px}
   .provider-sub{font-size:13px}
 }
-/* Netflix provider: true black banner background, while all other provider artwork remains unchanged. */
 .provider:nth-child(1) .provider-box{background:#000!important;}
-
-/* All video-card badges share the same dimensions and styling. */
-
-/* Screenshot-matched Top 10 shelf */
 .top10-section{padding-top:28px;padding-bottom:30px;overflow:hidden}
 .top10-head{justify-content:flex-start;gap:16px;margin-bottom:19px}
 .top10-head .section-title{font-size:36px;line-height:1;font-weight:850;letter-spacing:-1px;white-space:nowrap}
@@ -523,7 +473,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
  .top10-tabs{padding:3px}
  .top10-tab{font-size:12px;padding:6px 8px;min-width:42px}
  .top10-row{gap:0;overflow-x:auto;flex-wrap:nowrap}
- /* Keep Top 10 cards fixed-width and expose a clearly visible slice of card 3. */
  .top10-row .top-card{display:flex;flex:0 0 calc((100vw - 56px)/2.6);width:calc((100vw - 56px)/2.6);min-width:0}
  .top10-row .tmdb-card{width:calc((100vw - 56px)/2.6 - 32px);flex:0 0 calc((100vw - 56px)/2.6 - 32px);min-width:0}
  .top10-row .rank{position:relative;left:auto;bottom:auto;transform:translateX(-4px);font-size:clamp(70px, 19vw, 82px);line-height:.76;font-weight:850;width:25px;flex:0 0 25px;margin:0 7px 58px 0;letter-spacing:-5px;-webkit-text-stroke:4px #77777e}
@@ -533,12 +482,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
  .top10-row .card-meta{font-size:13px;margin-top:3px;white-space:nowrap}
  .top10-row .card-meta .star{font-size:15px}
 }
-
-
-
-/* Responsive polish for mobile, tablet and laptop/desktop.
-   Intentionally does not target .tmdb-hero, its background, title, metadata,
-   description, actions, swipe handlers or slide timing. */
 @media (min-width:701px){
   body{width:100%;max-width:1600px;padding-bottom:104px}
   .section{padding-left:clamp(28px,3.4vw,58px);padding-right:clamp(28px,3.4vw,58px)}
@@ -598,9 +541,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
   .nav-item{min-width:45px;font-size:11px}
   .nav-item svg{width:24px;height:24px}
 }
-
-
-/* Screenshot-inspired movie genre controls */
 .genre-picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:26px 0 20px}
 .genre-button,.genre-action{grid-column:span 2;min-height:76px;padding:12px 15px;border:2px solid #303034;border-radius:6px;background:#151517;color:#f7f7f8;display:flex;align-items:center;justify-content:center;gap:15px;font-size:clamp(14px,2.1vw,19px);font-weight:500;line-height:1.15;text-align:center}
 .genre-button svg,.genre-action svg{width:25px;height:25px;flex:0 0 25px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -615,15 +555,8 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
 .movie-results-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:23px 0 16px;color:#a1a1aa;font-size:14px}
 .movie-results-head b{color:#fff;font-size:22px;font-weight:600;margin-left:8px}
 @media(max-width:480px){.genre-picker{gap:10px;margin-top:24px}.genre-button,.genre-action{min-height:67px;padding:10px 7px;gap:9px;border-radius:6px;font-size:clamp(13px,3.6vw,17px)}.genre-button svg,.genre-action svg{width:23px;height:23px;flex-basis:23px}.movie-results-head{font-size:13px}.movie-results-head b{font-size:19px}}
-
-
-/* StarStream Intelligence 3.0 */
 .movie-more-menu{display:block;padding:12px;background:#101014;border:1px solid #34343d;border-radius:6px;margin:0 0 16px;color:#f7f7fa}.ss3-head{display:flex;flex-direction:column;gap:4px;padding:2px 0 11px;border-bottom:1px solid #303039}.ss3-head b{font-size:13px;letter-spacing:.5px;color:#ff7b84}.ss3-head small,.ss3-foot{font-size:10px;color:#92929d}.ss3-section{padding:11px 0;border-bottom:1px solid #292930}.ss3-section>b{display:block;font-size:12px;margin-bottom:8px}.ss3-chips,.ss3-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.ss3-chips button,.ss3-grid button,.ss3-inline button{background:#1c1c22;border:1px solid #393941;border-radius:8px;color:#eee;padding:8px 7px;font-size:11px}.ss3-grid label{font-size:10px;color:#aaa;display:flex;flex-direction:column;gap:5px}.ss3-grid select,.ss3-grid input,.ss3-inline input{width:100%;min-width:0;background:#1b1b21;color:#fff;border:1px solid #393941;border-radius:8px;padding:8px;font-size:12px}.ss3-primary{width:100%;margin-top:9px;padding:10px;border:0;border-radius:9px;background:#e85f69;color:#18090b;font-weight:800}.ss3-inline{display:flex;gap:6px}.ss3-inline input{flex:1}.ss3-foot{padding-top:10px;line-height:1.5}.ss3-save-title{padding:9px 13px;border:1px solid #e85f69;border-radius:9px;background:#321a1d;color:#ff8990;font-weight:700;font-size:12px}
 @media(max-width:380px){.movie-more-menu{padding:9px}.ss3-grid select,.ss3-grid input{font-size:11px;padding:7px 5px}}
-
-
-
-/* Compact movie-side controls */
 .genre-picker{gap:8px;margin:18px 0 15px}
 .genre-button,.genre-action{
   min-height:54px;
@@ -659,8 +592,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
     font-size:10px;
   }
 }
-
-/* Clearer More menu and easy bottom close control */
 .ss3-head{gap:6px;padding-bottom:12px}
 .ss3-head b{font-size:13px}
 .ss3-head small{font-size:11px;line-height:1.45}
@@ -670,9 +601,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
 .ss3-close{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:13px;padding:11px 12px;border:1px solid #514047;border-radius:11px;background:#292027;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
 .ss3-close:active{transform:scale(.985);background:#3a2931}
 .ss3-close:first-letter{font-size:18px}
-
-
-/* Extra-small Movies Side controls */
 .genre-picker{gap:5px;margin:12px 0 10px}
 .genre-button,.genre-action{
   min-height:36px;padding:4px 6px;gap:5px;border-width:1px;border-radius:8px;
@@ -704,9 +632,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
   .movie-more-menu button,.ss3-chips button,.ss3-grid button,.ss3-inline button{min-height:25px;padding:3px 4px;font-size:9px}
   .ss3-close{min-height:30px;font-size:9px}
 }
-
-
-/* Balanced size: slightly larger than extra-small controls */
 .genre-picker{gap:6px;margin:13px 0 11px}
 .genre-button,.genre-action{min-height:41px;padding:6px 7px;gap:6px;font-size:11px;border-radius:9px;line-height:1.15}
 .genre-button svg,.genre-action svg{width:16px;height:16px;flex-basis:16px}
@@ -733,10 +658,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
   .movie-more-menu button,.ss3-chips button,.ss3-grid button,.ss3-inline button{min-height:29px;padding:4px 5px;font-size:10px}
   .ss3-close{min-height:33px;font-size:10px}
 }
-
-
-
-/* Final Movies Side sizing and category emoji alignment */
 .genre-picker{gap:6px;margin:14px 0 12px}
 .genre-button,.genre-action{
   min-height:44px;
@@ -759,8 +680,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
   .genre-button,.genre-action{min-height:42px;padding:6px 6px;gap:6px;font-size:11px}
   .genre-button .genre-emoji{font-size:15px}
 }
-
-/* StarStream Discovery Studio – advanced More tools */
 .ss3-feature-intro{background:linear-gradient(120deg,rgba(232,95,105,.14),rgba(112,84,190,.12));border:1px solid rgba(232,95,105,.28);border-radius:12px;padding:12px!important;margin:8px 0}
 .ss3-feature-intro>b{color:#ff9aa1!important;font-size:14px!important}
 .ss3-advanced .ss3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -772,8 +691,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
 #ss3-import-file{display:none}
 .ss3-section button:disabled{opacity:.55;cursor:wait}
 @media(max-width:480px){.ss3-advanced .ss3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ss3-advanced select[multiple]{min-height:112px}.ss3-advanced-actions{grid-template-columns:1fr}.ss3-secondary{min-height:34px}}
-
-/* Search screen: closely follows the supplied mobile reference. */
 #view-search{padding:64px 12px 34px;min-height:100vh}
 #view-search>.page-title{display:none}
 .search-input-wrap{position:relative;width:100%;margin:0 0 34px}
@@ -795,10 +712,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
 #view-search .search-horror-shelf .card-title{font-size:12px}
 #view-search .search-horror-shelf .card-meta{font-size:11px}
 @media(min-width:701px){#view-search{padding:64px 28px 34px;max-width:1000px;margin:0 auto}#view-search .search-horror-shelf .tmdb-card{width:160px;flex-basis:160px}}
-
-
-
-/* Compact Search layout: reveal the first Horror video cards sooner on phones. */
 #view-search{padding-top:38px;padding-bottom:24px}
 .search-input-wrap{margin-bottom:23px}
 #view-search .searchbox{height:40px}
@@ -820,10 +733,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
   #view-search .search-horror-shelf .section-head{margin-bottom:9px}
   #view-search .search-horror-shelf .tmdb-card{width:108px;flex:0 0 108px}
 }
-
-
-
-/* Separate movie discovery groups below Search suggestions. */
 #view-search .search-movie-groups .search-group{padding:20px 0 3px;margin:0;border-top:1px solid #24242a}
 #view-search .search-movie-groups .section-head{margin:0 0 10px}
 #view-search .search-movie-groups .section-title{font-size:20px;font-weight:800;letter-spacing:-.35px}
@@ -832,9 +741,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
 #view-search .search-movie-groups .card-title{font-size:12px}
 #view-search .search-movie-groups .card-meta{font-size:11px}
 @media(min-width:701px){#view-search .search-movie-groups .tmdb-card{width:150px;flex-basis:150px}}
-
-
-/* Equal-width bottom navigation with consistent icon alignment. */
 .bottom-nav{display:flex;align-items:stretch;justify-content:space-between;gap:0;padding-left:6px;padding-right:6px}
 .bottom-nav .nav-item{flex:1 1 0;width:20%;min-width:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;margin:0;line-height:1.15;text-align:center;white-space:nowrap}
 .bottom-nav .nav-item svg,.bottom-nav .nav-item .nav-movies-emoji{display:flex;flex:0 0 28px;width:28px;height:28px;align-items:center;justify-content:center}
@@ -847,8 +753,6 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
 }
 
 #view-more{padding-bottom:145px}.more-shell{max-width:900px;margin:auto;padding:18px 0 30px}.more-subnav{display:flex;gap:6px;background:#19191c;border:1px solid #303034;border-radius:6px;padding:6px;margin:0 0 28px;position:sticky;top:8px;z-index:8}.more-tab{flex:1;min-height:56px;border:0;border-radius:12px;background:transparent;color:#a5a5ae;font-size:22px}.more-tab span{font-size:15px}.more-tab.active{background:#29292d;color:#fff}.more-panel h1{font-size:clamp(28px,5vw,38px);margin:22px 0 8px}.more-lead{color:#a5a5ae;font-size:17px;line-height:1.5;margin:0 0 30px}.more-crumb{color:#a5a5ae;margin:8px 0 40px}.library-tools{display:flex;gap:10px;margin:28px 0 34px}.library-search{flex:1;min-width:0;height:54px;border:1px solid #3a3a40;background:#171719;border-radius:6px;display:flex;align-items:center;padding:0 14px;color:#aaa;font-size:27px}.library-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:16px;padding-left:10px}.library-filter{display:flex;background:#19191c;border:1px solid #38383d;border-radius:6px;padding:5px}.library-filter button{width:42px;border:0;border-radius:9px;background:transparent;color:#fff;font-size:20px}.library-filter button.active{background:#2c2c31}.more-divider{height:1px;background:#29292d;margin:34px 0 28px}.more-panel h2{font-size:23px;margin:0 0 18px}.library-list-links{display:grid;gap:12px}.library-link{width:100%;min-height:96px;border:0;border-radius:6px;background:#19191c;color:#fff;display:flex;align-items:center;text-align:left;padding:16px;gap:16px;cursor:pointer}.library-icon,.settings-icon{width:54px;height:54px;flex:0 0 54px;border-radius:6px;background:#29292d;display:grid;place-items:center;font-size:28px;color:#f5f5f5}.library-link b,.settings-copy b{display:block;font-size:18px;font-weight:500}.library-link small,.settings-copy small{display:block;color:#a5a5ae;font-size:15px;line-height:1.4;margin-top:5px}.library-count{margin-left:auto;color:#aaa}.library-results{margin-top:30px}.library-results-head{display:flex;align-items:center;gap:16px}.library-results-head button{border:0;background:transparent;color:#ddd;font-size:16px}.settings-group{margin:38px 0 0}.settings-group>h2{margin:0 0 3px;font-size:22px}.settings-group>p{margin:0 0 20px;color:#a5a5ae;font-size:15px}.settings-card{background:#19191c;border-radius:6px;overflow:hidden}.settings-row{width:100%;min-height:88px;padding:15px 18px;display:flex;align-items:center;gap:16px;border:0;border-bottom:1px solid #303034;background:transparent;color:#fff;text-align:left}.settings-row:last-child{border-bottom:0}.settings-icon{font-size:24px;color:#a5a5ae}.settings-copy{flex:1;min-width:0}.settings-row select{max-width:135px;border:1px solid #3d3d43;border-radius:10px;padding:10px 12px;background:#242428;color:#fff;font-size:15px}.switch{position:relative;width:54px;height:30px;flex:0 0 54px}.switch input{opacity:0;width:0;height:0}.switch i{position:absolute;inset:0;border-radius:6px;background:#444}.switch i:before{content:'';position:absolute;width:22px;height:22px;left:4px;top:4px;border-radius:50%;background:white;transition:.2s}.switch input:checked+i{background:#e5e5e8}.switch input:checked+i:before{transform:translateX(24px);background:#171719}.settings-danger{cursor:pointer}.settings-danger .settings-icon{background:#342123;color:#ff7777}.install-card{background:#19191c;border-radius:6px;padding:30px 22px;text-align:center}.install-app-icon{width:76px;height:76px;border-radius:6px;background:#303036;margin:0 auto 18px;display:grid;place-items:center;font-size:32px}.install-card p{color:#a5a5ae}.more-primary{background:#eee;color:#171719;border:0;border-radius:12px;padding:13px 24px;font-weight:650;font-size:16px;margin:12px auto}body[data-more-theme=light] #view-more{background:#f5f5f5;color:#171719}body[data-more-theme=light] .library-link,body[data-more-theme=light] .settings-card,body[data-more-theme=light] .install-card{background:#e7e7eb;color:#171719}body[data-more-accent=blue]{--more-accent:#4d9cff}body[data-more-accent=purple]{--more-accent:#a77bff}body[data-more-accent=green]{--more-accent:#35b987}body[data-more-accent=red]{--more-accent:#e45b5b}@media(max-width:600px){.more-shell{padding-top:10px}.more-tab{min-height:54px}.more-tab span{font-size:14px}.settings-row{padding:13px 12px;gap:12px}.settings-icon{width:48px;height:48px;flex-basis:48px}.settings-copy b{font-size:16px}.settings-copy small{font-size:14px}.settings-row select{max-width:112px;padding:9px 8px}}
-
-/* Compact controls for the More area */
 #view-more .more-subnav{padding:4px;gap:4px;margin-bottom:22px}
 #view-more .more-tab{min-height:46px;font-size:19px;border-radius:10px;padding:5px 8px}
 #view-more .more-tab span{font-size:13px}
@@ -878,12 +782,8 @@ html.vidmeth-playing,body.vidmeth-playing{overflow:hidden!important}
  #view-more .library-link{min-height:72px;padding:10px 11px}
  #view-more .settings-row{min-height:66px;padding:9px 10px}
 }
-
-
-/* Screenshot-matched Light appearance */
 body[data-more-theme="light"],body[data-more-theme="light"] #app,
 body[data-more-theme="light"] main{background:#fff!important;color:#111!important}
-body[data-more-theme="light"] #view-more{background:transparent!important;color:#1c1c1e!important}
 body[data-more-theme="light"] #view-more .more-subnav{background:rgba(248,248,250,.88);border:1px solid #e5e5e9;box-shadow:0 7px 24px rgba(0,0,0,.07)}
 body[data-more-theme="light"] #view-more .more-tab{color:#777984}
 body[data-more-theme="light"] #view-more .more-tab.active{background:#e5e5ea;color:#1c1c1e}
@@ -893,14 +793,11 @@ body[data-more-theme="light"] #view-more .settings-group>p{color:#777984}
 body[data-more-theme="light"] #view-more .more-divider{background:#e5e5e8}
 body[data-more-theme="light"] #view-more .library-search,
 body[data-more-theme="light"] #view-more .library-filter{background:#fff;border:1px solid #dedee3;color:#777}
-body[data-more-theme="light"] #view-more .library-search input{color:#1c1c1e}
 body[data-more-theme="light"] #view-more .library-filter button{color:#222}
 body[data-more-theme="light"] #view-more .library-filter button.active{background:#dedee3}
 body[data-more-theme="light"] #view-more .library-link,
 body[data-more-theme="light"] #view-more .settings-card,
 body[data-more-theme="light"] #view-more .install-card{background:#fff!important;color:#111!important;border:1px solid #e8e8ed!important;box-shadow:0 3px 12px rgba(0,0,0,.045)}
-body[data-more-theme="light"] #view-more .library-icon,
-body[data-more-theme="light"] #view-more .settings-icon{background:#f2f2f7;color:#0a84ff}
 body[data-more-theme="light"] #view-more .library-link small,
 body[data-more-theme="light"] #view-more .settings-copy small,
 body[data-more-theme="light"] #view-more .install-card p{color:#777984}
@@ -910,21 +807,13 @@ body[data-more-theme="light"] #view-more .switch i{background:#e5e5e8}
 body[data-more-theme="light"] #view-more .switch i:before{background:#fff;box-shadow:0 1px 3px #0002}
 body[data-more-theme="light"] #view-more .switch input:checked+i{background:#222}
 body[data-more-theme="light"] #view-more .switch input:checked+i:before{background:#fff}
-body[data-more-theme="light"] #view-more .settings-danger .settings-icon{background:#fff0ef;color:#ff3b30}
 body[data-more-theme="light"] #view-more .settings-chevron{color:#777984}
 body[data-more-theme="light"] #view-more .more-primary{background:#171719;color:#fff}
-body[data-more-theme="light"] .bottom-nav{background:rgba(255,255,255,.84)!important;border:1px solid rgba(60,60,67,.16)!important;box-shadow:0 8px 28px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.8)!important}
-body[data-more-theme="light"] .bottom-nav .nav-item{color:#8e8e93}
-body[data-more-theme="light"] .bottom-nav .nav-item.active{color:#1d1d1f}
 body[data-more-theme="light"] .bottom-nav .nav-item svg{stroke:currentColor}
 body[data-more-theme="light"] .bottom-nav .nav-movies-emoji{filter:none}
 body[data-more-theme="light"] .bottom-wrap .to-top{color:#222}
 body[data-more-theme="light"] #view-more .library-results-head button{color:#222}
 body[data-more-theme="light"] #view-more .custom-list-chip{background:#fff;color:#111;border-color:#ddd}
-
-
-/* In Light mode, keep hero and Popular Searches typography white,
-   while the Movies browse groups use black typography. */
 body[data-more-theme="light"] #view-home .tmdb-hero,
 body[data-more-theme="light"] #view-home .tmdb-hero-info,
 body[data-more-theme="light"] #view-home .tmdb-hero-title,
@@ -953,9 +842,6 @@ body[data-more-theme="light"][data-current-view="movies"] #view-all #all-title,
 body[data-more-theme="light"][data-current-view="movies"] #view-all #all-subtitle{
   color:#111!important;
 }
-
-
-/* Netflix-inspired Dark Mode: softer charcoal surfaces instead of pure black */
 body[data-more-theme="dark"]{
   --bg:#141414;
   --panel:#202020;
@@ -1016,12 +902,6 @@ body[data-more-theme="dark"] .settings-group>p{
 body[data-more-theme="dark"] .switch i{background:#636366}
 body[data-more-theme="dark"] .switch input:checked+i{background:#f5f5f5}
 body[data-more-theme="dark"] .switch input:checked+i:before{background:#202020}
-
-
-/* =========================================================
-   StarStream — Netflix-inspired system appearance
-   Soft materials, restrained contrast, rounded surfaces.
-   ========================================================= */
 :root{
   --ui-radius:18px;
   --ui-motion:cubic-bezier(.2,.7,.2,1);
@@ -1059,8 +939,6 @@ body[data-more-theme="light"] main,
 body[data-more-theme="light"] #app,
 body[data-more-theme="light"] .page,
 body[data-more-theme="light"] .bottom-wrap{background:#f5f5f7;color:#1d1d1f}
-
-/* Content surfaces */
 body[data-more-theme="dark"] .poster-wrap{background:#202020}
 body[data-more-theme="light"] .poster-wrap{background:#e8e8ed}
 body[data-more-theme="dark"] .provider-box{background:#202020;border-color:#404040;box-shadow:0 8px 24px #0003}
@@ -1086,8 +964,6 @@ body[data-more-theme="light"] .discovery-shelf,
 body[data-more-theme="light"] #provider-results{border-color:#d2d2d7}
 body[data-more-theme="dark"] .discovery-shelf,
 body[data-more-theme="dark"] #provider-results{border-color:#404040}
-
-/* Inputs, filters and buttons */
 body[data-more-theme="dark"] .searchbox,
 body[data-more-theme="dark"] .filter{background:#202020;color:#f5f5f5;border-color:#404040}
 body[data-more-theme="light"] .searchbox,
@@ -1099,14 +975,10 @@ body[data-more-theme="light"] .arrow{color:#6e6e73}
 body[data-more-theme="dark"] .arrow{color:#b3b3b3}
 body[data-more-theme="light"] .arrow:last-child{color:#1d1d1f}
 body[data-more-theme="dark"] .arrow:last-child{color:#f5f5f5}
-
-/* Search chips intentionally retain white text on charcoal for legibility */
 body[data-more-theme="light"] #view-search .popular-searches-title{color:#1d1d1f}
 body[data-more-theme="light"] #view-search .popular-searches-subtitle{color:#6e6e73}
 body[data-more-theme="light"] #view-search .popular-search-chip{background:#e9e9ee!important;color:#1d1d1f!important;border-color:#404040!important}
 body[data-more-theme="dark"] #view-search .popular-search-chip{background:#303030;color:#f5f5f5;border-color:#555555}
-
-/* Navigation — translucent, subtle and floating */
 body[data-more-theme="dark"] .bottom-nav{
   background:#29292b!important;border:1px solid rgba(255,255,255,.10)!important;
   box-shadow:0 8px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05)!important;
@@ -1119,8 +991,6 @@ body[data-more-theme="dark"] .bottom-nav .nav-item{color:#b3b3b3}
 body[data-more-theme="dark"] .bottom-nav .nav-item.active{color:#f5f5f5}
 body[data-more-theme="light"] .bottom-nav .nav-item{color:#8e8e93}
 body[data-more-theme="light"] .bottom-nav .nav-item.active{color:#1d1d1f}
-
-/* More tabs and preference cards */
 body[data-more-theme="dark"] #view-more .more-subnav,
 body[data-more-theme="dark"] #view-more .library-link,
 body[data-more-theme="dark"] #view-more .settings-card,
@@ -1128,10 +998,6 @@ body[data-more-theme="dark"] #view-more .install-card,
 body[data-more-theme="dark"] #view-more .library-search,
 body[data-more-theme="dark"] #view-more .library-filter{
   background:#202020!important;border-color:#404040!important;color:#f5f5f5;
-}
-body[data-more-theme="light"] #view-more .more-subnav{
-  background:rgba(248,248,250,.88);border-color:rgba(60,60,67,.16);
-  box-shadow:0 7px 24px rgba(0,0,0,.07);
 }
 body[data-more-theme="light"] #view-more .library-link,
 body[data-more-theme="light"] #view-more .settings-card,
@@ -1157,9 +1023,6 @@ body[data-more-theme="dark"] #view-more .more-crumb,
 body[data-more-theme="dark"] #view-more .settings-group>p,
 body[data-more-theme="dark"] #view-more .library-link small,
 body[data-more-theme="dark"] #view-more .settings-copy small{color:#b3b3b3!important}
-
-/* 🔒 LOCKED NOTICE THEME OVERRIDES — preserve Notice colors in dark/light mode. */
-/* Modals, dialogs and player surroundings */
 body[data-more-theme="dark"] .modal-box,
 body[data-more-theme="dark"] .tmdb-modal-box,
 body[data-more-theme="dark"] .notice-box{background:#2c2c2e;color:#f5f5f7;border:1px solid #48484a}
@@ -1184,11 +1047,8 @@ body[data-more-theme="light"] .notice-box h2{color:#1d1d1f}
 body[data-more-theme="dark"] .modal-title,
 body[data-more-theme="dark"] .tmdb-detail-content h2,
 body[data-more-theme="dark"] .notice-box h2{color:#f5f5f7}
-/* 🔒 END LOCKED NOTICE THEME OVERRIDES */
 body[data-more-theme="light"] .close,
 body[data-more-theme="light"] .tmdb-modal-close{color:#6e6e73}
-
-/* Keep the featured artwork legible in both appearances */
 body[data-more-theme="light"] #view-home .tmdb-hero-title,
 body[data-more-theme="light"] #view-home .tmdb-hero-meta,
 body[data-more-theme="light"] #view-home .tmdb-hero-desc,
@@ -1201,13 +1061,10 @@ body[data-more-theme="light"] #view-home .tmdb-hero:before{
 body[data-more-theme="dark"] #view-home .tmdb-hero:before{
   background:linear-gradient(180deg,rgba(0,0,0,.02) 0%,rgba(8,8,10,.08) 35%,rgba(8,8,10,.78) 72%,#141414 100%),linear-gradient(90deg,rgba(8,8,10,.18) 0%,transparent 65%);
 }
-/* Movies collection/group labels remain dark in Light mode, as previously requested */
 body[data-more-theme="light"][data-current-view="movies"] #view-all,
 body[data-more-theme="light"][data-current-view="movies"] #view-all .section-title,
 body[data-more-theme="light"][data-current-view="movies"] #view-all .card-title,
 body[data-more-theme="light"][data-current-view="movies"] #view-all .card-meta{color:#1d1d1f!important}
-
-/* Premium touch feedback */
 body[data-more-theme] button,
 body[data-more-theme] .library-link,
 body[data-more-theme] .settings-row{transition:background-color .2s var(--ui-motion),border-color .2s var(--ui-motion),color .2s var(--ui-motion),transform .2s var(--ui-motion)}
@@ -1217,10 +1074,6 @@ body[data-more-theme] .settings-row{transition:background-color .2s var(--ui-mot
  body[data-more-theme="dark"] .library-link:hover,
  body[data-more-theme="dark"] .settings-row:hover{background:#343436}
 }
-
-
-/* Universal cross-device appearance system.
-   Uses the browser/OS preference in System mode, with explicit Light/Dark overrides. */
 :root{
   color-scheme:light dark;
   --ui-bg:#f5f5f5;
@@ -1254,7 +1107,6 @@ body[data-more-theme="dark"]{
   --ui-shadow:0 2px 12px rgba(0,0,0,.22);
   background:var(--ui-bg)!important;color:var(--ui-text)!important;
 }
-/* Shared page and content surfaces */
 body[data-more-theme] main,
 body[data-more-theme] #view-home,
 body[data-more-theme] #view-search,
@@ -1328,7 +1180,6 @@ body[data-more-theme] .more-divider{background:var(--ui-border)}
 body[data-more-theme] .more-tab{color:var(--ui-secondary)}
 body[data-more-theme] .more-tab.active{background:var(--ui-surface-2);color:var(--ui-text)}
 body[data-more-theme] .settings-danger .settings-icon{background:#301917;color:#e50914}
-/* Featured artwork always retains its legible white overlay typography. */
 body[data-more-theme] #view-home .tmdb-hero,
 body[data-more-theme] #view-home .tmdb-hero-info,
 body[data-more-theme] #view-home .tmdb-hero-title,
@@ -1336,11 +1187,9 @@ body[data-more-theme] #view-home .tmdb-hero-meta,
 body[data-more-theme] #view-home .tmdb-hero-desc{color:#fff!important}
 body[data-more-theme] #view-home .tmdb-hero-meta{color:#f5f5f5!important}
 body[data-more-theme] #view-home .tmdb-hero-desc{color:#f5f5f5!important}
-/* Popular-search labels retain white text on their dark chips. */
 body[data-more-theme] #view-search .popular-searches-title,
 body[data-more-theme] #view-search .popular-search-chip{color:#fff!important}
 body[data-more-theme] #view-search .popular-search-chip{background:#202020!important;border-color:#404040!important}
-/* The movie browse groups use dark text on the Light surface, as requested. */
 body[data-more-theme="light"][data-current-view="movies"] #view-all .section-title,
 body[data-more-theme="light"][data-current-view="movies"] #view-all .card-title,
 body[data-more-theme="light"][data-current-view="movies"] #view-all .card-meta,
@@ -1348,7 +1197,6 @@ body[data-more-theme="light"][data-current-view="movies"] #view-all .tmdb-card,
 body[data-more-theme="light"][data-current-view="movies"] #view-all .tmdb-card *,
 body[data-more-theme="light"][data-current-view="movies"] #view-all #all-title,
 body[data-more-theme="light"][data-current-view="movies"] #view-all #all-subtitle{color:#1D1D1F!important}
-/* System mode follows the current OS setting on iOS, Android, Windows, macOS, ChromeOS and Linux. */
 @media(prefers-color-scheme:dark){
   body:not([data-more-theme]){background:#141414;color:#f5f5f5}
 }
@@ -1359,9 +1207,6 @@ body[data-more-theme="light"][data-current-view="movies"] #view-all #all-subtitl
   body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
   .bottom-nav{padding-bottom:env(safe-area-inset-bottom,0px)}
 }
-
-
-/* Theme indicator icon changes together with Light/Dark/System selection */
 #view-more .settings-icon.theme-mode-icon-dark,
 #view-more .settings-icon.theme-mode-icon-light{
   display:grid;place-items:center;font-size:23px;
@@ -1375,8 +1220,6 @@ body[data-more-theme="dark"] #view-more .settings-icon.theme-mode-icon-dark{
 body[data-more-theme="light"] #view-more .settings-icon.theme-mode-icon-light{
   color:#D68A16;background:#FFF3D6;
 }
-
-/* Homepage featured video card: keep the next (›) arrow background fully transparent. */
 #view-home .tmdb-hero-next,
 #view-home .tmdb-hero-next:hover,
 #view-home .tmdb-hero-next:focus-visible{
@@ -1385,9 +1228,6 @@ body[data-more-theme="light"] #view-more .settings-icon.theme-mode-icon-light{
   box-shadow: none !important;
   color: #fff !important;
 }
-
-/* The hero's transparent next arrow belongs to the active featured card.
-   Fade it out during slide changes, then reveal it for the incoming card. */
 #view-home .tmdb-hero-next{
   opacity:1;
   visibility:visible;
@@ -1401,9 +1241,6 @@ body[data-more-theme="light"] #view-more .settings-icon.theme-mode-icon-light{
 @media(prefers-reduced-motion:reduce){
   #view-home .tmdb-hero-next{transition:none !important}
 }
-
-
-/* Search / Popular Searches — Netflix-inspired light appearance, always legible. */
 body[data-more-theme="light"] #view-search .popular-searches{
   display:block!important;visibility:visible!important;opacity:1!important;
 }
@@ -1428,7 +1265,6 @@ body[data-more-theme="light"] #view-search .popular-searches.hide{display:none!i
 body[data-more-theme="dark"] #view-search .popular-searches-title{
   display:block!important;color:#f5f5f5!important;opacity:1!important;visibility:visible!important;
 }
-/* The hero arrow fades in lockstep with the title/metadata block (1.35s). */
 #view-home .tmdb-hero-next{
   opacity:1;visibility:visible;
   transition:opacity 1.35s cubic-bezier(.22,.61,.36,1),
@@ -1445,10 +1281,6 @@ body[data-more-theme="dark"] #view-search .popular-searches-title{
 @media(prefers-reduced-motion:reduce){
   #view-home .tmdb-hero-next{transition:none!important}
 }
-
-
-
-/* StarStream More — Netflix-inspired system experience */
 #view-more{--more-radius:22px;--more-accent:var(--ss-accent, #e50914);--more-card:var(--ui-surface,#141414);--more-line:var(--ui-border,rgba(142,142,147,.22));--more-muted:var(--ui-secondary,#98989f);}
 #view-more .more-shell{max-width:760px;padding:clamp(18px,4vw,34px) 18px 46px}
 #view-more .more-subnav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 7px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;margin:0 0 34px;border:1px solid var(--more-line);border-radius:6px;background:color-mix(in srgb,var(--more-card) 84%,transparent);box-shadow:0 8px 26px rgba(0,0,0,.08);}
@@ -1535,10 +1367,6 @@ body[data-more-theme="dark"] #view-more .more-tab.active{background:#38383d}
  #view-more .settings-row select{max-width:112px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){#view-more *{transition:none!important;scroll-behavior:auto!important}}
-
-
-
-/* iPhone-inspired Install icon in the More navigation */
 #view-more .more-tab-install{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 #view-more .more-install-nav-icon{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease,color .2s ease}
 #view-more .more-tab-install.active .more-install-nav-icon{color:var(--ss-accent, #e50914);transform:translateY(-1px)}
@@ -1553,16 +1381,10 @@ body[data-more-theme="dark"] #view-more .more-tab.active{background:#38383d}
 #view-more .android-install-group{margin-top:18px}
 
 @media(max-width:600px){#view-more .more-install-nav-icon{width:21px;height:21px}}
-
-/* Apple Books-inspired Library icon — More top navigation */
 #view-more .more-tab-library{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 #view-more .more-library-nav-icon{display:block;width:24px;height:24px;flex:0 0 24px;fill:none;stroke:currentColor;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round;transition:color .2s ease,transform .2s ease}
 #view-more .more-tab-library.active .more-library-nav-icon{transform:translateY(-1px)}
 @media(max-width:480px){#view-more .more-library-nav-icon{width:23px;height:23px;flex-basis:23px}}
-
-/* 🔒 LOCKED NOTICE DESIGN — Apple-inspired Stay Connected notice. Do not restyle.
-   Visual-only refinement: keeps the existing IDs, links, translation controls,
-   checkbox behavior, close button, and JavaScript unchanged. */
 .notice{
   position:fixed;
   inset:0;
@@ -1788,12 +1610,6 @@ body[data-more-theme="dark"] #view-more .more-tab.active{background:#38383d}
   .notice-footer{gap:7px}
   .notice-translate{padding:7px 9px}
 }
-/* 🔒 END LOCKED NOTICE DESIGN */
-
-/* Top 10: special treatment for rank 10 only. The "10" sits behind
-   the last poster card; the poster masks most of the zero, leaving
-   the full 1 and roughly one-quarter of the 0 visible. Ranks 1–9
-   and all card dimensions remain untouched. */
 .top10-row .top-card:nth-child(10) .rank{
   position:relative;
   z-index:1;
@@ -1809,8 +1625,6 @@ body[data-more-theme="dark"] #view-more .more-tab.active{background:#38383d}
   position:relative;
   z-index:2;
 }
-
-/* Netflix-inspired Movies > More options panel */
 #movie-more-menu{background:#141414!important;border:1px solid #303030!important;border-radius:6px!important;padding:17px!important;margin:10px 0 18px!important;color:#f5f5f1!important;box-shadow:0 14px 34px rgba(0,0,0,.38)!important}
 #movie-more-menu .ss3-head{border:0!important;padding:0 0 15px!important;gap:5px!important}
 #movie-more-menu .ss3-head b{font-size:17px!important;letter-spacing:1.1px!important;color:var(--ss-accent, #e50914)!important}
@@ -1820,9 +1634,7 @@ body[data-more-theme="dark"] #view-more .more-tab.active{background:#38383d}
 #movie-more-menu .ss3-help{font-size:12px!important;color:#aaa!important;line-height:1.45!important}
 #movie-more-menu .ss3-section{padding:14px 0!important;border-bottom:1px solid #333!important}
 #movie-more-menu .ss3-section> b{font-size:14px!important;color:#fff!important;margin-bottom:8px!important}
-#movie-more-menu .ss3-chips{display:grid!important;grid-template-columns:1fr!important;gap:0!important}
 #movie-more-menu .ss3-chips button{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:43px!important;padding:10px 3px!important;border:0!important;border-bottom:1px solid #292929!important;border-radius:0!important;background:transparent!important;color:#eee!important;text-align:left!important;font-size:13px!important}
-#movie-more-menu .ss3-chips button:last-child{border-bottom:0!important}
 #movie-more-menu .ss3-chips button span{font-size:22px!important;color:#888!important}
 #movie-more-menu .ss3-grid{gap:9px!important}
 #movie-more-menu .ss3-grid label{font-size:11px!important;color:#bbb!important}
@@ -1831,10 +1643,6 @@ body[data-more-theme="dark"] #view-more .more-tab.active{background:#38383d}
 #movie-more-menu .ss3-foot{font-size:10px!important;color:#888!important;padding-top:12px!important}
 #movie-more-menu .ss3-close{background:#252525!important;border:1px solid #444!important;border-radius:6px!important;min-height:39px!important;color:#eee!important;font-size:12px!important}
 @media(max-width:480px){#movie-more-menu{padding:14px!important}#movie-more-menu .ss3-head b{font-size:15px!important}#movie-more-menu .ss3-section{padding:12px 0!important}#movie-more-menu .ss3-chips button{min-height:40px!important;font-size:12px!important}}
-
-
-
-/* Netflix-inspired Movies > More panel: calm typography, soft surfaces, Netflix red */
 #movie-more-menu{
   background:#1c1c1e!important;
   border:1px solid rgba(255,255,255,.11)!important;
@@ -1871,9 +1679,6 @@ body[data-more-theme="light"] #movie-more-menu .ss3-section,body[data-more-theme
 body[data-more-theme="light"] #movie-more-menu .ss3-chips button{border-bottom-color:rgba(60,60,67,.12)!important}
 body[data-more-theme="light"] #movie-more-menu .ss3-grid select{background:#fff!important;color:#1c1c1e!important;border-color:#d1d1d6!important}
 body[data-more-theme="light"] #movie-more-menu .ss3-close{background:#e5e5ea!important;color:#1c1c1e!important;border-color:#d1d1d6!important}
-
-
-/* Anime page */
 #view-anime{padding:38px 12px 120px;min-height:100vh}
 @media(min-width:701px){#view-anime{padding:38px 28px 120px;max-width:1000px;margin:0 auto}}
 .anime-tabs{display:flex;gap:8px;margin:0 0 16px}
@@ -1884,7 +1689,6 @@ body[data-more-theme="light"] #movie-more-menu .ss3-close{background:#e5e5ea!imp
 </style>
 
 <style id="system-inspired-movies-more">
-/* System-inspired Movies > More: neutral native-app surfaces and adaptive colors. */
 #movie-more-menu{
   font-family:system-ui,Arial,Helvetica,sans-serif!important;
   background:Canvas!important;color:CanvasText!important;
@@ -1913,7 +1717,7 @@ body[data-more-theme="light"] #movie-more-menu .ss3-close{background:#e5e5ea!imp
 </style>
 
 
-<!-- StarStream unified mobile experience: identical CSS layout rules on iPhone and Android -->
+
 <style id="starstream-unified-mobile-ui">
   :root {
     --ss-mobile-gutter: 22px;
@@ -1937,8 +1741,6 @@ body[data-more-theme="light"] #movie-more-menu .ss3-close{background:#e5e5ea!imp
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-
-  /* Use viewport width—not operating-system detection—to select the same layout. */
   @media (max-width: 700px) {
     body {
       min-height: 100vh;
@@ -2035,8 +1837,6 @@ body[data-more-theme="light"] #movie-more-menu .ss3-close{background:#e5e5ea!imp
     .tmdb-hero-desc { font-size: 15px; line-height: 1.48; }
 
     .section-title { font-size: clamp(20px, 5.4vw, 24px); }
-
-    /* Keep the same three-poster browsing density on all phone operating systems. */
     .row { gap: 10px; }
 
     .card,
@@ -2142,8 +1942,6 @@ body[data-more-theme="light"] #movie-more-menu .ss3-close{background:#e5e5ea!imp
 .ss-flat-dialog-actions button:active{transform:scale(.97);filter:brightness(.92)}
 @media(prefers-reduced-motion:reduce){.ss-flat-dialog-backdrop,.ss-flat-dialog{transition:none}}
 body.ss-flat-dialog-active{overflow:hidden}
-
-/* STARSTREAM INLINE TRAILER FIX v2026-12-03: compact artwork, inline player, visible details */
 @media(max-width:700px){
   #tmdb-modal.tmdb-modal{align-items:flex-start!important;padding:8px!important;overflow-y:auto!important}
   #tmdb-modal .tmdb-modal-box{width:100%!important;max-width:100%!important;max-height:calc(100dvh - 16px)!important;height:auto!important;overflow-y:auto!important;overscroll-behavior:contain!important}
@@ -2163,7 +1961,6 @@ body.ss-flat-dialog-active{overflow:hidden}
 
 
 <style id="starstream-more-flat-usability">
-/* Netflix-inspired, touch-friendly redesign of the Movies > More panel only. */
 #movie-more-menu{
   width:100%!important;max-width:100%!important;min-width:0!important;
   padding:20px!important;margin:12px 0 28px!important;
@@ -2208,8 +2005,6 @@ body[data-more-theme="light"] #movie-more-menu .ss3-close{background:#e5e5ea!imp
   #movie-more-menu .ss3-section{padding:16px 0!important}
 }
 @media(prefers-reduced-motion:reduce){#movie-more-menu *{transition:none!important}}
-
-/* EXTRA MORE FEATURES — quick picks and recommendation reset */
 #movie-more-menu .ss3-quick-picks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:13px!important}
 #movie-more-menu .ss3-quick-picks button{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;min-height:54px!important;padding:11px 12px!important;border:1px solid rgba(255,255,255,.11)!important;border-radius:6px!important;background:#212122!important;color:#f5f5f5!important;text-align:left!important;font:600 13px Arial,Helvetica,sans-serif!important}
 #movie-more-menu .ss3-quick-picks button span{display:grid!important;place-items:center!important;flex:0 0 28px!important;width:28px!important;height:28px!important;border-radius:9px!important;background:#351214!important;color:#64aaff!important;font-size:17px!important}
@@ -2221,12 +2016,6 @@ body[data-more-theme="light"] #movie-more-menu .ss3-close{background:#e5e5ea!imp
 body[data-more-theme="light"] #movie-more-menu .ss3-quick-picks button{background:rgba(120,120,128,.08)!important;color:#1c1c1e!important;border-color:rgba(60,60,67,.16)!important}
 body[data-more-theme="light"] #movie-more-menu .ss3-reset{color:#6e6e73!important;border-color:#d1d1d6!important}
 @media(max-width:380px){#movie-more-menu .ss3-quick-picks{grid-template-columns:minmax(0,1fr)!important}}
-
-
-/* =========================================================
-   STARSTREAM — Netflix-inspired Movies discovery refresh
-   Scoped to the Movies/Series browse page; functionality unchanged.
-   ========================================================= */
 #view-all{
   --movies-accent:#f5f5f5;
   --movies-muted:#a1a1aa;
@@ -2403,8 +2192,6 @@ body[data-more-theme="light"] #movie-more-menu .ss3-reset{color:#6e6e73!importan
 @media(prefers-reduced-motion:reduce){
   #view-all .genre-button,#view-all .genre-action{transition:none}
 }
-
-/* Flat interface styling */
 #view-all{padding:22px 22px 28px}
 #view-all .page-title{font-size:clamp(30px,5vw,42px);letter-spacing:-1.35px;margin-bottom:7px}
 #view-all .all-subtitle{font-size:14px;line-height:1.42;margin-bottom:15px;max-width:520px}
@@ -2441,7 +2228,6 @@ body[data-more-theme="light"] #movie-more-menu .ss3-reset{color:#6e6e73!importan
 </style>
 
 <style id="ss-compact-expand-more-buttons">
-/* Compact sizing for the Movies Expand and More action buttons only */
 #view-movies .genre-actions{gap:7px;margin-top:8px}
 #view-movies .genre-actions .genre-action{min-height:36px;height:36px;padding:5px 10px;gap:6px;border-width:1px;border-radius:10px;font-size:12px;font-weight:600;line-height:1}
 #view-movies .genre-actions .genre-action svg{width:14px;height:14px;flex:0 0 14px;stroke-width:2}
@@ -2452,10 +2238,8 @@ body[data-more-theme="light"] #movie-more-menu .ss3-reset{color:#6e6e73!importan
 }
 </style>
 
-<!-- 🔒 LOCKED TRAILER LAYOUT START — Do not edit or remove this trailer-only layout without the user's explicit permission. -->
+
 <style id="starstream-trailer-only-layout">
-/* Trailer-only adjustment: hide the separate movie artwork above the trailer.
-   Keep the existing details layout and the locked Notice system unchanged. */
 #tmdb-modal #tmdb-detail-backdrop{display:none!important;}
 #tmdb-modal #tmdb-trailer-wrap{
   display:block!important;
@@ -2476,13 +2260,11 @@ body[data-more-theme="light"] #movie-more-menu .ss3-reset{color:#6e6e73!importan
   border:0!important;
 }
 </style>
-<!-- 🔒 LOCKED TRAILER LAYOUT END — preserve the trailer-only player sizing and hidden backdrop. -->
 
-<!-- 🔒 LOCKED LIGHT MODE READABILITY START — Do not edit or remove this Light Mode text-contrast adjustment without the user's explicit permission. -->
-<!-- STARSTREAM LIGHT MODE DESCRIPTION READABILITY FIX START -->
+
+
+
 <style id="starstream-lightmode-description-readability">
-/* Light appearance only: improve contrast for movie and video descriptions.
-   Dark mode, card layout, trailer layout and all Notice code remain unchanged. */
 body[data-more-theme="light"] #tmdb-modal #tmdb-detail-overview,
 body[data-more-theme="light"] .tmdb-detail-content p:not(.tmdb-detail-cast){
   color:#303036!important;
@@ -2497,10 +2279,10 @@ body[data-more-theme="light"] .description-muted{
   color:#55555d!important;
 }
 </style>
-<!-- STARSTREAM LIGHT MODE DESCRIPTION READABILITY FIX END -->
-<!-- 🔒 LOCKED LIGHT MODE READABILITY END — preserve readable movie/video descriptions and text in Light Mode. -->
 
-<!-- Light Mode Settings controls readability adjustment only -->
+
+
+
 <style id="starstream-settings-lightmode-controls">
 body[data-more-theme="light"] #more-settings .settings-card{
   background:#f1f1f5!important;
@@ -2545,7 +2327,6 @@ body[data-more-theme="light"] #more-settings .settings-row select:focus-visible{
 </style>
 
 <style id="starstream-black-settings-switches">
-/* Settings toggles: use black when ON in both light and dark appearance. */
 #view-more .switch input:checked + i {
   background: #000 !important;
 }
@@ -2556,7 +2337,6 @@ body[data-more-theme="light"] #more-settings .settings-row select:focus-visible{
 
 
 <style id="starstream-gray-preference-buttons">
-/* Gray dropdown buttons for the five requested Settings controls only. */
 #view-more .ss-flat-select:has(#setting-language) .ss-flat-select-trigger,
 #view-more .ss-flat-select:has(#setting-volume) .ss-flat-select-trigger,
 #view-more .ss-flat-select:has(#setting-subtitle-language) .ss-flat-select-trigger,
@@ -2594,7 +2374,6 @@ body[data-more-theme="dark"] #view-more .ss-flat-select:has(#setting-accent) .ss
 
 
 <style id="starstream-green-playback-toggles">
-/* Green ON state for Autoplay, Next episode, and Auto subtitles only. */
 #view-more #setting-autoplay:checked + i,
 #view-more #setting-next:checked + i,
 #view-more #setting-subtitles:checked + i {
@@ -2618,7 +2397,6 @@ body[data-more-theme="dark"] #view-more .ss-flat-select:has(#setting-accent) .ss
 
 
 <style id="starstream-subtitle-row-background-match">
-/* Keep Default language and Auto subtitles on the same surface in both themes. */
 #view-more #more-settings .settings-row:has(#setting-subtitle-language),
 #view-more #more-settings .settings-row:has(#setting-subtitles),
 #view-more #more-settings .settings-row:has(#setting-subtitle-language):hover,
@@ -2642,7 +2420,6 @@ body[data-more-theme="dark"] #view-more #more-settings .settings-row:has(#settin
 
 
 <style id="starstream-library-background-unified-v2">
-/* Make the Library list container and all four rows share one identical surface. */
 body[data-more-theme="light"] #view-more #more-library .library-list-links,
 body[data-more-theme="light"] #view-more #more-library .library-list-links .library-link,
 body[data-more-theme="light"] #view-more #more-library .library-list-links .library-link:hover,
@@ -2661,7 +2438,6 @@ body[data-more-theme="dark"] #view-more #more-library .library-list-links .libra
 
 
 <style id="starstream-library-row-background-source-fix">
-/* Flat interface styling */
 #view-more #more-library .library-list-links,
 #view-more #more-settings .settings-library-shortcuts .library-list-links {
   display: flex !important;
@@ -2755,7 +2531,6 @@ body[data-more-theme="dark"] #view-more #more-settings .settings-library-shortcu
 
 
 <style id="starstream-library-inset-separators">
-/* Restore the subtle inset separators shown in the Settings reference image. */
 #view-more #more-library .library-list-links > .library-link,
 #view-more #more-settings .settings-library-shortcuts .library-list-links > .library-link {
   position: relative !important;
@@ -2791,7 +2566,6 @@ body[data-more-theme="dark"] #view-more #more-settings .settings-library-shortcu
 
 
 <style id="starstream-lightmode-gray-movie-more-buttons">
-/* Light Mode: gray, high-contrast controls for Movies and the More section. */
 body[data-more-theme="light"] #view-all .genre-button,
 body[data-more-theme="light"] #view-all .genre-action{
   background:#e5e5ea!important;
@@ -2843,7 +2617,6 @@ body[data-more-theme="light"] #view-all .ss3-primary{
   background:#d2d2d8!important;color:#1c1c1e!important;border:1px solid #bfc0c8!important;
   box-shadow:0 2px 6px rgba(0,0,0,.07)!important;
 }
-/* More section segmented tabs: neutral gray buttons, with a slightly darker selected tab. */
 body[data-more-theme="light"] #view-more .more-subnav .more-tab{
   background:#e5e5ea!important;color:#626269!important;
   border:1px solid #d0d0d7!important;
@@ -2869,7 +2642,6 @@ body[data-more-theme="light"] #view-more .settings-row select{
 @media(max-width:600px){#tmdb-modal #vidmeth-watch.vidmeth-watch{width:100%!important;min-height:43px!important;}}
 </style>
 <style id="ss-original-hero-smooth">
-/* Original cinematic easing; fade out fully before replacing artwork. */
 @media (prefers-reduced-motion: no-preference){
 html:not(.ss-reduced-motion) #tmdb-hero .tmdb-hero-bg{transition:opacity 1.8s cubic-bezier(.22,.61,.36,1),transform 7s linear;will-change:opacity,transform}
 html:not(.ss-reduced-motion) #tmdb-hero .tmdb-hero-info{transition:opacity 1.35s cubic-bezier(.22,.61,.36,1),transform 1.5s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
@@ -2899,6 +2671,10 @@ body[data-more-theme] #view-more .more-subnav{grid-template-columns:repeat(4,min
 #view-more #more-updates .ss-roadmap-card{padding:0!important;overflow:hidden;background:var(--panel)!important;border:0!important;border-radius:12px!important;box-shadow:none!important;color:var(--text)!important}
 #view-more #more-updates .ss-roadmap-status{color:var(--muted);opacity:1}
 @media(max-width:380px){body[data-more-theme] #view-more .more-subnav{gap:3px!important;padding:4px!important}#view-more .more-subnav .more-tab{padding-inline:2px!important;font-size:11px!important;min-width:0}}
+</style>
+<style id="ss-professional-updates">#view-more #more-updates #ss-future-roadmap{display:grid;gap:24px}#view-more #more-updates #ss-future-roadmap .settings-group{margin:0!important;min-width:0}#view-more #more-updates #ss-future-roadmap .settings-group h2{font-size:18px;line-height:1.3;margin:0 0 5px!important;font-weight:700;letter-spacing:-.02em}#view-more #more-updates #ss-future-roadmap .settings-group>p{font-size:13px;line-height:1.5;margin:0 0 12px!important}#view-more #more-updates #ss-future-roadmap .ss-roadmap-row{grid-template-columns:24px minmax(0,1fr);gap:14px;align-items:start;padding:15px 16px}#view-more #more-updates #ss-future-roadmap .ss-feature-icon{align-self:start;margin-top:2px}#view-more #more-updates #ss-future-roadmap .ss-roadmap-copy{gap:4px}#view-more #more-updates #ss-future-roadmap .ss-roadmap-copy b{font-size:14px;line-height:1.4}#view-more #more-updates #ss-future-roadmap .ss-roadmap-copy small{font-size:12px;line-height:1.5}#view-more #more-updates #ss-future-roadmap .ss-roadmap-status:not(.ss-schedule-highlight){font-size:11px;color:var(--muted,#a3a3a3)!important;opacity:1}#view-more #more-updates #ss-future-roadmap .ss-roadmap-card{border:1px solid rgba(128,128,128,.18)!important;border-radius:12px!important}#view-more #more-updates #ss-future-roadmap .ss-roadmap-row:last-child{border-bottom:0}@media(min-width:1000px){#view-more #more-updates #ss-future-roadmap{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#view-more #more-updates #ss-update-schedule{grid-column:1/-1}}</style><style id="ss-formal-update-status">
+#view-more #more-updates #ss-future-roadmap .ss-roadmap-status:not(.ss-schedule-highlight),body[data-more-theme="light"] #view-more #more-updates #ss-future-roadmap .ss-roadmap-status:not(.ss-schedule-highlight){color:var(--ss-accent,#e50914)!important;font-size:12px;font-weight:700;letter-spacing:.015em;opacity:1;margin-top:3px;background:none;border:0;border-radius:0;padding:0;box-shadow:none;display:inline-block}
+#view-more #more-updates #ss-future-roadmap .ss-schedule-status{border-left:2px solid var(--ss-accent,#e50914);padding-left:8px;margin-top:5px}
 </style>
 </head>
 <body>
@@ -3033,7 +2809,7 @@ body[data-more-theme] #view-more .more-subnav{grid-template-columns:repeat(4,min
 <section class="more-panel hide" id="more-settings"><div class="more-crumb" aria-label="Breadcrumb"><button type="button" data-more-home>Home</button><span aria-hidden="true">›</span><button type="button" data-more-settings aria-current="page">Settings</button></div><h1>Settings</h1><p class="more-lead">Customize your watching experience.</p>
 <div class="settings-group"><h2>General</h2><p>Customize your site preferences.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></span><span class="settings-copy"><b>Language</b><small>Choose your preferred site language</small></span><select id="setting-language" aria-label="Site language"><option value="English">English</option><option value="Filipino">Filipino</option><option value="Cebuano / Bisaya">Cebuano / Bisaya</option><option value="Ilocano">Ilocano</option><option value="Kapampangan">Kapampangan</option><option value="Hiligaynon / Ilonggo">Hiligaynon / Ilonggo</option><option value="Waray">Waray</option><option value="Bikol Central">Bikol Central</option><option value="Pangasinan">Pangasinan</option><option value="Chavacano">Chavacano</option><option value="Japanese">日本語 (Japanese)</option><option value="Spanish">Español (Spanish)</option><option value="Aklanon">Aklanon</option><option value="Kinaray-a">Kinaray-a</option><option value="Ivatan">Ivatan</option><option value="Tausug">Tausug</option><option value="Maranao">Maranao</option><option value="Maguindanaon">Maguindanaon</option><option value="Yakan">Yakan</option><option value="Surigaonon">Surigaonon</option><option value="Masbatenyo">Masbatenyo</option><option value="Romblomanon">Romblomanon</option><option value="French">French</option><option value="German">German</option><option value="Italian">Italian</option><option value="Portuguese">Portuguese</option><option value="Brazilian Portuguese">Brazilian Portuguese</option><option value="Chinese Simplified">Chinese Simplified</option><option value="Chinese Traditional">Chinese Traditional</option><option value="Korean">Korean</option><option value="Arabic">Arabic</option><option value="Hindi">Hindi</option><option value="Bengali">Bengali</option><option value="Urdu">Urdu</option><option value="Indonesian">Indonesian</option><option value="Malay">Malay</option><option value="Thai">Thai</option><option value="Vietnamese">Vietnamese</option><option value="Russian">Russian</option><option value="Ukrainian">Ukrainian</option><option value="Dutch">Dutch</option><option value="Swahili">Swahili</option><option value="Turkish">Turkish</option><option value="Greek">Greek</option><option value="Polish">Polish</option><option value="Persian">Persian</option><option value="Hebrew">Hebrew</option><option value="Tamil">Tamil</option><option value="Telugu">Telugu</option><option value="Nepali">Nepali</option><option value="Punjabi">Punjabi</option><option value="Sinhala">Sinhala</option><option value="Khmer">Khmer</option><option value="Lao">Lao</option><option value="Burmese">Burmese</option><option value="Romanian">Romanian</option><option value="Swedish">Swedish</option><option value="Norwegian">Norwegian</option><option value="Danish">Danish</option><option value="Finnish">Finnish</option><option value="Czech">Czech</option><option value="Hungarian">Hungarian</option><option value="Serbian">Serbian</option><option value="Croatian">Croatian</option><option value="Bulgarian">Bulgarian</option><option value="Amharic">Amharic</option><option value="Afrikaans">Afrikaans</option><option value="Catalan">Catalan</option><option value="Basque">Basque</option><option value="Galician">Galician</option><option value="Icelandic">Icelandic</option><option value="Irish">Irish</option><option value="Welsh">Welsh</option><option value="Maltese">Maltese</option><option value="Slovak">Slovak</option><option value="Slovenian">Slovenian</option><option value="Lithuanian">Lithuanian</option><option value="Latvian">Latvian</option><option value="Estonian">Estonian</option><option value="Albanian">Albanian</option><option value="Macedonian">Macedonian</option><option value="Bosnian">Bosnian</option><option value="Belarusian">Belarusian</option><option value="Armenian">Armenian</option><option value="Georgian">Georgian</option><option value="Azerbaijani">Azerbaijani</option><option value="Kazakh">Kazakh</option><option value="Uzbek">Uzbek</option><option value="Kyrgyz">Kyrgyz</option><option value="Mongolian">Mongolian</option><option value="Pashto">Pashto</option><option value="Kurdish">Kurdish</option><option value="Hausa">Hausa</option><option value="Yoruba">Yoruba</option><option value="Igbo">Igbo</option><option value="Zulu">Zulu</option><option value="Xhosa">Xhosa</option><option value="Sesotho">Sesotho</option><option value="Somali">Somali</option><option value="Malagasy">Malagasy</option><option value="Maori">Maori</option><option value="Samoan">Samoan</option><option value="Tongan">Tongan</option><option value="Fijian">Fijian</option><option value="Haitian Creole">Haitian Creole</option><option value="Javanese">Javanese</option><option value="Sundanese">Sundanese</option><option value="Luxembourgish">Luxembourgish</option><option value="Esperanto">Esperanto</option><option value="Latin">Latin</option><option value="Scottish Gaelic">Scottish Gaelic</option><option value="Hmong">Hmong</option><option value="Uyghur">Uyghur</option><option value="Tajik">Tajik</option><option value="Turkmen">Turkmen</option><option value="Tatar">Tatar</option><option value="Cantonese">Cantonese</option></select></div></div></div>
 <div class="settings-group"><h2>Playback</h2><p>Control how videos behave when you watch.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 12 7-12 7z"/></svg></span><span class="settings-copy"><b>Autoplay</b><small>Automatically start playing videos</small></span><label class="switch"><input id="setting-autoplay" type="checkbox"><i></i></label></div><div class="settings-row"><span class="settings-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 10 7-10 7zM19 5v14"/></svg></span><span class="settings-copy"><b>Next episode</b><small>Automatically play the next episode</small></span><label class="switch"><input id="setting-next" type="checkbox"><i></i></label></div><div class="settings-row"><span class="settings-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg></span><span class="settings-copy"><b>Default volume</b><small>Volume used when starting a video</small></span><select id="setting-volume"><option>100</option><option>75</option><option>50</option><option>25</option><option>0</option></select></div></div></div>
-<div class="settings-group" id="ss-audio-settings"><h2>Audio &amp; Sound</h2><p>Native audio follows the original track and device. External players manage their own audio.</p><div class="settings-card"><div class="settings-row"><span class="settings-copy"><b>Default audio mode</b><small>Available for local media</small></span><select id="ss-audio-default"><option value="auto">Automatic</option><option value="stereo">Stereo 2.0</option><option value="spatial">Virtual Spatial</option></select></div><div class="ss-audio-settings-inner"><p>Dolby Atmos and surround playback require an encoded source and compatible browser, operating system and output. Native playback is preserved; Atmos output cannot be verified here.</p><div class="ss-audio-available"><b>Available for local media</b><p>Stereo downmix, virtual headphone crossfeed, dialogue enhancement and dynamic range compression. Controls appear during local playback.</p></div><label for="ss-local-media">Test audio with your own media file</label><input id="ss-local-media" type="file" accept="audio/*,video/*"><p>Local files stay on your device. Audio enhancements are available for local files; remote streams retain their original audio to avoid CORS-related silence.</p></div></div></div><div class="settings-group" id="ss-playback-roadmap"><h2>Advanced Playback</h2><p>Available capabilities for compatible native media and browsers. External players manage their own controls.</p><div class="settings-card ss-roadmap-card"><div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Intelligent Audio Selection</b><small>Choose available HLS audio tracks in the native player.</small><span class="ss-roadmap-status">Manual selection available for compatible HLS</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div><div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Adaptive Video Quality</b><small>Automatic and manual quality selection for compatible HLS streams.</small><span class="ss-roadmap-status">Available for compatible HLS</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div><div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Picture-in-Picture</b><small>Floating playback for compatible native video sources. Embedded players manage their own PiP.</small><span class="ss-roadmap-status">Available on supported browsers</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div><div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Audio Output Selection</b><small>Choose a supported audio output device where browser permissions allow it.</small><span class="ss-roadmap-status">Available on supported browsers</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div></div></div><div class="settings-group"><h2>Subtitles</h2><p>Choose your preferred subtitle settings.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon flat-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"/></svg></span><span class="settings-copy"><b>Default language</b><small>Preferred subtitle language</small></span><select id="setting-subtitle-language" aria-label="Preferred subtitle language"><option value="English">English</option><option value="Filipino">Filipino</option><option value="Cebuano / Bisaya">Cebuano / Bisaya</option><option value="Ilocano">Ilocano</option><option value="Kapampangan">Kapampangan</option><option value="Hiligaynon / Ilonggo">Hiligaynon / Ilonggo</option><option value="Waray">Waray</option><option value="Bikol Central">Bikol</option><option value="Pangasinan">Pangasinan</option><option value="Chavacano">Chavacano</option><option value="Aklanon">Aklanon</option><option value="Kinaray-a">Kinaray-a</option><option value="Ivatan">Ivatan</option><option value="Tausug">Tausug</option><option value="Maranao">Maranao</option><option value="Maguindanaon">Maguindanaon</option><option value="Yakan">Yakan</option><option value="Surigaonon">Surigaonon</option><option value="Masbatenyo">Masbatenyo</option><option value="Romblomanon">Romblomanon</option><option value="Japanese">日本語 (Japanese)</option><option value="Spanish">Español</option><option value="French">Français</option><option value="German">Deutsch</option><option value="Italian">Italiano</option><option value="Portuguese">Português</option><option value="Brazilian Portuguese">Português (Brasil)</option><option value="Chinese Simplified">简体中文</option><option value="Chinese Traditional">繁體中文</option><option value="Korean">한국어</option><option value="Arabic">العربية</option><option value="Hindi">हिन्दी</option><option value="Bengali">বাংলা</option><option value="Urdu">اردو</option><option value="Indonesian">Bahasa Indonesia</option><option value="Malay">Bahasa Melayu</option><option value="Thai">ไทย</option><option value="Vietnamese">Tiếng Việt</option><option value="Russian">Русский</option><option value="Ukrainian">Українська</option><option value="Dutch">Nederlands</option><option value="Swahili">Kiswahili</option><option value="Turkish">Türkçe</option><option value="Greek">Ελληνικά</option><option value="Polish">Polski</option><option value="Persian">فارسی</option><option value="Hebrew">עברית</option><option value="Tamil">தமிழ்</option><option value="Telugu">తెలుగు</option><option value="Nepali">नेपाली</option><option value="Punjabi">ਪੰਜਾਬੀ</option><option value="Sinhala">සිංහල</option><option value="Khmer">ខ្មែរ</option><option value="Lao">ລາວ</option><option value="Burmese">မြန်မာ</option><option value="Romanian">Română</option><option value="Swedish">Svenska</option><option value="Norwegian">Norsk</option><option value="Danish">Dansk</option><option value="Finnish">Suomi</option><option value="Czech">Čeština</option><option value="Hungarian">Magyar</option><option value="Serbian">Српски</option><option value="Croatian">Hrvatski</option><option value="Bulgarian">Български</option><option value="Amharic">አማርኛ</option><option value="Afrikaans">Afrikaans</option></select></div><div class="settings-row"><span class="settings-icon flat-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h10M14 10h3"/></svg></span><span class="settings-copy"><b>Auto subtitles</b><small>Automatically enable subtitles when available</small></span><label class="switch"><input id="setting-subtitles" type="checkbox"><i></i></label></div></div></div>
+<div class="settings-group" id="ss-audio-settings" hidden inert aria-hidden="true"><h2>Audio &amp; Sound</h2><p>Local media only. Online playback uses original audio.</p><div class="settings-card ss-clean-sound"><div class="ss-sound-block"><b>Audio mode</b><select id="ss-audio-default" hidden aria-hidden="true" tabindex="-1"><option value="auto">Automatic</option><option value="stereo">Stereo 2.0</option><option value="spatial">Virtual Spatial</option></select><div class="ss-sound-options" role="group" aria-label="Audio mode"><button type="button" data-sound-mode="auto" aria-pressed="true"><svg class="ss-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg><span>Automatic</span></button><button type="button" data-sound-mode="stereo" aria-pressed="false"><svg class="ss-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg><span>Stereo 2.0</span></button><button type="button" data-sound-mode="spatial" aria-pressed="false"><svg class="ss-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-40 12 12)"/><circle cx="19" cy="5" r="1.5"/></svg><span>Virtual Spatial</span></button></div></div><div class="ss-sound-block ss-sound-row"><span class="ss-sound-label"><svg class="ss-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21v-5H9a2 2 0 0 1-2-2v-2H4l3-5a6 6 0 0 1 11 3v4m1-6q4 4 0 8"/></svg><b>Dialogue enhancement</b></span><button class="ss-sound-toggle" type="button" id="ss-pref-dialogue" aria-pressed="false"><span>Off</span></button></div><div class="ss-sound-block ss-sound-row"><span class="ss-sound-label"><svg class="ss-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6m-5 0v6"/></svg><b>Dynamic range compression</b></span><button class="ss-sound-toggle" type="button" id="ss-pref-normalize" aria-pressed="false"><span>Off</span></button></div><div class="ss-sound-block"><button type="button" class="ss-sound-open" id="ss-open-local"><svg class="ss-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5h7l2 2h9v4M3 7h18l-3 13H3z"/></svg><span>Open media file</span></button><input id="ss-local-media" type="file" accept="audio/*,video/*" hidden></div><p id="ss-sound-unavailable" hidden>Audio enhancements are not supported on this browser.</p></div></div><div class="settings-group"><h2>Subtitles</h2><p>Choose your preferred subtitle settings.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon flat-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"/></svg></span><span class="settings-copy"><b>Default language</b><small>Preferred subtitle language</small></span><select id="setting-subtitle-language" aria-label="Preferred subtitle language"><option value="English">English</option><option value="Filipino">Filipino</option><option value="Cebuano / Bisaya">Cebuano / Bisaya</option><option value="Ilocano">Ilocano</option><option value="Kapampangan">Kapampangan</option><option value="Hiligaynon / Ilonggo">Hiligaynon / Ilonggo</option><option value="Waray">Waray</option><option value="Bikol Central">Bikol</option><option value="Pangasinan">Pangasinan</option><option value="Chavacano">Chavacano</option><option value="Aklanon">Aklanon</option><option value="Kinaray-a">Kinaray-a</option><option value="Ivatan">Ivatan</option><option value="Tausug">Tausug</option><option value="Maranao">Maranao</option><option value="Maguindanaon">Maguindanaon</option><option value="Yakan">Yakan</option><option value="Surigaonon">Surigaonon</option><option value="Masbatenyo">Masbatenyo</option><option value="Romblomanon">Romblomanon</option><option value="Japanese">日本語 (Japanese)</option><option value="Spanish">Español</option><option value="French">Français</option><option value="German">Deutsch</option><option value="Italian">Italiano</option><option value="Portuguese">Português</option><option value="Brazilian Portuguese">Português (Brasil)</option><option value="Chinese Simplified">简体中文</option><option value="Chinese Traditional">繁體中文</option><option value="Korean">한국어</option><option value="Arabic">العربية</option><option value="Hindi">हिन्दी</option><option value="Bengali">বাংলা</option><option value="Urdu">اردو</option><option value="Indonesian">Bahasa Indonesia</option><option value="Malay">Bahasa Melayu</option><option value="Thai">ไทย</option><option value="Vietnamese">Tiếng Việt</option><option value="Russian">Русский</option><option value="Ukrainian">Українська</option><option value="Dutch">Nederlands</option><option value="Swahili">Kiswahili</option><option value="Turkish">Türkçe</option><option value="Greek">Ελληνικά</option><option value="Polish">Polski</option><option value="Persian">فارسی</option><option value="Hebrew">עברית</option><option value="Tamil">தமிழ்</option><option value="Telugu">తెలుగు</option><option value="Nepali">नेपाली</option><option value="Punjabi">ਪੰਜਾਬੀ</option><option value="Sinhala">සිංහල</option><option value="Khmer">ខ្មែរ</option><option value="Lao">ລາວ</option><option value="Burmese">မြန်မာ</option><option value="Romanian">Română</option><option value="Swedish">Svenska</option><option value="Norwegian">Norsk</option><option value="Danish">Dansk</option><option value="Finnish">Suomi</option><option value="Czech">Čeština</option><option value="Hungarian">Magyar</option><option value="Serbian">Српски</option><option value="Croatian">Hrvatski</option><option value="Bulgarian">Български</option><option value="Amharic">አማርኛ</option><option value="Afrikaans">Afrikaans</option></select></div><div class="settings-row"><span class="settings-icon flat-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h10M14 10h3"/></svg></span><span class="settings-copy"><b>Auto subtitles</b><small>Automatically enable subtitles when available</small></span><label class="switch"><input id="setting-subtitles" type="checkbox"><i></i></label></div></div></div>
 <div class="settings-group"><h2>Appearance</h2><p>Customize how the site looks.</p><div class="settings-card"><div class="settings-row"><span class="settings-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg></span><span class="settings-copy"><b>Theme</b><small>Choose your preferred appearance</small></span><select id="setting-theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></div><div class="settings-row"><span class="settings-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><span class="settings-copy"><b>Accent color</b><small>Choose your preferred accent color</small></span><select id="setting-accent"><option value="red">Red</option><option value="orange">Orange</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="green">Green</option><option value="pink">Pink</option><option value="teal">Teal</option><option value="yellow">Yellow</option></select></div></div></div>
 <div class="settings-group"><h2>Data</h2><p>Manage your saved viewing data.</p><div class="settings-card"><button class="settings-row settings-danger" id="clear-watch-progress"><span class="settings-icon clear-progress-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1Z"/><path d="M6 7l1 13a1.5 1.5 0 0 0 1.5 1.4h7A1.5 1.5 0 0 0 17 20L18 7"/><path d="M10 11v6M14 11v6"/></svg></span><span class="settings-copy"><b>Clear watch progress</b><small>Remove all saved playback progress</small></span><span>›</span></button></div></div>
 <div class="settings-group" id="click-sound-settings">
@@ -3056,7 +2832,7 @@ body[data-more-theme] #view-more .more-subnav{grid-template-columns:repeat(4,min
 <button id="click-sound-test" type="button" data-no-click-sound><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8C7.9 3.9 7 4.4 7 5.2Z" fill="currentColor"/></svg><span>Test Sound</span></button>
 </div>
 </div></div><div class="settings-group" id="ss-extra-tools"><h2>Quick Tools</h2><p>Make the most of your StarStream library.</p><div class="settings-card"><button type="button" class="settings-row ss-tool" data-ss-tool="pick"><span class="settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4m-3-3 3 3-3 3M4 17h4l8-10h4m-3-3 3 3-3 3"/></svg></span><span class="settings-copy"><b>Surprise Me</b><small>Pick a random saved title</small></span><span aria-hidden="true">›</span></button><button type="button" class="settings-row ss-tool" data-ss-tool="unwatched"><span class="settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></span><span class="settings-copy"><b>Not Yet Opened</b><small>Saved titles absent from recent history</small></span><span aria-hidden="true">›</span></button><button type="button" class="settings-row ss-tool" data-ss-tool="stats"><span class="settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-7"/></svg></span><span class="settings-copy"><b>Library Overview</b><small>View saved title and collection counts</small></span><span aria-hidden="true">›</span></button><button type="button" class="settings-row ss-tool" data-ss-tool="backup"><span class="settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></span><span class="settings-copy"><b>Export Library</b><small>Download a private JSON backup</small></span><span aria-hidden="true">›</span></button><button type="button" class="settings-row ss-tool" data-ss-tool="share"><span class="settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v8h14v-8"/></svg></span><span class="settings-copy"><b>Share StarStream</b><small>Share or copy the website link</small></span><span aria-hidden="true">›</span></button><button type="button" class="settings-row ss-tool" data-ss-tool="network"><span class="settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a15 15 0 0 1 18 0M6 13a10 10 0 0 1 12 0m-9 4a5 5 0 0 1 6 0M12 21h.01"/></svg></span><span class="settings-copy"><b>Connection Status</b><small>Check browser connectivity</small></span><span aria-hidden="true">›</span></button><button type="button" class="settings-row ss-tool" data-ss-tool="top"><span class="settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v15"/></svg></span><span class="settings-copy"><b>Back to Top</b><small>Return to the top of this page</small></span><span aria-hidden="true">›</span></button></div><p id="ss-tool-status" role="status" aria-live="polite"></p></div><div class="settings-group" id="ss-advanced"><h2>Advanced Tools</h2><p>Manage your experience on this device.</p><div class="settings-card"><button type="button" class="settings-row" data-advanced="restore"><span class="settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></span><span class="settings-copy"><b>Restore Library</b><small>Import a backup from this website</small></span><span aria-hidden="true">›</span></button><button type="button" class="settings-row" data-advanced="fullscreen"><span class="settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span><span class="settings-copy"><b>Fullscreen</b><small>Toggle immersive viewing</small></span><span aria-hidden="true">›</span></button><button type="button" class="settings-row" data-advanced="motion"><span class="settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M6 7h12M6 17h12"/></svg></span><span class="settings-copy"><b>Reduce Motion</b><small>Reduce interface animations</small></span><span aria-hidden="true">›</span></button><button type="button" class="settings-row" data-advanced="diagnostics"><span class="settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/></svg></span><span class="settings-copy"><b>Device Diagnostics</b><small>Check browser feature support</small></span><span aria-hidden="true">›</span></button></div><input type="file" id="ss-restore-file" accept=".json,application/json" hidden><p id="ss-advanced-status" role="status" aria-live="polite"></p></div></section>
-<section class="more-panel hide" id="more-updates"><div class="more-crumb" aria-label="Breadcrumb"><button type="button" data-more-home>Home</button><span aria-hidden="true">›</span><span>Future Updates</span></div><h1>Future Updates</h1><p class="more-lead">Explore upcoming capabilities and technologies that require compatible sources, devices or further integration. No release dates are confirmed.</p><div id="ss-future-roadmap"><div class="settings-group" id="ss-update-schedule"><h2>Update Schedule</h2><p>Stay informed about upcoming StarStream releases.</p><div class="settings-card ss-roadmap-card"><div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Next Scheduled Update</b><small>The release schedule will be announced here once confirmed.</small><span class="ss-roadmap-status">To be announced</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-10 4h2v3"/></svg></div><div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Release Details</b><small>Confirmed features, improvements and release notes will appear here when available.</small><span class="ss-roadmap-status">Awaiting announcement</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div></div></div><div class="settings-group"><h2>Advanced Sound</h2><p>Native audio compatibility and planned sound enhancements.</p><div class="settings-card ss-roadmap-card"><div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Dolby Atmos</b><small>Immersive object-based audio with compatible encoded tracks and supported output.</small><span class="ss-roadmap-status">Device dependent</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div><div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Dolby Digital Plus / Surround</b><small>Native 5.1 or 7.1 playback where the source and decoder support it.</small><span class="ss-roadmap-status">Device dependent</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div><div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Native Spatial Audio</b><small>System-managed spatial rendering on supported devices and headphones.</small><span class="ss-roadmap-status">Device dependent</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div><div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Streaming Audio Enhancements</b><small>Apply audio processing to compatible authorized online media.</small><span class="ss-roadmap-status">Planned integration</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div><div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Adaptive Equalizer</b><small>Custom sound profiles for movies, dialogue and music.</small><span class="ss-roadmap-status">Planned integration</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div><div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Night Listening Mode</b><small>Reduce loud peaks while maintaining dialogue clarity.</small><span class="ss-roadmap-status">Planned integration</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div><div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Lossless Audio</b><small>Support compatible lossless audio tracks when available.</small><span class="ss-roadmap-status">Planned integration</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div></div></div><div class="settings-group"><h2>Advanced Video &amp; Playback</h2><p>Planned improvements for compatible media and displays.</p><div class="settings-card ss-roadmap-card"><div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>HDR & Dolby Vision</b><small>Compatible high dynamic range video playback and display support.</small><span class="ss-roadmap-status">Planned integration</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div></div></div></div></section><section class="more-panel hide" id="more-install"><div class="more-crumb" aria-label="Breadcrumb"><button type="button" data-more-home>Home</button><span aria-hidden="true">›</span><span>Install</span></div><div class="install-card"><div class="ss-install-brand"><div class="install-app-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 13 8-13 8z"/></svg></div><div><h2>StarStream</h2><p>Stream your favorite movies and series from your home screen.</p></div></div><div class="ss-install-benefits"><span>Quick access</span><span>App-like experience</span><span>No app store required</span></div><div class="ss-install-platforms"><div class="install-action-group apple-install-group"><h3>iPhone &amp; iPad</h3><p class="install-action-description apple-install-help">On Apple devices, use Safari to add StarStream to your Home Screen.</p><ol><li>Open StarStream in Safari.</li><li>Tap the Share button.</li><li>Select Add to Home Screen, then tap Add.</li></ol></div><div class="install-action-group android-install-group"><h3>Android &amp; desktop</h3><p class="install-action-description install-android-help">Use a supported browser to install StarStream or create a shortcut.</p><button class="more-primary" id="install-app-button" type="button">Install app</button><p class="ss-install-note">If installation is not offered, check your browser menu for an install or home screen option.</p></div></div><p id="install-action-status" role="status" aria-live="polite"></p></div><p class="ss-install-footnote">Installation availability depends on your browser, device and website hosting.</p></section></div></section>
+<section class="more-panel hide" id="more-updates"><div aria-label="Breadcrumb" class="more-crumb"><button data-more-home="" type="button">Home</button><span aria-hidden="true">›</span><span>Future Updates</span></div><h1>Future Updates</h1><p class="more-lead">Explore upcoming capabilities and technologies that require compatible sources, devices or further integration. No release dates are confirmed.</p><div id="ss-future-roadmap"><div class="settings-group" id="ss-update-schedule"><h2>Update Schedule</h2><p>Stay informed about upcoming StarStream releases.</p><div class="settings-card ss-roadmap-card"><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18"></path></svg><div class="ss-roadmap-copy"><b>Next Scheduled Update</b><small>The release schedule will be announced here once confirmed.</small><span class="ss-roadmap-status ss-schedule-status">To be announced</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h6"></path></svg><div class="ss-roadmap-copy"><b>Release Details</b><small>Confirmed features, improvements and release notes will appear here when available.</small><span class="ss-roadmap-status ss-schedule-status">Awaiting announcement</span></div></div></div></div><div class="settings-group ss-update-category"><h2>Audio &amp; Sound</h2><p>Audio processing and listening preferences.</p><div class="settings-card ss-roadmap-card"><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"></path></svg><div class="ss-roadmap-copy"><b>Automatic Audio</b><small>Automatic audio selection for compatible streams.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3"></path><rect height="9" rx="2" width="5" x="3" y="12"></rect><rect height="9" rx="2" width="5" x="16" y="12"></rect></svg><div class="ss-roadmap-copy"><b>Stereo 2.0</b><small>Stereo downmix for supported online media.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-40 12 12)"></ellipse><circle cx="19" cy="5" r="1.5"></circle></svg><div class="ss-roadmap-copy"><b>Virtual Spatial Audio</b><small>Virtual headphone crossfeed for compatible streams.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M8.8 20v-4.1a2 2 0 0 0-2-2H5a1 1 0 0 1-.9-1.4l2-4A6 6 0 0 1 18 10v2"></path><path d="M15 20v-4"></path><path d="M19 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"></path></svg><div class="ss-roadmap-copy"><b>Dialogue Enhancement</b><small>Clearer dialogue during online playback.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6m-5 0v6"></path></svg><div class="ss-roadmap-copy"><b>Dynamic Range Compression</b><small>Balanced loud and quiet sounds during playback.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6m-5 0v6"></path></svg><div class="ss-roadmap-copy"><b>Adaptive Equalizer</b><small>Sound profiles for different content.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"></path></svg><div class="ss-roadmap-copy"><b>Night Listening Mode</b><small>Reduced loud peaks for quieter listening.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"></circle><path d="M7 7a7 7 0 0 0 0 10m10-10a7 7 0 0 1 0 10M4 4a11 11 0 0 0 0 16M20 4a11 11 0 0 1 0 16"></path></svg><div class="ss-roadmap-copy"><b>Streaming Audio Enhancements</b><small>Audio processing for supported online media.</small><span class="ss-roadmap-status">Planned Integration</span></div></div></div></div><div class="settings-group ss-update-category"><h2>Audio Formats &amp; Output</h2><p>Support for compatible audio formats, tracks and devices.</p><div class="settings-card ss-roadmap-card"><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"></path></svg><div class="ss-roadmap-copy"><b>Dolby Atmos</b><small>Immersive audio on supported devices.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="20" rx="3" width="14" x="5" y="2"></rect><circle cx="12" cy="15" r="4"></circle><circle cx="12" cy="6" r="1"></circle></svg><div class="ss-roadmap-copy"><b>Dolby Digital Plus / Surround</b><small>Multichannel surround sound.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M4 9a9 9 0 0 1 12-5M20 15a9 9 0 0 1-12 5"></path><circle cx="4" cy="16" r="2"></circle><circle cx="20" cy="8" r="2"></circle></svg><div class="ss-roadmap-copy"><b>Native Spatial Audio</b><small>Device-based spatial sound.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 8l12-3"></path><ellipse cx="6" cy="18" rx="3" ry="2.5"></ellipse><ellipse cx="18" cy="15" rx="3" ry="2.5"></ellipse></svg><div class="ss-roadmap-copy"><b>Lossless Audio</b><small>Playback of compatible lossless tracks.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 8h12m-12 8h8m5-3 3 3 3-3M19 5v11"></path></svg><div class="ss-roadmap-copy"><b>Intelligent Audio Selection</b><small>Easier selection of online audio tracks.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"></path></svg><div class="ss-roadmap-copy"><b>Audio Output Selection</b><small>Choose supported speakers or headphones.</small><span class="ss-roadmap-status">Planned Integration</span></div></div></div></div><div class="settings-group ss-update-category"><h2>Video &amp; Playback</h2><p>Picture quality and playback controls.</p><div class="settings-card ss-roadmap-card"><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="15" rx="2" width="20" x="2" y="3"></rect><path d="M8 22h8m-4-4v4m-5-11h2l2-4 2 8 2-4h2"></path></svg><div class="ss-roadmap-copy"><b>HDR &amp; Dolby Vision</b><small>High dynamic range on compatible displays.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path><circle cx="8" cy="6" fill="var(--more-card,#141414)" r="2"></circle><circle cx="16" cy="12" fill="var(--more-card,#141414)" r="2"></circle><circle cx="10" cy="18" fill="var(--more-card,#141414)" r="2"></circle></svg><div class="ss-roadmap-copy"><b>Adaptive Video Quality</b><small>Automatic and manual quality switching.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 19a9 9 0 1 1 16 0M12 14l5-5"></path><circle cx="12" cy="14" r="1"></circle></svg><div class="ss-roadmap-copy"><b>Playback Speed</b><small>Speed controls across more sources.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5m0 8v5h-5m-8 0H3v-5"></path></svg><div class="ss-roadmap-copy"><b>Fullscreen</b><small>Improved fullscreen compatibility.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="18" rx="3" width="20" x="2" y="3"></rect><rect height="6" rx="1" width="7" x="12" y="12"></rect></svg><div class="ss-roadmap-copy"><b>Picture-in-Picture</b><small>Expanded floating video support.</small><span class="ss-roadmap-status">Planned Integration</span></div></div></div></div><div class="settings-group ss-update-category"><h2>Accessibility &amp; Connected Devices</h2><p>Subtitle support and playback on compatible devices.</p><div class="settings-card ss-roadmap-card"><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="20" x="2" y="4"></rect><path d="M5 10h5m4 0h5M5 15h8m3 0h3"></path></svg><div class="ss-roadmap-copy"><b>Subtitles</b><small>Expanded subtitle track support.</small><span class="ss-roadmap-status">Planned Integration</span></div></div><div class="ss-roadmap-row"><svg aria-hidden="true" class="ss-feature-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 17H3V4h18v13h-2M7 21l5-6 5 6z"></path></svg><div class="ss-roadmap-copy"><b>AirPlay / Remote Playback</b><small>Expanded playback on compatible devices.</small><span class="ss-roadmap-status">Planned Integration</span></div></div></div></div></div></section><section class="more-panel hide" id="more-install"><div class="more-crumb" aria-label="Breadcrumb"><button type="button" data-more-home>Home</button><span aria-hidden="true">›</span><span>Install</span></div><div class="install-card"><div class="ss-install-brand"><div class="install-app-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 13 8-13 8z"/></svg></div><div><h2>StarStream</h2><p>Stream your favorite movies and series from your home screen.</p></div></div><div class="ss-install-benefits"><span>Quick access</span><span>App-like experience</span><span>No app store required</span></div><div class="ss-install-platforms"><div class="install-action-group apple-install-group"><h3>iPhone &amp; iPad</h3><p class="install-action-description apple-install-help">On Apple devices, use Safari to add StarStream to your Home Screen.</p><ol><li>Open StarStream in Safari.</li><li>Tap the Share button.</li><li>Select Add to Home Screen, then tap Add.</li></ol></div><div class="install-action-group android-install-group"><h3>Android &amp; desktop</h3><p class="install-action-description install-android-help">Use a supported browser to install StarStream or create a shortcut.</p><button class="more-primary" id="install-app-button" type="button">Install app</button><p class="ss-install-note">If installation is not offered, check your browser menu for an install or home screen option.</p></div></div><p id="install-action-status" role="status" aria-live="polite"></p></div><p class="ss-install-footnote">Installation availability depends on your browser, device and website hosting.</p></section></div></section>
 </main>
 <div class="bottom-wrap">
 <button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌃ SCROLL TO TOP</button>
@@ -3101,7 +2877,7 @@ body[data-more-theme] #view-more .more-subnav{grid-template-columns:repeat(4,min
 </div>
 </div>
 </div>
-<!-- 🔒 LOCKED NOTICE HTML START — preserve all content, IDs, links, labels and controls. -->
+
 <div class="notice" id="notice">
 <div class="notice-box">
 <button aria-label="Close notice" class="notice-close" id="notice-close">×</button>
@@ -3127,20 +2903,19 @@ body[data-more-theme] #view-more .more-subnav{grid-template-columns:repeat(4,min
 <div class="notice-language-panel hide" id="notice-language-panel"><label for="notice-language-select" id="notice-language-label">Notice language</label><select id="notice-language-select"><option value="English">English</option></select></div>
 </div>
 </div>
-<!-- 🔒 LOCKED NOTICE HTML END -->
+
 <script>
 'use strict';
 
-/*
- * CONFIGURATION
- * Use your Supabase project URL and publishable/anon key here.
- * Never put a Supabase service_role/secret key in browser-side code.
- */
+
+
+
+
+
 const SUPABASE_URL = 'https://idcmqgzbccqsqqgyisdc.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_2BTkvuU8Byq5LRT3yEOBUg_34mGPNoE';
 
-// TMDB: paste your TMDB v3 API Key (not the Read Access Token) here.
-// This static GitHub Pages site exposes browser-side keys; use a server-side proxy for stronger secrecy.
+
 const TMDB_API_KEY = '2f81f4d4f98eb0d920d767c333f0ab37';
 const TMDB_BASE = 'https://api.themoviedb.org/3';
 const TMDB_IMAGE = 'https://image.tmdb.org/t/p/';
@@ -3204,7 +2979,7 @@ function escapeHTML(value) {
 function safeURL(value) {
   try {
     const u = new URL(String(value || ''), window.location.href);
-    return ['https:','http:'].includes(u.protocol) ? u.href : '';
+    return u.protocol === 'https:' && !u.username && !u.password ? u.href : '';
   } catch { return ''; }
 }
 function getVideoId(v) { return String(v.video_id ?? v.id ?? ''); }
@@ -3231,7 +3006,7 @@ function showStatus(message, isError=false) {
 
 function makeCard(v, rank=null) {
   const id = escapeHTML(getVideoId(v));
-  // Accept common artwork column names used in Supabase tables.
+  
   const primaryImage = [
     v.thumbnail_url, v.poster_url, v.image_url, v.poster, v.thumbnail, v.image,
     v.tmdb_poster_url
@@ -3251,7 +3026,7 @@ function makeCard(v, rank=null) {
   </article>`;
   return rank ? `<div class="top-card"><div class="rank">${rank}</div>${card}</div>` : card;
 }
-// Hide demo/test clips that are not part of the TMDB movie/series catalog.
+
 function isTestLibraryTitle(v) {
   const title = String(v?.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const marker = [v?.is_test, v?.is_demo, v?.test_only, v?.demo_only].some(x => x === true);
@@ -3280,14 +3055,14 @@ function filterByCategory(videos, categoryId) {
 }
 function renderHome() {
   document.getElementById('category-sections').innerHTML = allCategories.map(c => {
-    // Sci-Fi and Comedy already have dedicated TMDB discovery shelves above;
-    // skip their duplicate database-category sections at the bottom of Home.
+    
+    
     const categoryName = String(c.name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '');
     if (categoryName === 'scifi' || categoryName === 'comedy') return '';
     const items = allVideos.filter(v => String(v.category_id) === String(c.category_id));
     if (!items.length) return '';
     const rowId = 'category-' + String(c.category_id).replace(/[^a-zA-Z0-9_-]/g,'');
-    return `<section class="section"><div class="section-head"><h2 class="section-title">${escapeHTML(c.name)}</h2><div class="arrows"><button class="arrow" onclick="scrollRow('${rowId}',-330)">‹</button><button class="arrow" onclick="scrollRow('${rowId}',330)">›</button></div></div><div class="row" id="${rowId}">${items.map(v=>makeCard(v)).join('')}</div></section>`;
+    return `<section class="section"><div class="section-head"><h2 class="section-title">${escapeHTML(c.name)}</h2><div class="arrows"><button class="arrow" data-ss-secure-scroll="${rowId}" data-ss-secure-delta="-330">‹</button><button class="arrow" data-ss-secure-scroll="${rowId}" data-ss-secure-delta="330">›</button></div></div><div class="row" id="${rowId}">${items.map(v=>makeCard(v)).join('')}</div></section>`;
   }).join('');
 }
 
@@ -3296,13 +3071,20 @@ function savedVideos() {
   try { tmdbSaved=JSON.parse(localStorage.getItem('starstream_tmdb_saved_v1')||'[]'); if(!Array.isArray(tmdbSaved))tmdbSaved=[]; } catch {}
   return myListIds.map(id=>allVideos.find(v=>getVideoId(v)===id)||tmdbSaved.find(v=>getVideoId(v)===id)).filter(Boolean);
 }
+document.addEventListener('click',event=>{
+  const button=event.target.closest?.('button[data-ss-secure-scroll]');
+  if(!button)return;
+  const id=button.dataset.ssSecureScroll;
+  if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return;
+  scrollRow(id,button.dataset.ssSecureDelta==='-330'?-330:330);
+});
 function scrollRow(id, amount) {
   const el = document.getElementById(id);
   if (el) el.scrollBy({left:amount,behavior:ssPrefersReducedMotion()?'instant':'smooth'});
 }
 
 function navigate(view) {
-  // Bottom navigation destinations are explicit: Home, Search, Movies, Series and My List.
+  
   const previousDestination = currentView || 'home';
   const destination = view === 'all' ? 'movies' : view;
   currentView = destination;
@@ -3317,7 +3099,7 @@ function navigate(view) {
   document.getElementById('view-all').classList.toggle('hide', !(isBrowse || (isList && false)));
   document.getElementById('view-more').classList.toggle('hide', !isMore);
 
-  // Animate the newly selected page with a short directional slide.
+  
   const pageOrder = {home:0, search:1, movies:2, series:3, anime:4, more:5, list:5};
   const activePage = isMore ? document.getElementById('view-more')
     : (isBrowse ? document.getElementById('view-all')
@@ -3339,7 +3121,7 @@ function navigate(view) {
       target === destination || (isMore && target === 'more') ? 'page' : 'false');
   });
 
-  // A new destination starts at its top; no competing scroll and page animation.
+  
   window.scrollTo({top:0,behavior:'instant'});
 
   if (isMore) { showMoreTab('library'); refreshLibraryCounts(); }
@@ -3423,8 +3205,8 @@ function selectPopularSearch(title){
   document.getElementById('popular-searches')?.classList.add('hide');
   runSearch(title);
 }
-// Popular searches: always render the suggestions, show them for an empty query,
-// and make each suggestion run through the same TMDB search flow as typed text.
+
+
 document.getElementById('popular-search-chips')?.addEventListener('click',event=>{
   const chip=event.target.closest('button[data-popular-search]');
   if(!chip) return;
@@ -3725,11 +3507,10 @@ async function openPlayer(v) {
     }
     const savedPrefs = (()=>{try{return JSON.parse(localStorage.getItem('StarStream_more_settings_v1')||'{}')}catch{return {}}})();
     video.volume = Math.max(0, Math.min(100, Number(savedPrefs.volume ?? 100))) / 100;
-    if (savedPrefs.autoplay !== false) { try { await video.play(); } catch { /* Browser may require the user to press Play. */ } }
+    if (savedPrefs.autoplay !== false) { try { await video.play(); } catch {   } }
   } else {
     document.getElementById('player-description').textContent='This title needs a valid TMDB ID for VidMeth playback.';
   }
-  // Best-effort view counter update. The page remains usable if RLS blocks updates.
   if (db && v.video_id != null) {
     try { await db.from('videos').update({views_count:Number(v.views_count||0)+1}).eq('video_id',v.video_id); } catch(e) { console.warn('View count was not updated:',e); }
   }
@@ -3744,7 +3525,7 @@ function tmdbConfigured(){return TMDB_API_KEY && !TMDB_API_KEY.includes('PASTE_Y
 async function tmdbFetch(path){
   const url=new URL(TMDB_BASE+path);
   url.searchParams.set('api_key',TMDB_API_KEY);
-  // Read the persisted locale even when initial home requests precede settings initialization.
+  
   let locale='en'; try { const pref=JSON.parse(localStorage.getItem('StarStream_more_settings_v1')||'{}').language||'English'; locale={"English": "en", "Filipino (Tagalog)": "tl", "Tagalog": "tl", "Cebuano / Bisaya": "ceb", "Hiligaynon / Ilonggo": "hil", "Waray-Waray": "war", "Ilocano": "ilo", "Kapampangan": "pam", "Bikol (Central)": "bcl", "Pangasinan": "pag", "Chavacano": "cbk", "Aklanon": "akl", "Kinaray-a": "krj", "Ivatan": "ivv", "Tausug": "tsg", "Maranao": "mrw", "Maguindanaon": "mdh", "Yakan": "yka", "Surigaonon": "sul", "Masbatenyo": "msb", "Romblomanon": "rol", "Japanese": "ja", "Spanish": "es", "French": "fr", "German": "de", "Italian": "it", "Portuguese": "pt", "Brazilian Portuguese": "pt", "Chinese Simplified": "zh-CN", "Chinese Traditional": "zh-TW", "Korean": "ko", "Arabic": "ar", "Hindi": "hi", "Bengali": "bn", "Urdu": "ur", "Indonesian": "id", "Malay": "ms", "Thai": "th", "Vietnamese": "vi", "Russian": "ru", "Ukrainian": "uk", "Dutch": "nl", "Swahili": "sw", "Turkish": "tr", "Greek": "el", "Polish": "pl", "Persian": "fa", "Hebrew": "he", "Tamil": "ta", "Telugu": "te", "Nepali": "ne", "Punjabi": "pa", "Sinhala": "si", "Khmer": "km", "Lao": "lo", "Burmese": "my", "Romanian": "ro", "Swedish": "sv", "Norwegian": "no", "Danish": "da", "Finnish": "fi", "Czech": "cs", "Hungarian": "hu", "Serbian": "sr", "Croatian": "hr", "Bulgarian": "bg", "Amharic": "am", "Afrikaans": "af", "Catalan": "ca", "Basque": "eu", "Galician": "gl", "Icelandic": "is", "Irish": "ga", "Welsh": "cy", "Maltese": "mt", "Slovak": "sk", "Slovenian": "sl", "Lithuanian": "lt", "Latvian": "lv", "Estonian": "et", "Albanian": "sq", "Macedonian": "mk", "Bosnian": "bs", "Belarusian": "be", "Armenian": "hy", "Georgian": "ka", "Azerbaijani": "az", "Kazakh": "kk", "Uzbek": "uz", "Kyrgyz": "ky", "Mongolian": "mn", "Pashto": "ps", "Kurdish": "ku", "Hausa": "ha", "Yoruba": "yo", "Igbo": "ig", "Zulu": "zu", "Xhosa": "xh", "Sesotho": "st", "Somali": "so", "Malagasy": "mg", "Maori": "mi", "Samoan": "sm", "Tongan": "to", "Fijian": "fj", "Haitian Creole": "ht", "Javanese": "jv", "Sundanese": "su", "Luxembourgish": "lb", "Esperanto": "eo", "Latin": "la", "Scottish Gaelic": "gd", "Hmong": "hmn", "Uyghur": "ug", "Tajik": "tg", "Turkmen": "tk", "Tatar": "tt", "Cantonese": "yue", "Filipino": "tl", "Waray": "war", "Bikol Central": "bcl"}[pref]||'en'; } catch {}
   url.searchParams.set('language',({'en':'en-US','tl':'tl-PH','ceb':'ceb-PH','zh-CN':'zh-CN','zh-TW':'zh-TW'})[locale]||locale);
   const response=await fetch(url.toString());
@@ -3753,9 +3534,9 @@ async function tmdbFetch(path){
 }
 function tmdbTitle(item,type){return type==='tv'?(item.name||item.original_name):(item.title||item.original_title);}
 function tmdbYear(item,type){const date=type==='tv'?item.first_air_date:item.release_date;return date?date.slice(0,4):'—';}
-// Fetch trailer keys while cards are being rendered, before the viewer taps.
-// This lets the tap handler assign the iframe URL synchronously during the
-// user's click gesture, which is important for mobile autoplay permissions.
+
+
+
 const tmdbTrailerPreloadCache=new Map();
 function preloadTmdbTrailer(id,type){
   const key=(type==='tv'?'tv':'movie')+':'+Number(id);
@@ -3765,7 +3546,7 @@ function preloadTmdbTrailer(id,type){
     .then(data=>{entry.clip=selectTmdbTrailer(data.videos?.results);entry.ready=true;return entry.clip;})
     .catch(error=>{entry.ready=true;entry.error=error;return null;});
   tmdbTrailerPreloadCache.set(key,entry);
-  // Keep completed speculative lookups bounded; never evict an active request.
+  
   if(tmdbTrailerPreloadCache.size>96){for(const [oldKey,old] of tmdbTrailerPreloadCache){if(tmdbTrailerPreloadCache.size<=96)break;if(old.ready&&oldKey!==key)tmdbTrailerPreloadCache.delete(oldKey);}}
 }
 function tmdbCard(item,type,recentlyAdded=false,rank=null){
@@ -3788,7 +3569,7 @@ async function loadTmdbRow(endpoint,rowId,type,showRecentlyAdded=false){
     row.innerHTML=`<p class="empty">${escapeHTML(error.message)} Check that the deployed index.html contains your TMDB v3 API key, then reload the page.</p>`;
   }
 }
-// Anime page (TMDB: Animation genre + Japanese original language)
+
 let animeKind='tv',animePage=1,animeToken=0;
 async function loadAnimePage(kind=animeKind,page=1){
   animeKind=kind==='movie'?'movie':'tv';
@@ -3852,7 +3633,7 @@ function setupTop10Tabs(){
   }));
 }
 
-// Search page: independent movie-only category shelves, separate from the Home page shelves.
+
 const searchMovieShelves = [
   {id:'search-horror-row',title:'Horror',path:'/discover/movie?with_genres=27&sort_by=popularity.desc',type:'movie'},
   {id:'search-action-row',title:'Action',path:'/discover/movie?with_genres=28&sort_by=popularity.desc',type:'movie'},
@@ -3877,7 +3658,7 @@ const searchMovieShelves = [
 function renderSearchMovieShelves(){
   const host=document.getElementById('search-movie-groups');
   if(!host || host.dataset.rendered==='1') return;
-  host.innerHTML=searchMovieShelves.map(s=>`<section class="section discovery-shelf search-group"><div class="section-head"><h2 class="section-title">${escapeHTML(s.title)}</h2><div class="arrows"><button class="arrow" type="button" aria-label="Scroll ${escapeHTML(s.title)} left" onclick="scrollRow('${s.id}',-330)">‹</button><button class="arrow" type="button" aria-label="Scroll ${escapeHTML(s.title)} right" onclick="scrollRow('${s.id}',330)">›</button></div></div><div class="row" id="${s.id}"><p class="empty">Loading ${escapeHTML(s.title)}…</p></div></section>`).join('');
+  host.innerHTML=searchMovieShelves.map(s=>`<section class="section discovery-shelf search-group"><div class="section-head"><h2 class="section-title">${escapeHTML(s.title)}</h2><div class="arrows"><button class="arrow" type="button" aria-label="Scroll ${escapeHTML(s.title)} left" data-ss-secure-scroll="${s.id}" data-ss-secure-delta="-330">‹</button><button class="arrow" type="button" aria-label="Scroll ${escapeHTML(s.title)} right" data-ss-secure-scroll="${s.id}" data-ss-secure-delta="330">›</button></div></div><div class="row" id="${s.id}"><p class="empty">Loading ${escapeHTML(s.title)}…</p></div></section>`).join('');
   host.dataset.rendered='1';
 }
 async function loadSearchMovieShelves(){
@@ -3890,7 +3671,7 @@ async function loadSearchMovieShelves(){
   }
 }
 
-// Independent discovery shelves: each genre/type has its own horizontal poster row.
+
 const discoveryShelves = [
   {id:'shelf-horror', title:'Horror', path:'/discover/movie?with_genres=27&sort_by=popularity.desc', type:'movie'},
   {id:'shelf-action', title:'Action', path:'/discover/movie?with_genres=28&sort_by=popularity.desc', type:'movie'},
@@ -3912,7 +3693,7 @@ const discoveryShelves = [
 ];
 function renderDiscoveryShelves(){
   const host=document.getElementById('discovery-shelves');
-  host.innerHTML=discoveryShelves.map(s=>`<section class="section discovery-shelf"><div class="section-head"><h2 class="section-title">${escapeHTML(s.title)}</h2><div class="arrows"><button class="arrow" aria-label="Scroll ${escapeHTML(s.title)} left" onclick="scrollRow('${s.id}',-330)">‹</button><button class="arrow" aria-label="Scroll ${escapeHTML(s.title)} right" onclick="scrollRow('${s.id}',330)">›</button></div></div><div class="row" id="${s.id}"><p class="empty">Loading ${escapeHTML(s.title)}…</p></div></section>`).join('');
+  host.innerHTML=discoveryShelves.map(s=>`<section class="section discovery-shelf"><div class="section-head"><h2 class="section-title">${escapeHTML(s.title)}</h2><div class="arrows"><button class="arrow" aria-label="Scroll ${escapeHTML(s.title)} left" data-ss-secure-scroll="${s.id}" data-ss-secure-delta="-330">‹</button><button class="arrow" aria-label="Scroll ${escapeHTML(s.title)} right" data-ss-secure-scroll="${s.id}" data-ss-secure-delta="330">›</button></div></div><div class="row" id="${s.id}"><p class="empty">Loading ${escapeHTML(s.title)}…</p></div></section>`).join('');
 }
 async function loadDiscoveryShelf(s){
   const row=document.getElementById(s.id);
@@ -3933,13 +3714,13 @@ async function loadDiscoveryShelf(s){
 }
 async function loadAllDiscoveryShelves(){
   renderDiscoveryShelves();
-  // Small batches keep requests friendly to the TMDB API and mobile connections.
+  
   for(let i=0;i<discoveryShelves.length;i+=4){
     await Promise.all(discoveryShelves.slice(i,i+4).map(loadDiscoveryShelf));
   }
 }
-// Streaming-provider and studio browsing. Streaming availability is filtered to the
-// Philippines; studio cards show movies credited to that production company.
+
+
 let providerRequestToken = 0;
 let tmdbMovieProvidersPromise = null;
 const providerCompanyNames = new Set(['Amazon MGM Studios','Blumhouse','A24','Marvel Studios']);
@@ -4053,11 +3834,11 @@ function showTmdbHero(index=0){
  const preload=new Image();
  if(backdrop)preload.src=backdrop;
  heroBg.classList.add('is-changing');heroInfo.classList.add('is-changing');
- // Hide the transparent next arrow while the featured card is changing.
+ 
  heroNext?.classList.add('is-changing');
  heroNext?.setAttribute('aria-hidden','true');
  heroNext?.setAttribute('tabindex','-1');
- // Let the current slide fade away before replacing its content.
+ 
  const reduced=()=>document.documentElement.classList.contains('ss-reduced-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
  const ready=backdrop?Promise.race([new Promise(resolve=>{if(preload.complete){resolve();return;}preload.addEventListener('load',resolve,{once:true});preload.addEventListener('error',resolve,{once:true});}),new Promise(resolve=>setTimeout(resolve,1800))]):Promise.resolve();
  Promise.all([ready,new Promise(resolve=>setTimeout(resolve,reduced()?0:650))]).then(()=>{
@@ -4069,7 +3850,7 @@ function showTmdbHero(index=0){
   document.getElementById('tmdb-hero-type').textContent=type==='tv'?'TV Series':'Movie';
   document.getElementById('tmdb-hero-desc').textContent=video.description;
   document.getElementById('tmdb-hero-play').onclick=()=>openTmdbDetails(video.tmdb_id,type,video);
-  // Tapping the featured artwork or information opens the same TMDB details panel.
+  
   const featuredHero=document.getElementById('tmdb-hero');
   featuredHero.onclick=(event)=>{
     if(event.target.closest('button,.tmdb-hero-actions,.tmdb-hero-dots'))return;
@@ -4129,7 +3910,7 @@ function setupTmdbHero(){
   hero.classList.remove('is-dragging');
   startTmdbHeroTimer();
  };
- // Native touch handlers are used on phones/tablets for reliable iOS Safari swiping.
+ 
  hero.addEventListener('touchstart',event=>{
   if(!event.touches||event.touches.length!==1){touchActive=false;touchMoved=false;touchAxis=null;hero.classList.remove('is-dragging');startTmdbHeroTimer();return;}
   const t=event.touches[0];touchStartX=t.clientX;touchStartY=t.clientY;touchActive=true;touchMoved=false;touchAxis=null;
@@ -4149,7 +3930,7 @@ function setupTmdbHero(){
   if(didSwipe)finishSwipe(dx);else{hero.classList.remove('is-dragging');startTmdbHeroTimer();}
  },{passive:true,capture:true});
  hero.addEventListener('touchcancel',()=>{touchActive=false;touchMoved=false;touchAxis=null;hero.classList.remove('is-dragging');startTmdbHeroTimer();},{passive:true,capture:true});
- // Pointer handling remains for mouse/trackpad drag on desktop; touch is handled above.
+ 
  hero.addEventListener('pointerdown',event=>{
   if(event.pointerType==='touch'||(event.pointerType==='mouse'&&event.button!==0))return;
   startX=event.clientX;startY=event.clientY;pointerId=event.pointerId;mouseSwipe=true;horizontalSwipe=false;
@@ -4295,8 +4076,8 @@ function launchVidlinkFrame(url){
   const frame=document.getElementById('vidmeth-frame');
   const wrap=document.getElementById('vidmeth-wrap');
   if(!frame||!wrap) return;
-  // Move the player outside the scrolling details modal so its fixed viewport
-  // layer cannot be clipped by the modal's overflow or transformed ancestors.
+  
+  
   if(wrap.parentNode!==document.body){
     vidmethPlaceholder=document.createComment('VidMeth player position');
     wrap.parentNode.insertBefore(vidmethPlaceholder,wrap);
@@ -4307,13 +4088,13 @@ function launchVidlinkFrame(url){
   document.documentElement.classList.add('vidmeth-playing');
   document.body.classList.add('vidmeth-playing');
 
-  // Start iframe navigation during the tap. The provider controls its own
-  // playback; a parent page cannot force-play a cross-origin iframe.
+  
+  
   frame.src=url;
 
-  // Request orientation immediately during the original tap gesture.
-  // iOS Safari may still reject orientation locking; the CSS full-screen
-  // layout remains as a fallback and the device can be rotated manually.
+  
+  
+  
   try{
     if(screen.orientation?.lock){
       const orientationRequest=screen.orientation.lock('landscape');
@@ -4326,7 +4107,7 @@ function launchVidlinkFrame(url){
       const result=request.call(wrap);
       if(result && typeof result.catch==='function') result.catch(()=>{});
     }
-  }catch(error){ /* CSS full-viewport mode remains active as fallback. */ }
+  }catch(error){   }
 }
 function openVidlinkPlayer(id,type,season=1,episode=1){
   const normalizedType=type==='tv'?'tv':'movie';
@@ -4399,16 +4180,16 @@ async function openTmdbDetails(id,type,initialVideo=null){
   modal.classList.add('open');
   document.querySelector('#tmdb-modal .tmdb-modal-box').scrollTop=0;
 
-  // If the trailer was preloaded, start it immediately in the click handler
-  // before awaiting any network request (preserves browser user activation).
+  
+  
   const preloadEntry=tmdbTrailerPreloadCache.get(normalizedType+':'+Number(id));
   let trailerStarted=false;
   if(preloadEntry?.ready&&preloadEntry.clip){
     setTmdbDetailTrailer(preloadEntry.clip,initialVideo?.title||'Movie');
     trailerStarted=true;
   } else if(preloadEntry?.promise){
-    // The trailer lookup began while the cards were rendered. Do not wait for
-    // the separate details/credits request before starting the player.
+    
+    
     preloadEntry.promise.then(clip=>{
       if(requestToken!==tmdbDetailRequestToken || !modal.classList.contains('open')) return;
       if(clip && !trailerStarted){
@@ -4417,8 +4198,8 @@ async function openTmdbDetails(id,type,initialVideo=null){
       }
     });
   } else {
-    // A card may have been inserted by another UI path; start its trailer
-    // lookup immediately rather than relying only on the details response.
+    
+    
     preloadTmdbTrailer(id,normalizedType);
     const lateEntry=tmdbTrailerPreloadCache.get(normalizedType+':'+Number(id));
     lateEntry?.promise?.then(clip=>{
@@ -4470,14 +4251,14 @@ function closeTmdbDetails(){
   const modal=document.getElementById('tmdb-modal');
   modal.classList.remove('open');
   const frame=document.getElementById('tmdb-trailer-player');
-  frame.src='about:blank'; // Stop trailer playback when the modal closes.
+  frame.src='about:blank'; 
   frame.classList.add('hide');
   document.getElementById('tmdb-trailer-loading').classList.remove('hide');
 }
 
 
-// Artwork recovery: if a Supabase image URL is missing or broken, look up a
-// matching TMDB poster and update every rendered card for that video.
+
+
 const artworkLookups = new Map();
 
 async function lookupVideoArtwork(v) {
@@ -4554,8 +4335,8 @@ async function handlePosterError(img) {
   }
 }
 
-// Fill missing StarStream artwork/metadata from TMDB using each database title.
-// Supabase remains the source of playable video URLs; TMDB only supplies metadata/artwork.
+
+
 async function enrichVideosWithTmdb(videos) {
   if (!tmdbConfigured() || !Array.isArray(videos) || !videos.length) return;
   const needsLookup = videos.filter(v => v.title && !safeURL(v.tmdb_poster_url));
@@ -4591,17 +4372,14 @@ async function init() {
     await enrichVideosWithTmdb(allVideos);
     renderHome();
     showStatus(allVideos.length ? `${allVideos.length} titles available` : 'No videos found in the database.');
-    if (!allVideos.length) {
-      /* Featured content is populated independently from TMDB. */
-    }
   } catch (error) {
     console.error('StarStream initialization error:',error);
     showStatus('Database connection failed: '+(error.message||'Unknown error'),true);
-    /* TMDB featured content remains available if the video library is offline. */
+     
   }
 }
 
-// TMDB title cards open metadata details; they do not start a StarStream video.
+
 document.addEventListener('click',e=>{
   const tmdbCard=e.target.closest('[data-tmdb-id]');
   if(tmdbCard){openTmdbDetails(tmdbCard.dataset.tmdbId,tmdbCard.dataset.tmdbType);return;}
@@ -4612,9 +4390,9 @@ document.addEventListener('keydown',e=>{
 document.getElementById('tmdb-modal-close').addEventListener('click',closeTmdbDetails);
 document.getElementById('tmdb-modal').addEventListener('click',e=>{if(e.target.id==='tmdb-modal')closeTmdbDetails();});
 
-// Delegated filter and card click handling.
+
 document.addEventListener('click',e=>{
-  // Handle category filters first so they work even when they are not inside a video card.
+  
   const filter=e.target.closest('[data-filter]');
   if (filter) {
     const target=filter.closest('#search-filters')?'search-filters':'all-filters';
@@ -4643,7 +4421,7 @@ document.getElementById('search-input').addEventListener('input',e=>{
 document.getElementById('player-close').addEventListener('click',closePlayer);
 document.getElementById('player-modal').addEventListener('click',e=>{if(e.target.id==='player-modal')closePlayer();});
 
-/* 🔒 LOCKED NOTICE BEHAVIOR START — preserve storage key, close/dismiss and translation flow. */
+ 
 (function setupNotice(){
  const notice=document.getElementById('notice');if(!notice)return;
  const checkbox=document.getElementById('notice-dont-show'),close=document.getElementById('notice-close');
@@ -4657,7 +4435,7 @@ document.getElementById('player-modal').addEventListener('click',e=>{if(e.target
   const code=moreLanguageCodes[language]||'en';
   toggle.disabled=true;select.disabled=true;
   try{
-   // Translate only the notice. Do not change the site's General Language or Subtitle Language.
+   
    const cache=starstreamGlobalCacheRead();
    const run=++starstreamGlobalUiRun;
    await starstreamTranslateNotice(language,code,cache,run);
@@ -4667,7 +4445,7 @@ document.getElementById('player-modal').addEventListener('click',e=>{if(e.target
   }finally{toggle.disabled=false;select.disabled=false;}
  });
 })();
-/* 🔒 LOCKED NOTICE BEHAVIOR END */
+ 
 
 document.addEventListener('visibilitychange',()=>{
  const f=document.getElementById('tmdb-trailer-player');
@@ -4718,8 +4496,8 @@ function renderCustomLists(){
 }
 async function createCustomList(){const n=await window.ssFlatDialog({title:'Create List',message:'Give your new collection a name.',input:true,placeholder:'e.g. Weekend Movies',confirmText:'Create'});if(!n||!String(n).trim())return;const name=String(n).trim().slice(0,40);const lists=moreRead(CUSTOM_LISTS_KEY,[]);if(lists.some(x=>String(x.name).toLowerCase()===name.toLowerCase())){await window.ssFlatDialog({title:'List Already Exists',message:'A list with that name already exists. Choose a different name.',confirmText:'OK',cancelText:''});return;}lists.push({name,items:[]});if(!moreWrite(CUSTOM_LISTS_KEY,lists)){await window.ssFlatDialog({title:'Unable to Save',message:'Could not save your list. Check browser storage.',confirmText:'OK',cancelText:''});return;}renderCustomLists();await window.ssFlatDialog({title:'List Created',message:`“${name}” was created. Open it from Your Collections.`,confirmText:'Done',cancelText:''});}
 document.querySelectorAll('.more-tab').forEach(b=>b.addEventListener('click',()=>showMoreTab(b.dataset.moreTab)));
-// Delegate Library shortcuts from BOTH Library and Settings. Settings shortcuts
-// must switch panels first because the list-results container lives in Library.
+
+
 document.getElementById('view-more')?.addEventListener('click',async e=>{
  const listButton=e.target.closest('[data-library-list]');
  if(listButton){e.preventDefault();const key=listButton.dataset.libraryList;if(listButton.closest('#more-settings'))showMoreTab('library');await openMoreList(key);return;}
@@ -4816,7 +4594,7 @@ const moreRegionalLanguagePacks={
 Object.entries(moreRegionalLanguagePacks).forEach(([name,pack])=>{moreLanguageCopy[name]={...moreLanguageCopy.English,...pack}});
 moreLanguageCopy.Japanese=moreLanguageCopy['日本語'];
 moreLanguageCopy.Spanish=moreLanguageCopy['Español'];
-// Keep every catalog option visible; missing bundled packs use online translation.
+
 const moreLanguageCodes={"English": "en", "Filipino (Tagalog)": "tl", "Tagalog": "tl", "Cebuano / Bisaya": "ceb", "Hiligaynon / Ilonggo": "hil", "Waray-Waray": "war", "Ilocano": "ilo", "Kapampangan": "pam", "Bikol (Central)": "bcl", "Pangasinan": "pag", "Chavacano": "cbk", "Aklanon": "akl", "Kinaray-a": "krj", "Ivatan": "ivv", "Tausug": "tsg", "Maranao": "mrw", "Maguindanaon": "mdh", "Yakan": "yka", "Surigaonon": "sul", "Masbatenyo": "msb", "Romblomanon": "rol", "Japanese": "ja", "Spanish": "es", "French": "fr", "German": "de", "Italian": "it", "Portuguese": "pt", "Brazilian Portuguese": "pt", "Chinese Simplified": "zh-CN", "Chinese Traditional": "zh-TW", "Korean": "ko", "Arabic": "ar", "Hindi": "hi", "Bengali": "bn", "Urdu": "ur", "Indonesian": "id", "Malay": "ms", "Thai": "th", "Vietnamese": "vi", "Russian": "ru", "Ukrainian": "uk", "Dutch": "nl", "Swahili": "sw", "Turkish": "tr", "Greek": "el", "Polish": "pl", "Persian": "fa", "Hebrew": "he", "Tamil": "ta", "Telugu": "te", "Nepali": "ne", "Punjabi": "pa", "Sinhala": "si", "Khmer": "km", "Lao": "lo", "Burmese": "my", "Romanian": "ro", "Swedish": "sv", "Norwegian": "no", "Danish": "da", "Finnish": "fi", "Czech": "cs", "Hungarian": "hu", "Serbian": "sr", "Croatian": "hr", "Bulgarian": "bg", "Amharic": "am", "Afrikaans": "af", "Catalan": "ca", "Basque": "eu", "Galician": "gl", "Icelandic": "is", "Irish": "ga", "Welsh": "cy", "Maltese": "mt", "Slovak": "sk", "Slovenian": "sl", "Lithuanian": "lt", "Latvian": "lv", "Estonian": "et", "Albanian": "sq", "Macedonian": "mk", "Bosnian": "bs", "Belarusian": "be", "Armenian": "hy", "Georgian": "ka", "Azerbaijani": "az", "Kazakh": "kk", "Uzbek": "uz", "Kyrgyz": "ky", "Mongolian": "mn", "Pashto": "ps", "Kurdish": "ku", "Hausa": "ha", "Yoruba": "yo", "Igbo": "ig", "Zulu": "zu", "Xhosa": "xh", "Sesotho": "st", "Somali": "so", "Malagasy": "mg", "Maori": "mi", "Samoan": "sm", "Tongan": "to", "Fijian": "fj", "Haitian Creole": "ht", "Javanese": "jv", "Sundanese": "su", "Luxembourgish": "lb", "Esperanto": "eo", "Latin": "la", "Scottish Gaelic": "gd", "Hmong": "hmn", "Uyghur": "ug", "Tajik": "tg", "Turkmen": "tk", "Tatar": "tt", "Cantonese": "yue", "Filipino": "tl", "Waray": "war", "Bikol Central": "bcl"};
 function normalizeMoreLanguage(choice){
   const aliases={'日本語':'Japanese','日本語 (Japanese)':'Japanese','Español':'Spanish','Filipino / Tagalog':'Filipino','Filipino (Tagalog)':'Filipino','Tagalog':'Filipino','Waray-Waray':'Waray','Bikol (Central)':'Bikol Central','Bisaya':'Cebuano / Bisaya','Cebuano':'Cebuano / Bisaya'};
@@ -4830,15 +4608,15 @@ const STARSTREAM_LANGUAGE_CODES={"English": "en", "Filipino": "fil", "Cebuano / 
 const STARSTREAM_TRANSLATION_CACHE='starstream_translation_cache_v2';
 let starstreamTranslationRun=0;
 function starstreamReadTranslationCache(){try{return JSON.parse(localStorage.getItem(STARSTREAM_TRANSLATION_CACHE)||'{}')}catch{return {}}}
-// StarStream global UI localization: translate navigation, search, forms, dialogs,
-// settings and dynamically-rendered interface text across the entire website.
+
+
 const STARSTREAM_GLOBAL_UI_CACHE_KEY='starstream_global_ui_translation_v1';
 let starstreamGlobalUiRun=0, starstreamGlobalUiObserver=null, starstreamGlobalUiTimer=null;
 const starstreamGlobalOriginalText=new WeakMap(), starstreamGlobalOriginalAttrs=new WeakMap(), ssLastText=new WeakMap(), ssLastAttrs=new WeakMap();
 function starstreamGlobalCode(language){return moreLanguageCodes[language]||'en';}
 function starstreamGlobalCacheRead(){try{return JSON.parse(localStorage.getItem(STARSTREAM_GLOBAL_UI_CACHE_KEY)||'{}')}catch{return {}}}
 function starstreamGlobalCacheWrite(cache){try{localStorage.setItem(STARSTREAM_GLOBAL_UI_CACHE_KEY,JSON.stringify(cache))}catch{}}
-/* 🔒 NOTICE SAFETY: #notice must remain excluded from whole-website translation. */
+ 
 function starstreamGlobalShouldSkip(el){
  if(!el)return true;
  return !!el.closest('#notice,script,style,noscript,svg,canvas,video,audio,#setting-language,#setting-subtitle-language,#notice-language-select,input[type="checkbox"],input[type="radio"],input[type="range"],input[type="color"],.subtitle-track,[data-no-translate],#setting-subtitle-language');
@@ -4857,7 +4635,7 @@ function starstreamGlobalCollect(){
  });
  return {nodes,attrs};
 }
-/* 🔒 LOCKED NOTICE TRANSLATION ENGINE START — do not alter Notice translation scope or behavior. */
+ 
 async function starstreamTranslateNotice(language, code, cache, run){
  const notice=document.getElementById('notice');
  if(!notice)return {ok:false,failed:['Notice element not found']};
@@ -4888,7 +4666,7 @@ async function starstreamTranslateNotice(language, code, cache, run){
     throw Error('Primary translator returned no translated text');
    }catch(error){lastError=error;}
   }
-  // Independent fallback provider for networks where the primary endpoint is blocked.
+  
   try{
    const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(raw)+'&langpair=en|'+encodeURIComponent(code);
    const data=await request(url);
@@ -4897,8 +4675,8 @@ async function starstreamTranslateNotice(language, code, cache, run){
    throw Error(data?.responseDetails||'Fallback translator returned no translated text');
   }catch(error){throw error||lastError;}
  }
- // Translate all notice strings before changing the DOM, so a failed request never
- // leaves a half-translated notice and never hides/removes the notice itself.
+ 
+ 
  const translated=await Promise.all(all.map(async item=>{
   try{return {item,value:await translate(item.raw)}}
   catch(error){failed.push(item.raw);console.warn('StarStream Notice translation failed:',language,item.raw,error);return {item,value:null}}
@@ -4912,7 +4690,7 @@ async function starstreamTranslateNotice(language, code, cache, run){
  notice.setAttribute('lang',code);
  return {ok:failed.length===0,failed};
 }
-/* 🔒 LOCKED NOTICE TRANSLATION ENGINE END */
+ 
 let ssTranslationBusy=false, ssTranslationPending=false;
 const ssFailedUntil=new Map();
 function ssBundled(language){
@@ -4985,12 +4763,12 @@ function applyMoreAccent(choice){
   }
 }
 const moreSystemScheme=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
-// StarStream default appearance is Dark Mode; saved user choices are applied after settings load.
+
 document.documentElement.dataset.theme='dark';
 document.documentElement.style.colorScheme='dark';
 if(document.body){document.body.dataset.moreTheme='dark';document.body.style.colorScheme='dark';}
 function resolvedMoreTheme(choice){
-  // New users default to Dark Mode; an explicitly saved Dark Mode choice remains respected.
+  
   if(!choice || choice==='system') return moreSystemScheme?.matches?'dark':'light';
   return choice==='light'?'light':'dark';
 }
@@ -5050,9 +4828,9 @@ if(moreSystemScheme){
 }
 
 document.getElementById('clear-watch-progress')?.addEventListener('click',()=>{if(!confirm('Clear saved watch progress on this device? This cannot be undone.'))return;['starstream_ss3_history','starstream_watch_progress','watchProgress','StarStream_watch_progress'].forEach(k=>localStorage.removeItem(k));refreshLibraryCounts();alert('Saved watch progress cleared.')});
-// STARSTREAM DOMAIN SETUP (leave this placeholder until your domain is ready).
-// After purchasing/hosting the site, replace ONLY the value below with its final HTTPS URL.
-// Example: const STARSTREAM_PUBLIC_URL = 'https://starstream.example.com/';
+
+
+
 const STARSTREAM_PUBLIC_URL = 'https://YOUR-DOMAIN-HERE.com/';
 function starstreamPublicSiteUrl(){
   try{
@@ -5070,21 +4848,21 @@ document.getElementById('install-app-button')?.addEventListener('click',async()=
   }
   if(status)status.textContent=window.isSecureContext?'Open your browser menu and look for Install app or Add to Home Screen. If unavailable, this browser or site does not support installation yet.':'Open StarStream on a secure HTTPS website to use supported installation features.';
 });
-// The Apple Share / Add to Home Screen action is intentionally marked Available Soon.
-// Apple requires the user to use Safari's own Share menu and confirm Add; webpages
-// cannot invoke that privileged installation action programmatically.
+
+
+
 loadMoreSettings();refreshLibraryCounts();
 window.addEventListener('storage',e=>{
   if(e.key!==MORE_SETTINGS_KEY||!e.newValue)return;
   try{const d=JSON.parse(e.newValue);if(d.theme)applyMoreTheme(d.theme);if(d.accent)applyMoreAccent(d.accent);if(d.language)applyMoreLanguage(d.language)}catch{}
 });
 
-// Start global UI localization and observe newly-rendered navigation/search results.
+
 document.addEventListener('DOMContentLoaded',()=>{starstreamObserveDynamicUi();const current=document.getElementById('setting-language')?.value||'English';if(current!=='English')starstreamScheduleTranslation();});
 </script>
 
 <script>
-/* StarStream adaptive loading and image performance helpers. */
+ 
 (function () {
   'use strict';
   var saveData = !!(navigator.connection && navigator.connection.saveData);
@@ -5118,7 +4896,7 @@ document.addEventListener('DOMContentLoaded',()=>{starstreamObserveDynamicUi();c
       }).observe(document.documentElement, { childList: true, subtree: true });
     }
 
-    /* On constrained networks, defer nonessential background/ambient motion. */
+     
     if (saveData || slowConnection) {
       document.documentElement.classList.add('ss-data-saving');
     }
@@ -5134,7 +4912,7 @@ document.addEventListener('DOMContentLoaded',()=>{starstreamObserveDynamicUi();c
 
 
 <script>
-/* Network awareness only: the browser/OS controls radio power and Wi-Fi scheduling. */
+ 
 (function () {
   var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   function updateNetworkHints() {
@@ -5185,9 +4963,6 @@ document.addEventListener('DOMContentLoaded',()=>{starstreamObserveDynamicUi();c
 
 
 <style id="starstream-120hz-inspired-collapse-motion">
-/* Smooth, frame-rate-independent-feeling Movies expand/collapse interaction.
-   This does not force the display refresh rate; the browser renders at the
-   refresh rate supported by the device. */
 #view-movies .genre-actions .genre-action,
 #view-all .genre-actions .genre-action{
   transform:translateZ(0);
@@ -5226,8 +5001,6 @@ document.addEventListener('DOMContentLoaded',()=>{starstreamObserveDynamicUi();c
 
 
 <style id="starstream-more-menu-smooth-motion">
-/* Smooth expand/collapse for the Movies More panel. Uses compositor-friendly
-   opacity/transform plus a height cap so it feels fluid on 60Hz and 120Hz screens. */
 #movie-more-menu{
   display:block!important;
   max-height:1800px!important;
@@ -5279,8 +5052,6 @@ document.addEventListener('DOMContentLoaded',()=>{starstreamObserveDynamicUi();c
 </style>
 
 <style id="starstream-systemwide-120hz-button-motion">
-/* System-wide high-refresh-rate-inspired interaction feel.
-   Uses short, compositor-friendly transitions; it does not change the display refresh rate. */
 :where(button, [role="button"], [role="tab"], input[type="button"], input[type="submit"], input[type="reset"]) {
   -webkit-tap-highlight-color: transparent !important;
   touch-action: manipulation;
@@ -5316,7 +5087,6 @@ document.addEventListener('DOMContentLoaded',()=>{starstreamObserveDynamicUi();c
 
 
 <style id="starstream-compact-collection-buttons">
-/* Compact the Browse collections and My movies rows without changing behavior. */
 .ss3-section > .ss3-chips{
   display:grid !important;
   grid-template-columns:minmax(0,1fr) !important;
@@ -5357,15 +5127,11 @@ body[data-more-theme="light"] #view-more #click-sound-settings{--cs-track:#d1d1d
 #view-more #click-sound-settings>p{font-size:12px;color:var(--more-muted,#92929b);margin:5px 0 13px}
 #view-more #click-sound-settings .cs-card{border-radius:6px}
 #view-more #click-sound-settings .cs-row{min-height:64px;padding:12px 16px;gap:14px}
-
-/* iOS-style app icon tile */
 #view-more #click-sound-settings .cs-icon{width:36px;height:36px;flex:0 0 36px;border-radius:9px;display:grid;place-items:center;color:#fff;
  background:linear-gradient(180deg,#ff6482 0%,#ff2d55 100%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18),0 1px 2px rgba(0,0,0,.25)}
 #view-more #click-sound-settings .cs-icon svg{width:21px;height:21px}
 #view-more #click-sound-settings .settings-copy b{font-size:16px;font-weight:600;letter-spacing:-.2px}
 #view-more #click-sound-settings .settings-copy small{font-size:13px;margin-top:2px}
-
-/* Flat interface styling */
 #view-more #click-sound-settings .cs-switch{position:relative;display:block;width:51px;height:31px;flex:0 0 51px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #view-more #click-sound-settings .cs-switch input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:2}
 #view-more #click-sound-settings .cs-switch i{position:absolute;inset:0;border-radius:6px;background:var(--cs-switch-off);transition:background .3s ease}
@@ -5376,8 +5142,6 @@ body[data-more-theme="light"] #view-more #click-sound-settings{--cs-track:#d1d1d
 #view-more #click-sound-settings .cs-switch input:checked+i:before{transform:translateX(20px)}
 #view-more #click-sound-settings .cs-switch input:checked:active+i:before{transform:translateX(15px)}
 #view-more #click-sound-settings .cs-switch input:focus-visible+i{outline:3px solid rgba(229,9,20,.55);outline-offset:2px}
-
-/* Volume row */
 #view-more #click-sound-settings .cs-volume-row{flex-direction:column;align-items:stretch;gap:10px;padding-top:14px;padding-bottom:14px}
 #view-more #click-sound-settings .cs-volume-head{display:flex;justify-content:space-between;align-items:baseline}
 #view-more #click-sound-settings .cs-volume-head b{font-size:16px;font-weight:600;letter-spacing:-.2px}
@@ -5394,8 +5158,6 @@ body[data-more-theme="light"] #view-more #click-sound-settings{--cs-track:#d1d1d
 #setting-click-volume:active::-webkit-slider-thumb{transform:scale(1.08)}
 #setting-click-volume:focus-visible{outline:none}
 #setting-click-volume:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(229,9,20,.55),0 3px 8px rgba(0,0,0,.2)}
-
-/* Test button */
 #view-more #click-sound-settings .cs-test-row{padding-top:10px;padding-bottom:12px}
 #view-more #click-sound-settings #click-sound-test{width:100%;height:44px;border:0;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;
  background:#351214;color:var(--cs-blue);font:600 16px/1 Arial,Helvetica,sans-serif;letter-spacing:-.2px;cursor:pointer;
@@ -5404,8 +5166,6 @@ body[data-more-theme="light"] #view-more #click-sound-settings{--cs-track:#d1d1d
 #view-more #click-sound-settings #click-sound-test:active{transform:scale(.97);background:#4a1114}
 #view-more #click-sound-settings #click-sound-test.playing svg{animation:csPulse .35s ease}
 @keyframes csPulse{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
-
-/* Off state: greyed out like iOS */
 #view-more #click-sound-settings .cs-volume-row,#view-more #click-sound-settings .cs-test-row{transition:opacity .25s ease}
 #view-more #click-sound-settings.is-off .cs-volume-row,#view-more #click-sound-settings.is-off .cs-test-row{opacity:.38;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#view-more #click-sound-settings *{transition:none!important;animation:none!important}}
@@ -5429,30 +5189,30 @@ body[data-more-theme="light"] #view-more #click-sound-settings{--cs-track:#d1d1d
   try{
    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume();
    const t=ctx.currentTime,level=Math.pow(volume/100,1.4);
-   // Apple-inspired "tock": short, dry, woody and soft (like the iOS keyboard click).
-   // Nav/tab taps use a slightly lower, rounder variant.
+   
+   
    const soft=kind==='nav',detune=1+(Math.random()-.5)*.04,base=(soft?1250:1650)*detune;
 
-   // Gentle glue: lowpass keeps it warm, compressor keeps it consistent at any volume.
+   
    const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.attack.value=.001;comp.release.value=.06;
    const master=ctx.createGain(),lp=ctx.createBiquadFilter();
    lp.type='lowpass';lp.frequency.value=5200;lp.Q.value=.5;
    master.gain.setValueAtTime(level*.3,t);master.gain.exponentialRampToValueAtTime(.0001,t+.07);
    lp.connect(master);master.connect(comp);comp.connect(ctx.destination);
 
-   // 1) Body: quick pitch-dropping sine = the soft "tock".
+   
    const body=ctx.createOscillator(),bg=ctx.createGain();
    body.type='sine';body.frequency.setValueAtTime(base,t);body.frequency.exponentialRampToValueAtTime(base*.46,t+.03);
    bg.gain.setValueAtTime(.0001,t);bg.gain.linearRampToValueAtTime(.8,t+.0015);bg.gain.exponentialRampToValueAtTime(.0001,t+.042);
    body.connect(bg);bg.connect(lp);body.start(t);body.stop(t+.05);
 
-   // 2) Low thump: tiny taptic-like weight underneath.
+   
    const thump=ctx.createOscillator(),tg=ctx.createGain();
    thump.type='sine';thump.frequency.setValueAtTime(190,t);thump.frequency.exponentialRampToValueAtTime(110,t+.04);
    tg.gain.setValueAtTime(.0001,t);tg.gain.linearRampToValueAtTime(.45,t+.002);tg.gain.exponentialRampToValueAtTime(.0001,t+.05);
    thump.connect(tg);tg.connect(lp);thump.start(t);thump.stop(t+.055);
 
-   // 3) Contact transient: ultra-short band-passed noise, the clean fingertip "tick".
+   
    const length=Math.max(1,Math.floor(ctx.sampleRate*.008)),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
    for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/length,2);
    const noise=ctx.createBufferSource(),ng=ctx.createGain(),nf=ctx.createBiquadFilter();
@@ -5480,7 +5240,6 @@ body[data-more-theme="light"] #view-more #click-sound-settings{--cs-track:#d1d1d
 </style>
 
 <style id="starstream-bottom-navigation-page-slide">
-/* Smooth, directional page transitions for the five main bottom navigation destinations. */
 @keyframes ssPageSlideIn {
   from { opacity: 0; transform: translate3d(calc(var(--ss-page-slide, 1) * 22px), 0, 0); }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -5494,7 +5253,6 @@ body[data-more-theme="light"] #view-more #click-sound-settings{--cs-track:#d1d1d
 </style>
 
 <style id="starstream-refined-compact-collection-buttons">
-/* Smaller, cleaner collection shortcuts; button actions and IDs remain unchanged. */
 #view-all .ss3-section > .ss3-chips{
   gap:1px !important;
 }
@@ -5522,7 +5280,6 @@ body[data-more-theme="light"] #view-more #click-sound-settings{--cs-track:#d1d1d
 </style>
 
 <style id="starstream-shorter-buttons-larger-chevron">
-/* Shorter collection rows with a more visible trailing chevron. */
 #view-all .ss3-section > .ss3-chips > button{
   min-height:33px !important;
   padding:4px 11px !important;
@@ -5552,7 +5309,6 @@ body[data-more-theme="light"] #view-more #click-sound-settings{--cs-track:#d1d1d
 </style>
 
 <style id="starstream-chevron-close-to-label">
-/* Keep the chevron beside each label instead of pushing it to the far edge. */
 #view-all .ss3-section > .ss3-chips > button{
   justify-content:flex-start !important;
   gap:0 !important;
@@ -5568,7 +5324,6 @@ body[data-more-theme="light"] #view-more #click-sound-settings{--cs-track:#d1d1d
 </style>
 
 <style id="starstream-soft-rounded-collection-boxes">
-/* Separate compact rounded-rectangle buttons; remove the shared enclosing box. */
 #view-all .ss3-section > .ss3-chips{
   display:grid !important;
   grid-template-columns:minmax(0,1fr) !important;
@@ -5687,8 +5442,6 @@ body[data-more-theme="light"] #view-more #click-sound-settings{--cs-track:#d1d1d
 </style>
 
 <style id="ss-universal-preview-fit">
-/* Keep the media box and YouTube viewport at the same 16:9 ratio.
-   Padding fallback works even in browsers without aspect-ratio or dvh. */
 #tmdb-modal .tmdb-modal-box{box-sizing:border-box;overflow-x:hidden!important;min-width:0;max-width:100%!important}
 #tmdb-modal #tmdb-detail-backdrop{box-sizing:border-box;position:relative!important;display:block!important;width:100%!important;height:0!important;min-height:0!important;max-height:none!important;padding:0 0 56.25%!important;aspect-ratio:auto!important;overflow:hidden!important;flex:none!important}
 #tmdb-modal #tmdb-trailer-player{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;box-sizing:border-box;transform:none!important}
@@ -5703,7 +5456,6 @@ body[data-more-theme="light"] #view-more #click-sound-settings{--cs-track:#d1d1d
 </style>
 
 <style id="starstream-netflix-settings">
-/* Scoped to Settings only; global appearance preferences remain unchanged. */
 body[data-more-theme] #view-more #more-settings, #view-more #more-settings {
  color-scheme:inherit; color:var(--text)!important; background:var(--bg)!important; font-family:Arial,Helvetica,sans-serif;
  padding:clamp(16px,3vw,32px); border-radius:4px; --more-muted:var(--muted); --more-line:var(--line); --more-accent:var(--ss-accent, #e50914);
@@ -5764,7 +5516,6 @@ body[data-more-theme] #view-more .library-link,body[data-more-theme] #view-more 
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ss-accent, #e50914);outline-offset:3px}
 </style>
 <style id="notice-liquid-glass-buttons">
-/* Visible Liquid Glass — based on the supplied Apple reference. */
 body[data-more-theme="light"] .notice-links a,
 body[data-more-theme="light"] .notice-translate,
 body[data-more-theme="light"] .notice-language-panel select{
@@ -5900,17 +5651,14 @@ body[data-more-theme] .bottom-nav .nav-item svg{stroke:currentColor!important;fi
 body[data-more-theme] .bottom-nav .nav-item[data-nav="more"] svg circle{fill:currentColor!important;stroke:none!important}
 </style>
 <style id="ss-search-library-install-final">
-/* Search: no accent outline on touch; neutral indication for keyboard users. */
 body #view-search .search-input-wrap,body #view-search #search-input,body #view-more #more-library .library-search,body #view-more #more-library #library-search{ -webkit-tap-highlight-color:transparent; }
 body #view-search .search-input-wrap:is(:focus,:focus-within),body #view-search #search-input:is(:focus,:focus-visible),body #view-more #more-library .library-search:is(:focus,:focus-within),body #view-more #more-library #library-search:is(:focus,:focus-visible){outline:none!important;box-shadow:none!important;border-color:var(--line,#333)!important;}
 body #view-more #more-library #library-search:is(:focus,:focus-visible){border:0!important;}
 @media (pointer:fine){body #view-search .search-input-wrap:focus-within,body #view-more #more-library .library-search:focus-within{box-shadow:0 0 0 1px var(--muted,#aaa)!important;}}
-/* Match the Settings shortcut panel to the Library list surface. */
 body[data-more-theme] #view-more #more-settings .settings-library-shortcuts .library-list-links{background:var(--panel)!important;background-color:var(--panel)!important;border:0!important;padding:0 12px!important;box-shadow:none!important;border-radius:10px!important;}
 body[data-more-theme] #view-more #more-settings .settings-library-shortcuts .library-list-links > button.library-link:is(:hover,:focus,:active,:not(:hover)){background:var(--panel)!important;background-color:var(--panel)!important;border:0!important;padding:12px 2px!important;box-shadow:none!important;gap:12px!important;}
 body[data-more-theme] #view-more #more-settings .settings-library-shortcuts .library-list-links > button.library-link .library-icon{background:transparent!important;background-color:transparent!important;box-shadow:none!important;color:var(--ss-accent,#e50914)!important;width:30px!important;height:30px!important;flex:0 0 30px!important;}
 body[data-more-theme] #view-more #more-settings .settings-library-shortcuts .library-list-links > button.library-link:not(:last-child)::after{left:0!important;right:0!important;background:var(--line)!important;}
-/* Install hub */
 body[data-more-theme] #view-more #more-install .install-card{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:22px!important;text-align:left!important;box-shadow:none!important;}
 #view-more #more-install .ss-install-brand{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
 #view-more #more-install .install-app-icon{margin:0!important;flex:0 0 58px;width:58px!important;height:58px!important;border-radius:15px!important;background:var(--ss-accent,#e50914)!important;color:#fff!important;display:grid;place-items:center;box-shadow:none!important;}
@@ -5952,21 +5700,19 @@ body[data-more-theme] #view-more .more-crumb{margin-bottom:16px!important}
 </style>
 
 <style id="ss-adaptive-performance">
-/* Native compositor timing; no frame-rate ceiling and no permanent promotion of every poster. */
 #view-home .poster,#view-all .poster,#view-anime .poster,#view-search .poster,#view-more .poster{backface-visibility:visible;will-change:auto}
 html:not(.ss-reduced-motion) #tmdb-hero .tmdb-hero-bg:not(.is-changing),html:not(.ss-reduced-motion) #tmdb-hero .tmdb-hero-info:not(.is-changing){will-change:auto}
 @media (hover:none),(pointer:coarse){.card:hover .poster,.tmdb-card:hover .poster{transform:none!important}}
 @media (prefers-reduced-motion:reduce){#view-home .row,#view-all .row,#view-anime .row,#view-search .row{scroll-behavior:auto!important}}
 html.ss-reduced-motion :is(#view-home,#view-all,#view-anime,#view-search,#view-more) *,html.ss-reduced-motion :is(#view-home,#view-all,#view-anime,#view-search,#view-more) *::before,html.ss-reduced-motion :is(#view-home,#view-all,#view-anime,#view-search,#view-more) *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 html.ss-reduced-motion #tmdb-hero .tmdb-hero-bg,html.ss-reduced-motion #tmdb-hero .tmdb-hero-info{transform:none!important}
-/* On constrained connections, keep the fade but skip the optional background zoom. */
 html.ss-network-constrained #tmdb-hero .tmdb-hero-bg{transform:none!important}
 #ss-advanced-status{white-space:pre-line;overflow-wrap:anywhere}
 </style>
 <script id="ss-adaptive-performance-runtime">
 (function(){
  'use strict';
- // An on-demand estimate of browser frame delivery, not a hardware Hz detector.
+ 
  window.ssMeasureFrameCadence=function(){return new Promise(function(resolve){
   if(document.hidden||typeof requestAnimationFrame!=='function'){resolve(null);return;}
   var prev=0,intervals=[],id=0,done=false;
@@ -5975,7 +5721,7 @@ html.ss-network-constrained #tmdb-hero .tmdb-hero-bg{transform:none!important}
   function frame(t){if(done)return;if(prev&&t>prev)intervals.push(t-prev);prev=t;if(intervals.length>=40)finish();else id=requestAnimationFrame(frame);}
   var timeout=setTimeout(finish,1600);document.addEventListener('visibilitychange',onVisibility);id=requestAnimationFrame(frame);
  });};
- // Warm only near-visible trailers, with a bounded background request budget.
+ 
  var pending=new Set(),observed=new WeakSet(),running=0,observer;
  function constrained(){var c=navigator.connection;return !!(c&&(c.saveData||/^(slow-2g|2g)$/.test(c.effectiveType||'')));}
  function drain(){
@@ -5989,7 +5735,7 @@ html.ss-network-constrained #tmdb-hero .tmdb-hero-bg{transform:none!important}
  }
  function register(root){if(!observer||!root||root.nodeType!==1)return;var cards=[];if(root.matches('.tmdb-card[data-tmdb-id]'))cards.push(root);root.querySelectorAll('.tmdb-card[data-tmdb-id]').forEach(function(card){cards.push(card);});cards.forEach(function(card){if(!observed.has(card)){observed.add(card);observer.observe(card);}});}
  if('IntersectionObserver' in window){observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){if(pending.size<36)pending.add(entry.target);}else pending.delete(entry.target);});drain();},{rootMargin:'100px',threshold:0});register(document.body);if('MutationObserver' in window)new MutationObserver(function(records){records.forEach(function(record){record.removedNodes.forEach(function(node){if(node.nodeType!==1||node.isConnected)return;var cards=[];if(node.matches('.tmdb-card[data-tmdb-id]'))cards.push(node);node.querySelectorAll('.tmdb-card[data-tmdb-id]').forEach(function(card){cards.push(card);});cards.forEach(function(card){observer.unobserve(card);pending.delete(card);observed.delete(card);});});record.addedNodes.forEach(register);});}).observe(document.body,{childList:true,subtree:true});}
- // Direct hover/focus remains available on browsers without IntersectionObserver.
+ 
  function intent(e){var card=e.target.closest&&e.target.closest('.tmdb-card[data-tmdb-id]');if(card&&!constrained()&&!document.hidden&&running<3){pending.add(card);drain();}}
  document.addEventListener('pointerover',intent,{passive:true});document.addEventListener('focusin',intent);
  document.addEventListener('visibilitychange',drain);
@@ -5997,9 +5743,8 @@ html.ss-network-constrained #tmdb-hero .tmdb-hero-bg{transform:none!important}
 </script>
 
 
-<!-- STARSTREAM LANDSCAPE TRAILER + DESCRIPTION READABILITY FIX START -->
+
 <style id="starstream-landscape-description-fix">
-/* Make trailer preview fill better in landscape mobile and improve dark-mode readability. */
 #tmdb-modal #tmdb-detail-overview,
 #tmdb-modal .tmdb-detail-content p:not(.tmdb-detail-cast),
 #tmdb-modal #player-description{
@@ -6079,7 +5824,7 @@ html.ss-network-constrained #tmdb-hero .tmdb-hero-bg{transform:none!important}
   }
 }
 </style>
-<!-- STARSTREAM LANDSCAPE TRAILER + DESCRIPTION READABILITY FIX END -->
+
 
 
 <style id="ss-desktop-edge-to-edge">
@@ -6132,7 +5877,6 @@ body[data-more-theme] #tmdb-modal #ss-preview-related .card-meta{color:#c5c5cc!i
 (()=>{function recover(){const w=document.getElementById('vidmeth-wrap');if(!w||w.hidden||!w.classList.contains('vidmeth-fullscreen-fallback')){document.documentElement.classList.remove('vidmeth-playing');document.body.classList.remove('vidmeth-playing');}if(!document.querySelector('.ss-flat-dialog-backdrop.is-open'))document.body.classList.remove('ss-flat-dialog-active');}window.addEventListener('pageshow',recover);document.addEventListener('visibilitychange',()=>{if(!document.hidden)recover()});document.addEventListener('click',()=>requestAnimationFrame(recover));})();
 </script>
 <style id="ss-native-touch-response">
-/* Keep native scroll physics and browser refresh synchronization, including hybrid devices. */
 html {scroll-behavior:auto;}
 .row,.top10-row,.ss-preview-cast{touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-y:auto;scroll-behavior:auto;-webkit-overflow-scrolling:touch;}
 #tmdb-hero{touch-action:pan-y pinch-zoom;}
@@ -6180,7 +5924,7 @@ html {scroll-behavior:auto;}
    const stereo=context.createGain();stereo.channelCount=2;stereo.channelCountMode='explicit';stereo.channelInterpretation='speakers';add(stereo);
   }
   if(mode.value==='spatial'){
-   // Headphone crossfeed: delayed, filtered opposite-channel signal, not Dolby Atmos.
+   
    const split=context.createChannelSplitter(2), merge=context.createChannelMerger(2);tail.connect(split);nodes.push(split,merge);
    for(let i=0;i<2;i++){const direct=context.createGain(), cross=context.createGain(), delay=context.createDelay(.05), lp=context.createBiquadFilter();direct.gain.value=.76;cross.gain.value=.20;delay.delayTime.value=.00065;lp.type='lowpass';lp.frequency.value=1050;split.connect(direct,i);direct.connect(merge,0,i);split.connect(delay,i);delay.connect(lp);lp.connect(cross);cross.connect(merge,0,1-i);nodes.push(direct,cross,delay,lp);}
    tail=merge;
@@ -6192,7 +5936,7 @@ html {scroll-behavior:auto;}
  }catch(e){if(ticket!==generation||!active)return;disconnect();if(source&&context){try{source.connect(context.destination);await context.resume()}catch(e){}}status.textContent='Audio enhancement unavailable. Using original playback where possible.';}} 
  [mode,dialogue,normal].forEach(el=>el.addEventListener('change',apply));
  local.addEventListener('play',()=>{if(active)apply()});
- $('ss-local-media').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;stopPlayback();active=true;url=URL.createObjectURL(file);local.src=url;local.hidden=false;controls.hidden=false;mode.disabled=false;dialogue.disabled=false;normal.disabled=false;mode.value=def.value;$('player-title').textContent=file.name;$('player-description').textContent='Local media playback';$('player-modal').classList.add('open');await apply();if(active)try{await local.play()}catch(e){status.textContent+=' • Press Play to start.';}e.target.value='';});
+ $('ss-local-media').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;stopPlayback();active=true;url=URL.createObjectURL(file);local.src=url;local.hidden=false;controls.hidden=false;mode.disabled=false;dialogue.disabled=false;normal.disabled=false;mode.value=def.value;dialogue.checked=$('ss-pref-dialogue').getAttribute('aria-pressed')==='true';normal.checked=$('ss-pref-normalize').getAttribute('aria-pressed')==='true';$('player-title').textContent=file.name;$('player-description').textContent='Local media playback';$('player-modal').classList.add('open');await apply();if(active)try{await local.play()}catch(e){status.textContent+=' • Press Play to start.';}e.target.value='';});
  window.ssAudioEngine={reset,native};
 })();
 </script>
@@ -6298,7 +6042,6 @@ body{max-width:none!important;margin:0!important;width:100%!important;overflow-x
 (()=>{
 function ready(fn){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fn,{once:true});}else{fn();}}
 ready(()=>{
-  const $ = (sel,root=document)=>root.querySelector(sel);
   const $$ = (sel,root=document)=>Array.from(root.querySelectorAll(sel));
 
   const moreSettings=document.getElementById('more-settings');
@@ -6309,43 +6052,7 @@ ready(()=>{
     });
   }
 
-  const audio=document.getElementById('ss-audio-settings');
-  if(audio){
-    const topP=$(':scope > p',audio); if(topP) topP.textContent='Simple audio controls for features that currently work in StarStream.';
-    const rowSmall=$('.settings-row .settings-copy small',audio); if(rowSmall) rowSmall.textContent='Applies to local media only.';
-    const inner=$('.ss-audio-settings-inner',audio);
-    if(inner){
-      const paras=Array.from(inner.querySelectorAll(':scope > p'));
-      if(paras[0]) paras[0].textContent='Online trailers and embedded players keep their original source audio. Extra sound processing is available only for local audio and video files you test here.';
-      const availTitle=$('.ss-audio-available b',inner); if(availTitle) availTitle.textContent='Working now';
-      const availP=$('.ss-audio-available p',inner); if(availP) availP.textContent='Stereo mode, virtual spatial effect, dialogue enhancement and volume leveling are available when you test your own local media file.';
-      const label=$('label[for="ss-local-media"]',inner); if(label) label.textContent='Test with your own audio or video file';
-      if(paras.length>1){ paras[paras.length-1].textContent='Local files stay on your device. Use this test area to preview supported sound modes safely.'; }
-    }
-  }
 
-  const playback=document.getElementById('ss-playback-roadmap');
-  if(playback){
-    const intro=$(':scope > p',playback); if(intro) intro.textContent='Controls appear in the native player when supported. Embedded players manage their own controls.';
-    const card=$('.settings-card',playback);
-    if(card){
-      card.innerHTML=''
-        + '<div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Picture-in-Picture</b><small>Works with compatible native video playback. When supported, the PiP button appears below the player.</small><span class="ss-roadmap-status">Available on supported browsers</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><rect x="12" y="11" width="6" height="5" rx="1"></rect></svg></div>'
-        + '<div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Fullscreen</b><small>Expand compatible native video to a larger immersive view during playback.</small><span class="ss-roadmap-status">Available in native player</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"></path></svg></div>'
-        + '<div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Playback Speed</b><small>Adjust speed for compatible native video playback.</small><span class="ss-roadmap-status">Available in native player</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"></path><path d="M12 10v4l3 2"></path></svg></div>'
-        + '<div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Subtitles</b><small>Use subtitle tracks when the current video provides them.</small><span class="ss-roadmap-status">Working when tracks are available</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M7 10h4M7 14h10M14 10h3"></path></svg></div>'
-        + '<div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>AirPlay / Remote Playback</b><small>Send compatible native video to another screen or device when your browser and device support it.</small><span class="ss-roadmap-status">Available on supported devices</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14"></path><path d="M8 13l4-4 4 4"></path><rect x="3" y="5" width="18" height="12" rx="2"></rect></svg></div>';
-    }
-  }
-
-  const updates=document.getElementById('ss-future-roadmap');
-  if(updates && !document.getElementById('ss-planned-playback-updates')){
-    const group=document.createElement('div');
-    group.className='settings-group';
-    group.id='ss-planned-playback-updates';
-    group.innerHTML='\n      <h2>Playback Updates</h2>\n      <p>These features need broader source support, browser support or extra integration before they can work reliably in StarStream.</p>\n      <div class="settings-card ss-roadmap-card">\n        <div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Adaptive Video Quality</b><small>Automatic and manual quality switching for more streaming sources.</small><span class="ss-roadmap-status">For update</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg></div>\n        <div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Intelligent Audio Selection</b><small>Cleaner switching between multiple online audio tracks.</small><span class="ss-roadmap-status">For update</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg></div>\n        <div class="ss-roadmap-row"><div class="ss-roadmap-copy"><b>Audio Output Selection</b><small>Choose a browser audio output device directly from StarStream.</small><span class="ss-roadmap-status">For update</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg></div>\n      </div>';
-    updates.appendChild(group);
-  }
 });
 })();
 </script>
@@ -6362,5 +6069,76 @@ ready(()=>{
 }
 @media(min-width:701px){html:not(.vidmeth-playing){scrollbar-width:none!important;scrollbar-gutter:auto!important}html:not(.vidmeth-playing)::-webkit-scrollbar{width:0;height:0}body>main,#view-home,#view-home>.tmdb-hero-wrap,#view-home #tmdb-hero{width:100%!important;max-width:none!important;margin-inline:0!important}body:not(.vidmeth-playing):not(.ss-flat-dialog-active){overflow-y:visible!important;overflow-x:clip!important}}
 </style>
+
+<style id="ss-hero-artwork-fit">
+@media (min-width:701px), (orientation:landscape) and (max-height:600px) {
+ #view-home #tmdb-hero {height:auto!important; min-height:clamp(340px,55vh,500px)!important; aspect-ratio:16/9; max-height:78vh!important; max-height:78svh!important; padding-bottom:clamp(42px,5vw,64px); isolation:isolate;}
+ #view-home #tmdb-hero-bg {background-size:0 0!important;background-position:center center!important;background-repeat:no-repeat!important;background-color:#141414!important;transform:none!important;}
+ #view-home #tmdb-hero-bg::before {content:"";position:absolute;inset:0;z-index:0;background-image:inherit;background-size:cover;background-position:center;opacity:.20;}
+ #view-home #tmdb-hero-bg::after{content:"";position:absolute;inset:0;z-index:1;background-image:inherit;background-size:contain;background-position:center;background-repeat:no-repeat;}
+ #view-home #tmdb-hero:before {z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.69),rgba(0,0,0,.18) 48%,transparent 75%),linear-gradient(0deg,rgba(0,0,0,.73),transparent 48%);}
+ #view-home .tmdb-hero-info{max-width:min(660px,65%);}
+ #view-home .tmdb-hero-title{line-height:1!important;overflow-wrap:anywhere;}
+}
+@media (orientation:landscape) and (max-height:600px) and (max-width:1000px){
+ #view-home #tmdb-hero{min-height:300px!important;padding-bottom:44px!important;}
+ #view-home .tmdb-hero-title{font-size:clamp(25px,5vw,42px)!important;margin-bottom:12px;}
+ #view-home .tmdb-hero-meta{margin-bottom:10px;}
+ #view-home .tmdb-hero-desc{margin-bottom:14px;}
+}
+</style>
+
+<style id="ss-clean-audio-final">
+#view-home .tmdb-hero-actions #tmdb-hero-save, #tmdb-modal #ss-preview-save {background:transparent!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;}
+#view-home .tmdb-hero-actions #tmdb-hero-save:hover,#tmdb-modal #ss-preview-save:hover{background:rgba(255,255,255,.09)!important;}
+#view-more #ss-audio-settings .ss-clean-sound{padding:0!important;overflow:hidden;}
+#view-more #ss-audio-settings .ss-sound-block{padding:16px;display:grid;gap:12px;border-bottom:1px solid var(--more-line,#333);}
+#view-more #ss-audio-settings .ss-sound-block:last-of-type{border-bottom:0;}
+#view-more #ss-audio-settings .ss-sound-block b{font-size:15px;line-height:1.4;color:var(--text);}
+#view-more #ss-audio-settings .ss-sound-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+#view-more #ss-audio-settings .ss-sound-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+#view-more #ss-audio-settings button{font:inherit;font-size:13px;font-weight:650;min-height:44px;border:1px solid var(--more-line,#333);border-radius:8px;background:var(--panel2,#222);color:var(--text,#fff);padding:8px;touch-action:manipulation;}
+#view-more #ss-audio-settings button[aria-pressed="true"]{background:var(--ss-accent,#e50914)!important;color:#fff!important;border-color:transparent!important;}
+#view-more #ss-audio-settings .ss-sound-toggle{min-width:66px;flex-shrink:0;}
+#view-more #ss-audio-settings .ss-sound-open{width:100%;}
+#view-more #ss-audio-settings [hidden]{display:none!important;}
+#view-more #ss-audio-settings button:disabled{opacity:.5;cursor:default;}
+#view-more #ss-sound-unavailable{padding:12px 16px;color:var(--muted);font-size:13px;}
+</style>
+<script id="ss-clean-audio-buttons">
+(()=>{const $=id=>document.getElementById(id),def=$('ss-audio-default'),buttons=[...document.querySelectorAll('[data-sound-mode]')],available=!!(window.AudioContext||window.webkitAudioContext);function refresh(){for(const b of buttons){b.setAttribute('aria-pressed',String(b.dataset.soundMode===def.value));b.disabled=!available&&b.dataset.soundMode!=='auto';}}if(!available)def.value='auto';if(!['auto','stereo','spatial'].includes(def.value))def.value='auto';for(const b of buttons)b.addEventListener('click',()=>{def.value=b.dataset.soundMode;def.dispatchEvent(new Event('change',{bubbles:true}));refresh();});def.addEventListener('change',refresh);refresh();for(const [id,key] of [['ss-pref-dialogue','StarStream_audio_dialogue_v1'],['ss-pref-normalize','StarStream_audio_compress_v1']]){const b=$(id);let on=false;try{on=localStorage.getItem(key)==='1'}catch{}function show(){b.setAttribute('aria-pressed',String(on&&available));b.querySelector('span').textContent=on&&available?'On':'Off';b.disabled=!available;}show();b.addEventListener('click',()=>{on=!on;try{localStorage.setItem(key,on?'1':'0')}catch{}show();});}if(!available)$('ss-sound-unavailable').hidden=false;$('ss-open-local').addEventListener('click',()=>$('ss-local-media').click());})();
+</script>
+<style id="ss-feature-icons-style">
+#view-more .ss-roadmap-row>.ss-feature-icon{width:24px;height:24px;flex:0 0 24px;opacity:1;align-self:center;color:var(--ss-accent,#e50914)}
+#view-more #more-updates .ss-roadmap-row>.ss-feature-icon{color:var(--muted,#a3a3a3)}
+#view-more .ss-roadmap-row>.ss-roadmap-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+#view-more .ss-roadmap-row>svg:not(.ss-feature-icon){flex-shrink:0}
+#view-more #ss-audio-settings .ss-feature-icon{width:22px;height:22px;flex:0 0 22px;color:var(--ss-accent,#e50914)}
+#view-more #ss-audio-settings button[aria-pressed="true"] .ss-feature-icon{color:inherit}
+#view-more #ss-audio-settings .ss-sound-options button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:68px;overflow-wrap:anywhere;text-align:center}
+#view-more #ss-audio-settings .ss-sound-label{display:flex;align-items:center;gap:12px;min-width:0}
+#view-more #ss-audio-settings .ss-sound-open{display:flex;align-items:center;justify-content:center;gap:9px}
+</style>
+<style id="ss-schedule-detail-style">#view-more #ss-update-schedule .ss-schedule-subtitle{font-size:16px;font-weight:700;margin:22px 0 10px;color:var(--text)}#view-more #ss-update-schedule .ss-roadmap-status{color:var(--muted,#a3a3a3)!important}#view-more #ss-update-schedule .ss-roadmap-row{align-items:center}</style>
+
+<style id="ss-schedule-highlight-style">
+#view-more #ss-update-schedule .ss-schedule-highlight{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1.2;margin-top:8px;opacity:1!important;border:1px solid transparent;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+#view-more #ss-update-schedule .ss-schedule-highlight:before{content:"";width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 8px}
+#view-more #ss-update-schedule .ss-schedule-highlight-primary{background:rgba(229,9,20,.14);color:#ff7b84!important;border-color:rgba(229,9,20,.28)}
+#view-more #ss-update-schedule .ss-schedule-highlight-primary:before{background:#e50914;box-shadow:0 0 0 4px rgba(229,9,20,.14)}
+#view-more #ss-update-schedule .ss-schedule-highlight-secondary{background:rgba(245,199,116,.14);color:#ffd98a!important;border-color:rgba(245,199,116,.28)}
+#view-more #ss-update-schedule .ss-schedule-highlight-secondary:before{background:#f5c774;box-shadow:0 0 0 4px rgba(245,199,116,.14)}
+body[data-more-theme="light"] #view-more #ss-update-schedule .ss-schedule-highlight-primary{background:rgba(229,9,20,.10);color:#b90d18!important;border-color:rgba(229,9,20,.22)}
+body[data-more-theme="light"] #view-more #ss-update-schedule .ss-schedule-highlight-secondary{background:rgba(245,199,116,.22);color:#8a6610!important;border-color:rgba(204,153,51,.28)}
+</style>
+<style id="ss-organized-roadmap">#view-more #ss-future-roadmap .ss-roadmap-row{display:grid;grid-template-columns:22px minmax(0,1fr) 18px;align-items:start;gap:12px;padding:16px}#view-more #ss-future-roadmap .ss-roadmap-row>svg{margin-top:2px}#view-more #ss-update-schedule .ss-roadmap-row{grid-template-columns:22px minmax(0,1fr)}#view-more #ss-future-roadmap .ss-roadmap-copy{gap:5px}#view-more #ss-future-roadmap .ss-roadmap-status{justify-self:start;width:fit-content}#view-more #ss-future-roadmap .ss-roadmap-copy small{line-height:1.5}body[data-more-theme="light"] #view-more #ss-future-roadmap .ss-roadmap-status:not(.ss-schedule-highlight){color:#805a13!important}</style><style id="ss-dynamic-feature-accent">
+#view-more #more-updates .ss-roadmap-row>.ss-feature-icon,
+#view-more #ss-audio-settings .ss-feature-icon,
+#view-more :is(.settings-icon,.library-icon,.cs-icon,.install-app-icon){color:var(--ss-accent,#e50914)!important}
+#view-more #ss-audio-settings button[aria-pressed="true"] .ss-feature-icon{color:inherit!important}
+body[data-more-theme] .bottom-nav .nav-item.active{color:var(--ss-accent,#e50914)!important}
+#view-more #ss-update-schedule .ss-schedule-highlight:before{background:var(--ss-accent,#e50914);box-shadow:0 0 0 4px color-mix(in srgb,var(--ss-accent,#e50914) 14%,transparent)}
+#view-more #ss-update-schedule .ss-schedule-highlight{border-color:color-mix(in srgb,var(--ss-accent,#e50914) 35%,transparent)}
+</style><style id="ss-deferred-audio">#view-more #ss-audio-settings{display:none!important}</style>
 </body>
 </html>
