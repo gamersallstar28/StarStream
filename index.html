@@ -8099,6 +8099,19 @@ body[data-more-theme] #view-more .more-subnav {
   font-weight: 800;
 }
 </style>
+<style id="ss-update-notice-style">
+#ss-update-notice { position:fixed; inset:0; z-index:2147483647; display:grid; place-items:center; padding:20px; background:rgba(0,0,0,.72); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+#ss-update-notice[hidden] { display:none!important; }
+#ss-update-notice .ss-update-card { width:100%; max-width:410px; max-height:100%; overflow:auto; padding:28px; border:1px solid #ffffff24; border-radius:24px; background:#202024; color:#f5f5f7; box-shadow:0 24px 80px #0008; font-family:system-ui,sans-serif; text-align:left; }
+#ss-update-notice .ss-update-status { display:flex; align-items:center; gap:8px; color:#f5c518; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:18px; }
+#ss-update-notice .ss-update-dot { width:8px; height:8px; border-radius:50%; background:currentColor; }
+#ss-update-notice h2 { font-size:25px; line-height:1.2; margin:0 0 12px; }
+#ss-update-notice p { font-size:14px; line-height:1.6; color:#c4c4cb; margin:0 0 14px; }
+#ss-update-notice button { width:100%; min-height:46px; margin-top:8px; border:0; border-radius:12px; background:#f5c518; color:#161616; font-weight:750; }
+body[data-more-theme="light"] #ss-update-notice .ss-update-card { background:#fff; color:#18181b; border-color:#ddd; }
+body[data-more-theme="light"] #ss-update-notice p { color:#52525b; }
+body[data-more-theme="light"] #ss-update-notice .ss-update-status { color:#805900; }
+</style>
 </head>
 <body>
 <header aria-hidden="true"></header>
@@ -14705,6 +14718,40 @@ body[data-more-theme] .bottom-nav .nav-item.active {
 body[data-more-theme="light"] #view-home #tmdb-hero::before {
   background: linear-gradient(90deg,rgba(0,0,0,.65),transparent 75%),linear-gradient(0deg,#141414 0%,rgba(20,20,20,.65) 18%,transparent 65%);
 }
+body[data-more-theme="dark"] #view-home #tmdb-hero::before {
+  background: linear-gradient(0deg, #000 0%, #000 2%, rgba(0,0,0,.97) 8%, rgba(0,0,0,.86) 16%, rgba(0,0,0,.62) 27%, rgba(0,0,0,.32) 40%, rgba(0,0,0,.08) 55%, transparent 70%), linear-gradient(90deg,rgba(8,8,10,.18) 0%,transparent 65%);
+}
+@media (min-width:701px), (orientation:landscape) and (max-height:600px) {
+  body[data-more-theme="dark"] #view-home #tmdb-hero::before {
+    background: linear-gradient(0deg, #000 0%, #000 2%, rgba(0,0,0,.97) 8%, rgba(0,0,0,.86) 16%, rgba(0,0,0,.62) 27%, rgba(0,0,0,.32) 40%, rgba(0,0,0,.08) 55%, transparent 70%), linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.15) 48%,transparent 72%,rgba(0,0,0,.32));
+  }
+}
 </style>
+<div id="ss-update-notice" role="dialog" aria-modal="true" aria-labelledby="ss-update-title" aria-describedby="ss-update-description">
+  <div class="ss-update-card">
+    <div class="ss-update-status"><span class="ss-update-dot" aria-hidden="true"></span> Update in progress</div>
+    <h2 id="ss-update-title">Website Update</h2>
+    <p id="ss-update-description">StarStream is currently undergoing updates to resolve known bugs, improve video playback, and enhance overall performance and stability.</p>
+    <p>You may experience temporary issues while these improvements are being made. Thank you for your patience and continued support.</p>
+    <button id="ss-update-continue" type="button">Continue to StarStream</button>
+  </div>
+</div>
+<script id="ss-update-notice-script">
+(function(){
+  const overlay = document.getElementById('ss-update-notice');
+  const button = document.getElementById('ss-update-continue');
+  const original = document.getElementById('notice');
+  const siblings = Array.from(document.body.children).filter(el => el !== overlay && !['SCRIPT','STYLE'].includes(el.tagName));
+  const previous = siblings.map(el => [el, el.hasAttribute('inert')]);
+  siblings.forEach(el => el.setAttribute('inert',''));
+  button.focus({preventScroll:true});
+  button.addEventListener('click', function(){
+    overlay.hidden = true;
+    previous.forEach(([el, had]) => { if (!had) el.removeAttribute('inert'); });
+    if (original && !original.classList.contains('hide')) document.getElementById('notice-close')?.focus({preventScroll:true});
+  });
+  overlay.addEventListener('keydown', function(e){ if(e.key === 'Tab'){ e.preventDefault(); button.focus(); } });
+})();
+</script>
 </body>
 </html>
